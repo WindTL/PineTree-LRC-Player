@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4503';
-window.PineTreeAppRelease='4503';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4600';
+window.PineTreeAppRelease='4600';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4503',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4600',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4503',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4600',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -2890,7 +2890,7 @@ window.PineTreeBeforeResourceReload=async function(manual){
 async function start(){
   syncRestoreTask=restoreSyncFolder().catch(error=>console.warn("恢復同步資料夾授權失敗",error));
   const oneButton=$('iosSingleButtonCompatibility');if(oneButton)oneButton.checked=state.iosSingleButtonCompatibility;
-  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
+  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}try{ptSearchInstall();}catch(error){console.warn('字幕搜尋初始化失敗',error);}try{ptStoryInstall();}catch(error){console.warn('Living Story 初始化失敗',error);}requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
   setMobileTab(localStorage.getItem('lyra-mobile-tab')==='chapters'?'chapters':'player');
   setImmersiveMode(state.immersive,{persist:false});
   setLineSpacing(state.lineSpacing,false);setKeepAwake(state.keepAwake,false);setFocusMode(state.focusMode,false);setLyricsCentered(state.lyricsCentered,false);updateSleepUI();
@@ -2913,7 +2913,7 @@ async function start(){
     state.db=await openDatabase();await migrateLegacyBooks();await refreshLibrary();
     await restoreChapterIndex();
     await syncRestoreTask;await activateLinkedSyncAfterStartup();
-    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.5.3：閱讀優先 · H7',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
+    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.6.0：Living Story · H7 音訊核心',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
     const interrupted=localStorage.getItem(IMPORT_CHECKPOINT_KEY);
     if(interrupted){try{const p=JSON.parse(interrupted);toast(`上次匯入可能中斷（${p.done||0}/${p.total||'?'} 組）；重新選相同文件可接續並略過已有章節`,8000);}catch{}localStorage.removeItem(IMPORT_CHECKPOINT_KEY);}
     if(pendingSyncedResumeId()){
@@ -3023,7 +3023,7 @@ function ptRInstall(){
     input.checked=input.value===ptRMode;input.addEventListener('change',()=>{if(!input.checked)return;ptHHardStop('切換模式');ptRInvalidate('切換模式');ptRStop('切換模式',true);ptRMode=input.value;ptRBlocked=false;try{localStorage.setItem(PT_R_MODE,ptRMode==='standard'?'standard':'smart');}catch(_){}ptRStatus(ptRMode==='standard'?'標準模式':ptRMode==='smart'?'智慧恢復已啟用':ptRMode==='silent'?'Silent Hold 已選擇 · 本次使用':'實驗模式 · 本次使用');ptRLog('設定模式');if(ptRMode==='experimental')ptRKeep();});
   }
   ptRStatus(ptRMode==='smart'?'智慧恢復已啟用':'標準模式');
-  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.5.3 H7 Reading First\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
+  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.6.0 Living Story · H7 audio\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
   $('ptRecoveryClear')?.addEventListener('click',()=>{ptRHistory=[];try{localStorage.removeItem(PT_R_LOG);}catch(_){}if($('ptRecoveryDiagnostic'))$('ptRecoveryDiagnostic').textContent='';});
   audio.addEventListener('pause',()=>{if(!audio.paused)return;ptRPausedAt=Date.now();ptRInvalidate('audio pause');ptRKeep();});
   audio.addEventListener('play',()=>{ptRBlocked=false;ptRStop('audio play');ptRLog('audio play');});
@@ -3035,6 +3035,140 @@ function ptRInstall(){
   window.addEventListener('pageshow',()=>ptRLog('pageshow'));
   try{navigator.audioSession?.addEventListener('statechange',()=>ptRLog('AudioSession statechange'));}catch(_){}
   ptRLog('啟動診斷');
+}
+
+
+/* v4.6 reading-search candidate: current chapter only; no playback engine changes. */
+function ptSearchNormalize(text){return String(text??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();}
+function ptSearchMatches(lines,query){const q=ptSearchNormalize(query);if(!q)return [];const found=[];for(let i=0;i<lines.length;i++)if(ptSearchNormalize(lines[i]?.text).includes(q))found.push(i);return found;}
+function ptSearchInstall(){
+  if($('ptReadingSearch'))return;
+  const make=(tag,cls='',value='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=value;return el;};
+  const button=(label,cls='btn btn-quiet')=>{const b=make('button',cls,label);b.type='button';return b;};
+  const style=make('style');style.textContent='.pt-reading-search .dialog-inner{display:flex;flex-direction:column;gap:10px;min-width:0}.pt-reading-search input{width:100%;min-height:44px;box-sizing:border-box}.pt-reading-search-results{display:grid;gap:6px;max-height:44vh;max-height:44dvh;overflow:auto;overscroll-behavior:contain}.pt-reading-search-result{display:block;width:100%;min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:var(--panel-alt);color:var(--text);font:inherit;cursor:pointer}.pt-reading-search-result small{display:block;color:var(--accent);margin-bottom:4px;font-variant-numeric:tabular-nums}.pt-reading-search-pages{display:flex;align-items:center;justify-content:space-between;gap:8px}.pt-reading-search-result:focus-visible{outline:2px solid var(--accent)}.pt-reading-search [hidden]{display:none!important}';
+  document.head.append(style);
+  const panel=make('dialog','drawer-dialog pt-reading-search');panel.id='ptReadingSearch';panel.setAttribute('aria-label','本章字幕搜尋');
+  const inner=make('div','dialog-inner'),head=make('div','dialog-head'),title=make('h2','','⌕ 本章字幕搜尋'),close=button('×','close-action');close.setAttribute('aria-label','關閉搜尋');head.append(title,close);
+  const desc=make('p','dialog-note','輸入原文關鍵字，點選結果跳至該句；保留原本播放或暫停狀態。只搜尋目前章節，不上傳文字。');
+  const input=make('input','field');input.type='search';input.placeholder='搜尋人物、對話或地點';input.setAttribute('aria-label','字幕關鍵字');input.autocomplete='off';input.maxLength=200;
+  const status=make('p','dialog-note');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  const results=make('div','pt-reading-search-results');results.setAttribute('aria-label','搜尋結果');
+  const pages=make('div','pt-reading-search-pages'),prev=button('上一頁'),next=button('下一頁'),count=make('span','dialog-note');pages.append(prev,count,next);inner.append(head,desc,input,status,results,pages);panel.append(inner);document.body.append(panel);
+  let snap=null,indices=[],page=0,composing=false;const perPage=40;
+  function valid(){return !!snap&&state.current?.id===snap.id&&state.lines===snap.lines;}
+  function render(){
+    results.replaceChildren();pages.hidden=true;
+    if(!valid()){status.textContent='章節已變更，請關閉後重新搜尋。';return;}
+    if(!snap.lines.length){status.textContent='本章沒有 LRC 時間軸字幕。';return;}
+    if(!ptSearchNormalize(input.value)){status.textContent='本章共 '+snap.lines.length+' 行字幕。';return;}
+    status.textContent=indices.length?'找到 '+indices.length+' 句；點選即可跳轉。':'沒有符合的句子，試試其他關鍵字。';
+    if(!indices.length)return;
+    const total=Math.ceil(indices.length/perPage);page=Math.max(0,Math.min(total-1,page));pages.hidden=total<=1;prev.disabled=page===0;next.disabled=page===total-1;count.textContent=(page+1)+' / '+total;
+    const frag=document.createDocumentFragment();
+    for(const i of indices.slice(page*perPage,(page+1)*perPage)){
+      const line=snap.lines[i],b=button('','pt-reading-search-result'),t=make('small','',formatTime(line.time)),body=make('span','',line.text);b.append(t,body);
+      b.addEventListener('click',()=>{
+        if(!valid()){render();return;}
+        if(ptHSnapshot){status.textContent='請先退出暫停保活，再跳轉。';return;}if(!state.current||audio.readyState<1||!Number.isFinite(audio.duration)||audio.duration<=0){status.textContent='音訊尚未就緒，請稍後再試。';return;}
+        const target=$('lyricsWindow').querySelector('.lyric-line[data-index="'+i+'"]');
+        if(!target){status.textContent='字幕已更新，請重新搜尋。';return;}
+        closeDialog(panel.id);target.click();if(state.immersive)updateImmersiveUI(true);
+      });frag.append(b);
+    }
+    results.append(frag);results.scrollTop=0;
+  }
+  function search(){page=0;indices=valid()?ptSearchMatches(snap.lines,input.value):[];render();}
+  function open(){if(!state.current){toast('請先選擇章節');return;}snap={id:state.current.id,lines:state.lines||[]};input.value='';composing=false;search();openDialog(panel.id);}
+  input.addEventListener('compositionstart',()=>{composing=true;});input.addEventListener('compositionend',()=>{composing=false;search();});input.addEventListener('input',()=>{if(!composing)search();});
+  prev.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});close.addEventListener('click',()=>closeDialog(panel.id));panel.addEventListener('click',e=>{if(e.target===panel)closeDialog(panel.id);});panel.addEventListener('close',()=>{snap=null;indices=[];results.replaceChildren();});
+  const normal=document.querySelector('.app-shell .lyrics-tools'),fold=$('ptImQuickToggle'),footer=$('immersiveMode')?.querySelector('.im-footer');
+  if(normal){const b=button('⌕ 搜尋字幕','tiny-action');b.id='ptReadingSearchNormal';b.addEventListener('click',open);normal.append(b);}
+  if(footer){const b=button('⌕ 搜尋','im-glass');b.id='ptReadingSearchImmersive';b.addEventListener('click',open);if(fold)fold.before(b);else footer.append(b);}
+}
+
+
+/* Living Story preview: local-only discovery, progress and optional visuals. */
+function ptStoryMetrics(tracks,progresses){
+ let completed=0,started=0,latest=null,latestAt=0;for(const t of tracks){const p=progresses.get(t.id);if(p?.ended===true)completed++;else if(Number(p?.position)>0)started++;const stamp=Number(p?.updatedAt)||0;if(stamp>latestAt){latestAt=stamp;latest=t;}}
+ return {total:tracks.length,completed,started,remaining:tracks.length-completed,percent:tracks.length?Math.round(completed/tracks.length*100):0,latest,latestAt};
+}
+function ptStoryMilestone(n){return n>=1000?'星河古樹':n>=300?'月影湖畔':n>=100?'螢火秘境':n>=25?'松林深處':n>=5?'晨露小徑':'初入森林';}
+function ptStoryScene(hour){return hour<5||hour>=21?'night':hour<8?'dawn':hour<17?'day':'dusk';}
+function ptStorySeekTime(time,delay,duration){return Number.isFinite(time)&&Number.isFinite(delay)&&Number.isFinite(duration)&&duration>0?Math.max(0,Math.min(time+delay,Math.max(0,duration-.25))):null;}
+function ptStoryInstall(){
+ if($('ptStoryDashboard'))return;
+ const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=value;return n;};
+ const btn=(value,cls='btn btn-quiet')=>{const b=el('button',cls,value);b.type='button';return b;};
+ const makePanel=(id,title)=>{const d=el('dialog','drawer-dialog pt-story-panel');d.id=id;d.setAttribute('aria-label',title);const inner=el('div','dialog-inner'),head=el('div','dialog-head'),close=btn('×','close-action');close.setAttribute('aria-label','關閉');head.append(el('h2','',title),close);inner.append(head);d.append(inner);document.body.append(d);close.addEventListener('click',()=>closeDialog(id));d.addEventListener('click',e=>{if(e.target===d)closeDialog(id);});return {d,inner};};
+ const style=el('style');style.textContent=`
+ .pt-story-panel .dialog-inner{display:flex;flex-direction:column;gap:12px;min-width:0}
+ .pt-story-panel .field{width:100%;min-height:44px;box-sizing:border-box}
+ .pt-story-list{display:grid;gap:8px;max-height:45vh;max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+ .pt-story-card{display:grid;gap:7px;border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--panel-alt);color:var(--text);overflow-wrap:anywhere}
+ .pt-story-card progress{width:100%;height:10px;accent-color:var(--accent)}
+ .pt-story-result{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+ .pt-story-result small{display:block;color:var(--accent);margin-bottom:5px}
+ .pt-story-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ .pt-story-panel [hidden]{display:none!important}
+ .pt-story-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none;isolation:isolate;border-radius:inherit}
+ body[data-pt-story-motion="on"][data-ui-theme="forest-reading"]:not([data-pt-eco="on"]):not(.pt-story-background) .pt-story-atmosphere{display:block}
+ .pt-story-atmosphere:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 18%,rgba(150,210,160,.13),transparent 55%);animation:ptStoryBreathe 14s ease-in-out infinite alternate}
+ body[data-pt-story-scene="dawn"] .pt-story-atmosphere:before{background:radial-gradient(ellipse at 75% 10%,rgba(255,187,110,.24),transparent 55%)}
+ body[data-pt-story-scene="day"] .pt-story-atmosphere:before{background:radial-gradient(ellipse at 75% 10%,rgba(180,229,142,.18),transparent 55%)}
+ body[data-pt-story-scene="dusk"] .pt-story-atmosphere:before{background:radial-gradient(ellipse at 75% 10%,rgba(244,147,89,.22),transparent 55%)}
+ .pt-story-atmosphere:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 45%,rgba(223,255,222,.09) 49%,transparent 54%);transform:translateX(-100%);animation:ptStoryRay 32s linear infinite}
+ @keyframes ptStoryBreathe{from{opacity:.3;transform:scale(1)}to{opacity:.9;transform:scale(1.05)}}
+ @keyframes ptStoryRay{0%,75%{transform:translateX(-100%)}95%,100%{transform:translateX(100%)}}
+ @media(prefers-reduced-motion:reduce){.pt-story-atmosphere:before,.pt-story-atmosphere:after{animation:none!important}.pt-story-atmosphere:after{display:none}}
+ .pt-story-night{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#030604;color:#9ba99a;padding:24px;box-sizing:border-box}
+ .pt-story-night::backdrop{background:#030604}.pt-story-night-inner{height:100%;display:grid;place-content:center;text-align:center;gap:22px;justify-items:center}
+ .pt-story-night button{min-height:48px;min-width:160px;background:#101b13;color:#9ba99a;border:1px solid #314435;border-radius:18px;font:inherit}
+ `;document.head.append(style);
+ const dashboard=makePanel('ptStoryDashboard','🌲 閱讀旅程'),dashList=el('div','pt-story-list'),dashNote=el('p','dialog-note','以本機已標記聽完的章節計算；不以章節編號猜測進度。');dashboard.inner.append(dashNote,dashList);
+ function showDashboard(){
+   dashList.replaceChildren();const books=state.books.map(b=>({b,m:ptStoryMetrics(sortedBookTracks(b.id),state.progresses)})).sort((x,y)=>y.m.latestAt-x.m.latestAt);
+   if(!books.length)dashList.append(el('p','dialog-note','書庫尚未有小說。'));
+   for(const {b,m} of books){const card=el('article','pt-story-card'),p=el('progress');p.max=100;p.value=m.percent;p.setAttribute('aria-label',bookTitle(b.id)+' 完成率 '+m.percent+'%');
+    card.append(el('strong','',bookTitle(b.id)),el('span','',m.percent+'% · '+m.completed+' / '+m.total+' 章已聽完'),p,el('small','dialog-note',ptStoryMilestone(m.completed)+' · '+m.remaining+' 章尚未完成 · '+m.started+' 章已開始'));
+    if(m.latest)card.append(el('small','dialog-note','最近記錄：'+chapterDisplayName(m.latest.name)));
+    dashList.append(card);
+   }openDialog(dashboard.d.id);
+ }
+ const search=makePanel('ptStoryBookSearch','⌕ 跨章字幕搜尋'),query=el('input','field'),go=btn('搜尋本書','btn btn-accent'),cancel=btn('停止掃描'),status=el('p','dialog-note'),list=el('div','pt-story-list'),more=btn('顯示更多'),bookName=el('p','dialog-note');query.type='search';query.maxLength=200;query.placeholder='輸入人名、地點、對話';query.setAttribute('aria-label','跨章字幕關鍵字');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const actions=el('div','pt-story-actions');actions.append(go,cancel);search.inner.append(bookName,query,actions,status,list,more,el('p','dialog-note','只掃描已匯入的 LRC；最多收集 500 筆。選擇結果會要求確認，跨章後保持暫停。'));
+ let book=null,generation=0,hits=[],shown=0,running=false;const maxHits=500;
+ function stop(){generation++;running=false;go.disabled=false;cancel.disabled=true;}
+ function showSearch(){stop();book=state.current?.book||state.selectedBook;if(!book){toast('請先選擇小說');return;}bookName.textContent=bookTitle(book);query.value='';hits=[];shown=0;list.replaceChildren();more.hidden=true;status.textContent='搜尋已匯入的本書所有章節。';openDialog(search.d.id);}
+ function appendHits(){const batch=hits.slice(shown,shown+40);for(const hit of batch){const b=btn('','btn btn-quiet pt-story-result');b.append(el('small','',chapterDisplayName(hit.name)+' · '+formatTime(hit.time)),el('span','',hit.text));b.addEventListener('click',()=>void jump(hit));list.append(b);}shown+=batch.length;more.hidden=shown>=hits.length;}
+ async function jump(hit){
+   const track=state.tracks.find(t=>t.id===hit.id&&t.book===book);
+   if(!track||track.lrcText!==hit.source){status.textContent='章節已更新或移除，請重新搜尋。';return;}
+   if(ptHSnapshot||state.importJob||state.episodeDeleteRunning||state.suppressProgressWrites){status.textContent='保活、匯入或資料操作進行中；請先停止操作再跳轉。';return;}
+   const same=state.current?.id===track.id;
+   if(!same&&!window.confirm('切換至 '+chapterDisplayName(track.name)+' 並暫停於搜尋結果？'))return;
+   if(!same){stop();await loadTrack(track,{autoplay:false});}
+   const token=state.loadingToken,source=state.fileUrl;
+   if(!source||state.current?.id!==track.id||$('playBtn').disabled){status.textContent='此章 MP3 未匯入或無法讀取。';return;}
+   if(audio.readyState<1){await new Promise(resolve=>{let timer;const done=()=>{clearTimeout(timer);audio.removeEventListener('loadedmetadata',done);audio.removeEventListener('error',done);resolve();};audio.addEventListener('loadedmetadata',done,{once:true});audio.addEventListener('error',done,{once:true});timer=setTimeout(done,5000);});}
+   if(token!==state.loadingToken||state.current?.id!==track.id||state.fileUrl!==source||ptHSnapshot||!search.d.open){status.textContent='播放狀態已變更，跳轉取消。';return;}
+   const time=ptStorySeekTime(hit.time,state.delay,audio.duration);if(time===null){status.textContent='音訊尚未就緒，請再試。';return;}
+   try{audio.currentTime=time;state.userScrollUntil=0;updateLyrics(true);updateImmersiveUI(true);updateProgressDisplay();void saveProgress();closeDialog(search.d.id);}catch(_){status.textContent='目前無法跳轉音訊。';}
+ }
+ async function scan(){
+   stop();const q=ptSearchNormalize(query.value);if(!q){status.textContent='請輸入關鍵字。';return;}const token=generation,tracks=sortedBookTracks(book);hits=[];shown=0;list.replaceChildren();more.hidden=true;go.disabled=true;cancel.disabled=false;running=true;let scanned=0,limited=false;
+   try{for(const t of tracks){if(token!==generation||!search.d.open)return;const lines=parseLRC(t.lrcText||'');for(const i of ptSearchMatches(lines,q)){if(hits.length>=maxHits){limited=true;break;}const line=lines[i];hits.push({id:t.id,name:t.name,time:line.time,text:line.text,source:t.lrcText});}scanned++;if(limited)break;if(scanned%4===0){status.textContent='掃描 '+scanned+' / '+tracks.length+' 章 · '+hits.length+' 筆';await new Promise(r=>setTimeout(r,0));}}
+   if(token!==generation)return;status.textContent=(limited?'已達 500 筆上限，請縮小關鍵字。':'找到 '+hits.length+' 筆。')+' 已掃描 '+scanned+' / '+tracks.length+' 章。';appendHits();
+   }catch(e){if(token===generation)status.textContent='搜尋未完成，請重新搜尋。';}finally{if(token===generation){running=false;go.disabled=false;cancel.disabled=true;}}
+ }
+ go.addEventListener('click',()=>void scan());cancel.addEventListener('click',()=>{if(running){stop();status.textContent='已停止掃描 · 保留 '+hits.length+' 筆結果';appendHits();}});query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!running){e.preventDefault();void scan();}});more.addEventListener('click',appendHits);search.d.addEventListener('close',()=>{stop();hits=[];list.replaceChildren();});
+ const add=(host,label,action,cls)=>{if(!host)return;const b=btn(label,cls);b.addEventListener('click',action);host.append(b);return b;};
+ const currentSearch=$('ptReadingSearch')?.querySelector('.dialog-inner');add(currentSearch,'搜尋整本小說',()=>{closeDialog('ptReadingSearch');showSearch();});
+ const moreHost=$('ptUiMoreDialog')?.querySelector('.pt-ui-more-grid');add(moreHost,'🌲 閱讀旅程',()=>{closeDialog('ptUiMoreDialog');showDashboard();});add(moreHost,'⌕ 跨章搜尋',()=>{closeDialog('ptUiMoreDialog');showSearch();});
+ const lib=$('bookGrid');if(lib){const b=btn('🌲 閱讀旅程 / 完成率');b.addEventListener('click',showDashboard);lib.before(b);}
+ const theme=$('themeDialog')?.querySelector('.dialog-inner');if(theme){const label=el('label','check-row'),toggle=el('input');toggle.type='checkbox';try{toggle.checked=localStorage.getItem('pt-story-motion-v46')==='1';}catch(_){}label.append(toggle,document.createTextNode(' 森林時光 · 光影變化（預覽）'));theme.append(label);const update=()=>{document.body.dataset.ptStoryMotion=toggle.checked?'on':'off';try{localStorage.setItem('pt-story-motion-v46',toggle.checked?'1':'0');}catch(_){}syncScene();};toggle.addEventListener('change',update);update();}
+ function syncScene(){document.body.dataset.ptStoryScene=ptStoryScene(new Date().getHours());document.body.classList.toggle('pt-story-background',document.hidden||!state.themeMotion||!!$('ptEco')?.checked);}
+ for(const host of [$('storyArt'),$('immersiveMode')?.querySelector('.im-background')])if(host){const n=el('div','pt-story-atmosphere');n.setAttribute('aria-hidden','true');host.append(n);}
+ document.addEventListener('visibilitychange',syncScene);window.addEventListener('pageshow',syncScene);audio.addEventListener('play',syncScene);$('ptEco')?.addEventListener('change',syncScene);new MutationObserver(syncScene).observe(document.body,{attributes:true,attributeFilter:['data-theme-motion','data-ui-theme','data-pt-eco']});syncScene();
+ const night=el('dialog','pt-story-night');night.id='ptStoryNight';night.setAttribute('aria-label','深夜防誤觸模式');const n=el('div','pt-story-night-inner'),leave=btn('退出深夜模式');n.append(el('span','','☾'),el('p','','深夜閱讀 · 保留現有播放及睡眠定時'),leave);night.append(n);document.body.append(night);leave.addEventListener('click',()=>closeDialog(night.id));const sleep=$('sleepDialog')?.querySelector('.dialog-inner');add(sleep,'☾ 開啟深夜防誤觸模式',()=>{closeDialog('sleepDialog');openDialog(night.id);});
 }
 
 start();

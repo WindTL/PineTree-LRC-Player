@@ -1,0 +1,21 @@
+name: Living Story regression
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'version.json'
+      - 'tests/living-story-regression.cjs'
+      - '.github/workflows/living-story-regression.yml'
+  push:
+    branches: ['upgrade/v4.6-reading-search']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/living-story-regression.cjs
