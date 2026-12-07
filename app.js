@@ -3176,7 +3176,7 @@ function ptStoryInstall(){
 function ptWorldZone(n){const thresholds=[0,5,25,100,300,1000];let z=0;for(let i=1;i<thresholds.length;i++)if(Number(n)>=thresholds[i])z=i;return z;}
 function ptWorldAllowed({enabled,visible,motion,eco,reduced,supported,active}){return !!(enabled&&visible&&motion&&!eco&&!reduced&&supported&&active);}
 function ptWorldWeather(theme,choice,zone,hour){if(choice==='clear')return 'clear';if(choice==='rain')return 'rain';if(choice==='snow')return 'snow';if(theme==='christmas-season')return 'snow';if(theme==='capybara-onsen')return 'mist';return zone===4?'mist':zone===3&&hour>=17?'mist':'clear';}
-function ptWorldNext(theme,x,r,action){const u=Math.max(0,Math.min(.999999,Number(r)||0));if(theme==='forest-reading'){const choices=['forage','chase','rest','hop'];const kind=action==='feed'?'forage':choices[Math.floor(u*4)];const target=kind==='rest'?x:action==='feed'?320:kind==='chase'?(35+(Math.floor(u*36)*73)%570):Math.round(80+u*480);return {kind,x:target};}if(theme==='christmas-season')return {kind:'sleigh',x:x>320?60:580};return {kind:action==='feed'?'yuzu':'soak',x:action==='feed'?340:Math.round(255+u*130)};}
+function ptWorldNext(theme,x,r,action,flyX){const u=Math.max(0,Math.min(.999999,Number(r)||0));if(theme==='forest-reading'){const choices=['forage','chase','rest','hop'];const kind=action==='feed'?'forage':choices[Math.floor(u*4)];const target=kind==='rest'?x:action==='feed'?320:kind==='chase'?(Number.isFinite(flyX)?Math.max(35,Math.min(605,flyX)):Math.round(80+u*480)):Math.round(80+u*480);return {kind,x:target};}if(theme==='christmas-season')return {kind:'sleigh',x:action==='feed'?320:x>320?105:530};return {kind:action==='feed'?'yuzu':'soak',x:action==='feed'?340:Math.round(255+u*130)};}
 function ptWorldInstall(){
  if($('ptLivingWorld'))return;
  const zones=['初入森林','晨露小徑','松林深處','螢火秘境','月影湖畔','星河古樹'],limits=[0,5,25,100,300,1000];
@@ -3275,17 +3275,17 @@ function ptWorldInstall(){
   const hour=new Date().getHours(),t=currentTheme();ambient.hidden=!ambientVisible();
   if(dialog.open){paint(stage,t,zone,hour,false);action.textContent=t==='forest-reading'?'送一顆松果':t==='christmas-season'?'送出聖誕禮物':'放一顆柚子';}
   else if(stage.firstElementChild)stage.firstElementChild.dataset.moving='off';
-  if(!ambient.hidden)paint(ambient,state.uiTheme,zone,hour,true);else if(ambient.firstElementChild)ambient.firstElementChild.dataset.moving='off';
+  if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambient,state.uiTheme,z,hour,true);}else if(ambient.firstElementChild)ambient.firstElementChild.dataset.moving='off';
   action.disabled=!canMove(dialog.open);
   if(dialog.open&&!canMove(true))status.textContent='靜態景觀 · 動態效果已暫停。';
  }
  function move(host,t,x,userAction){
   const art=host.firstElementChild;if(!art||art.dataset.moving!=='on')return x;
-  const n=ptWorldNext(t,x,Math.random(),userAction),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
+  const flies=art.querySelectorAll('.ptw-fly'),fly=flies.length?flies[Math.floor(Math.random()*flies.length)]:null;const n=ptWorldNext(t,x,Math.random(),userAction,fly?Number(fly.getAttribute('cx')):null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
   const y=t==='forest-reading'?247:t==='christmas-season'?209:235;
   sprite.style.transform='translate('+n.x+'px,'+y+'px)';const face=sprite.querySelector('.ptw-animal-face');if(face){if(n.x!==x)face.style.scale=n.x<x?'-1 1':'1 1';}
   art.dataset.action=n.kind;art.dataset.gift=userAction==='feed'?'on':'off';
-  if(host===stage)status.textContent=({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
+  if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
   return n.x;
  }
  function tick(){timer=null;if(!canMove(dialog.open||!ambient.hidden))return;render();if(dialog.open)panelX=move(stage,currentTheme(),panelX);else if(!ambient.hidden)ambientX=move(ambient,state.uiTheme,ambientX);schedule();}
