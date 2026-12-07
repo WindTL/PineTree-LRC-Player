@@ -3177,26 +3177,32 @@ function ptWorldZone(n){const thresholds=[0,5,25,100,300,1000];let z=0;for(let i
 function ptWorldAllowed({enabled,visible,motion,eco,reduced,supported,active}){return !!(enabled&&visible&&motion&&!eco&&!reduced&&supported&&active);}
 function ptWorldWeather(theme,choice,zone,hour){if(choice==='clear')return 'clear';if(choice==='rain')return 'rain';if(choice==='snow')return 'snow';if(theme==='christmas-season')return 'snow';if(theme==='capybara-onsen')return 'mist';return zone===4?'mist':zone===3&&hour>=17?'mist':'clear';}
 function ptWorldNext(theme,x,r,action,flyX){const u=Math.max(0,Math.min(.999999,Number(r)||0));if(theme==='forest-reading'){const choices=['forage','chase','rest','hop'];const kind=action==='feed'?'forage':choices[Math.floor(u*4)];const target=kind==='rest'?x:action==='feed'?320:kind==='chase'?(Number.isFinite(flyX)?Math.max(35,Math.min(605,flyX)):Math.round(80+u*480)):Math.round(80+u*480);return {kind,x:target};}if(theme==='christmas-season')return {kind:'sleigh',x:action==='feed'?320:x>320?105:530};return {kind:action==='feed'?'yuzu':'soak',x:action==='feed'?340:Math.round(255+u*130)};}
+function ptWorldSpriteSize(theme){return theme==='christmas-season'?1.55:theme==='capybara-onsen'?2.05:2.25;}
+function ptWorldSpriteX(theme,x){const margin=theme==='christmas-season'?175:115;return Math.max(margin,Math.min(640-margin,Number.isFinite(x)?x:320));}
 function ptWorldInstall(){
  if($('ptLivingWorld'))return;
  const zones=['初入森林','晨露小徑','松林深處','螢火秘境','月影湖畔','星河古樹'],limits=[0,5,25,100,300,1000];
  const supported=['forest-reading','christmas-season','capybara-onsen'];
  const names={'forest-reading':'森夜秘境','christmas-season':'雪夜小鎮','capybara-onsen':'柚香溫泉'};
- const key='pinetree-living-world-v47';
- let settings={ambient:false,weather:'auto',theme:'auto'};
- try{const saved=JSON.parse(localStorage.getItem(key)||'{}');settings={ambient:saved.ambient===true,weather:['auto','clear','rain','snow'].includes(saved.weather)?saved.weather:'auto',theme:supported.includes(saved.theme)?saved.theme:'auto'};}catch(_){}
+ const key='pinetree-living-world-v471';
+ let settings={ambient:true,weather:'auto',theme:'auto'};
+ try{const fresh=localStorage.getItem(key),saved=JSON.parse(fresh||localStorage.getItem('pinetree-living-world-v47')||'{}');settings={ambient:fresh?saved.ambient!==false:true,weather:['auto','clear','rain','snow'].includes(saved.weather)?saved.weather:'auto',theme:supported.includes(saved.theme)?saved.theme:'auto'};}catch(_){}
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(settings));}catch(_){}};
  const el=(tag,cls='',txt='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n;};
  const btn=(txt,cls='btn btn-quiet')=>{const n=el('button',cls,txt);n.type='button';return n;};
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const style=el('style');style.textContent='\
 .pt-world-dialog .dialog-inner{display:grid;gap:10px;min-width:0}\
-.pt-world-stage{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:16px;aspect-ratio:640/300;background:#071d1b;isolation:isolate}\
-.pt-world-stage svg,.pt-world-ambient svg{display:block;width:100%;height:100%}\
-.pt-world-stage[data-clock="day"] .ptw-sky{fill:#315a59}.pt-world-stage[data-clock="dawn"] .ptw-sky{fill:#72564f}.pt-world-stage[data-clock="dusk"] .ptw-sky{fill:#4c4054}\
-.pt-world-ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:paint;opacity:.74}\
-.pt-world-ambient[hidden]{display:none!important}.pt-world-ambient svg{position:absolute;right:0;bottom:0;width:min(54vw,420px);height:auto;max-height:38%;overflow:visible}\
-.pt-world-ambient .ptw-scenery{display:none}.pt-world-ambient .ptw-lake{opacity:.7}\
+.pt-world-dialog{width:min(96vw,1050px)!important;max-width:1050px!important;max-height:94dvh!important}.pt-world-dialog .dialog-inner{overflow-y:auto;max-height:90dvh}\
+.pt-world-stage{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:16px;aspect-ratio:640/300;background:#071d1b;isolation:isolate;width:100%;max-height:56dvh;min-height:130px}\
+.pt-world-stage svg,.pt-world-ambient svg{display:block;width:100%;height:100%;pointer-events:none}\
+.pt-world-stage[data-clock="day"] .ptw-sky,.pt-world-ambient[data-clock="day"] .ptw-sky{fill:#315a59}.pt-world-stage[data-clock="dawn"] .ptw-sky,.pt-world-ambient[data-clock="dawn"] .ptw-sky{fill:#72564f}.pt-world-stage[data-clock="dusk"] .ptw-sky,.pt-world-ambient[data-clock="dusk"] .ptw-sky{fill:#4c4054}\
+.pt-world-ambient{position:relative!important;inset:auto!important;z-index:2!important;flex:0 0 auto!important;align-self:stretch;width:100%;height:clamp(110px,20dvh,205px);margin:4px auto 8px;overflow:hidden;isolation:isolate;contain:paint;opacity:1!important;border:1px solid #c7ba7955;border-radius:15px;background:radial-gradient(ellipse at 50% 80%,#28595a,#102a32 60%,#071c22);box-shadow:0 5px 14px #0004}\
+.pt-world-ambient[hidden]{display:none!important}.pt-world-ambient svg{position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:hidden}\
+.pt-world-ambient .ptw-scenery{display:block}.pt-world-ambient .ptw-lake{opacity:1}.pt-world-stage-tools{position:absolute;z-index:2;right:6px;top:6px;display:flex;gap:5px;align-items:center}.pt-world-stage-tools button{border:1px solid #b5cbbd88;border-radius:9px;background:#091c22dd;color:#f1eedb;min-height:32px;padding:5px 8px;font:600 12px system-ui;cursor:pointer}.pt-world-stage-tools button:focus-visible{outline:2px solid #f7dda0}\
+.pt-world-ambient .ptw-water{opacity:.78}.pt-world-ambient .ptw-fly{filter:drop-shadow(0 0 3px #ffde82)}\
+@media(max-height:560px) and (orientation:landscape){.pt-world-ambient{height:clamp(64px,19dvh,100px);margin:2px auto 5px}.pt-world-stage{max-height:52dvh;min-height:100px}.pt-world-stage-tools button{min-height:28px;padding:3px 6px}}\
+@media(max-width:600px) and (orientation:portrait){.pt-world-ambient{height:clamp(105px,17dvh,158px)}}\
 .pt-world-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pt-world-controls select{min-height:40px;max-width:100%}\
 .pt-world-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pt-world-map button{white-space:normal;min-height:57px;overflow-wrap:anywhere;padding:7px 4px;border:1px solid var(--border);border-radius:12px}.pt-world-map button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.pt-world-map button:disabled{opacity:.55}\
 .pt-world-map small{display:block;font-size:11px;margin-top:3px}.pt-world-dialog .dialog-note{overflow-wrap:anywhere}\
@@ -3244,10 +3250,10 @@ function ptWorldInstall(){
   const squirrel='<g class="ptw-animal-face"><path class="ptw-tail" d="M-9 -3C-37 0 -47 -20 -37 -42C-29 -60 -7 -45 -15 -30C-20 -19 -31 -21 -26 -11Q-20 -4 -9 -12Z" fill="#b76a3f" stroke="#693d2b" stroke-width="1.5"/><ellipse cx="0" cy="-12" rx="16" ry="12" fill="#b87847"/><ellipse cx="5" cy="-9" rx="10" ry="8" fill="#e9c69a"/><g class="ptw-head"><circle cx="15" cy="-23" r="12" fill="#c98a55"/><path d="M8 -31L9 -43 16 -33M19 -32L24 -42 26 -29Z" fill="#c98a55"/><ellipse cx="23" cy="-19" rx="6" ry="5" fill="#f0d6af"/><circle cx="19" cy="-25" r="2.4" fill="#202322"/><circle cx="28" cy="-20" r="2" fill="#36251f"/></g><path class="ptw-leg" d="M-8 -5L-13 1h8M9 -5L15 1h7" stroke="#71492e" stroke-width="4" stroke-linecap="round" fill="none"/></g>';
   const capy='<g class="ptw-animal-face"><ellipse cx="0" cy="-12" rx="37" ry="21" fill="#a78664"/><g class="ptw-head"><rect x="11" y="-40" width="33" height="32" rx="12" fill="#b99876"/><circle cx="19" cy="-40" r="5" fill="#8b6a50"/><circle cx="37" cy="-39" r="5" fill="#8b6a50"/><ellipse cx="36" cy="-17" rx="13" ry="8" fill="#94775b"/><circle cx="36" cy="-29" r="2.4" fill="#262522"/><path d="M42 -20l6 1" stroke="#47362e" stroke-width="2"/></g><path d="M-38 1Q-4 -6 39 1" stroke="#bce3d7" stroke-width="3" fill="none"/></g>';
   const sleigh='<g class="ptw-animal-face"><path d="M-47 -3h48q14 0 19 -8M-43 -11h46q9 0 13 -5" fill="none" stroke="#f4ce75" stroke-width="3" stroke-linecap="round"/><path d="M-45 -24h52l-7 15h-38Z" fill="#bf3546"/><rect x="-42" y="-39" width="16" height="16" rx="2" fill="#d8b15b"/><path d="M-34 -39v16M-42 -32h16" stroke="#a33240" stroke-width="2"/><circle cx="-13" cy="-32" r="10" fill="#dc4e53"/><circle cx="-10" cy="-44" r="7" fill="#f0c6a7"/><path d="M-20 -46l10 -12 9 12Z" fill="#df4753"/><path d="M-18 -44q7 10 13 0" fill="#fff2e3"/><path d="M4 -20L46 -20" stroke="#e0b66a" stroke-width="2"/><g fill="#a47b54" stroke="#714b36" stroke-width="1.4"><ellipse cx="55" cy="-20" rx="13" ry="8"/><ellipse cx="86" cy="-20" rx="13" ry="8"/><path d="M60 -25l5 -15 8 5 -4 11M91 -25l5 -15 8 5 -4 11"/><path d="M48 -15l-5 9m17 -9l6 9m13 -9l-5 9m17 -9l6 9" stroke-width="3"/></g><path d="M66 -39l-4 -9m4 7l6 -7m25 9l-4 -9m4 7l6 -7" fill="none" stroke="#d5b284" stroke-width="2"/></g>';
-  const object=christmas?sleigh:onsen?capy:squirrel;
+  const object='<g transform="scale('+ptWorldSpriteSize(theme)+')">'+(christmas?sleigh:onsen?capy:squirrel)+'</g>';
   const gift=christmas?'<g class="ptw-gift" transform="translate(320 229)"><rect x="-9" y="-14" width="18" height="14" rx="2" fill="#c24f4e"/><path d="M0 -14v14M-9 -8H9M0 -14q-15 -10 -10 -15q10 -2 10 15q15 -10 10 -15q-10 -2 -10 15" stroke="#f8d980" fill="none" stroke-width="2"/></g>':onsen?'<circle class="ptw-gift" cx="340" cy="238" r="8" fill="#f5ce57"/>':'<g class="ptw-gift" transform="translate(320 246)"><ellipse cy="-6" rx="5" ry="9" fill="#825333"/><path d="M-4 -12l8 4m-8 0l8 4m-6 0l4 3" stroke="#d4a66e" stroke-width="1.2"/></g>';
   const y=christmas?209:onsen?235:247;
-  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="0 0 640 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+scenery+water+particles+weather+gift+'<g class="ptw-animal" style="transform:translate(270px,'+y+'px)">'+object+'</g></svg>';
+  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="'+(ambient?'0 86 640 214':'0 0 640 300')+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+scenery+water+particles+weather+gift+'<g class="ptw-animal" style="transform:translate(270px,'+y+'px)">'+object+'</g></svg>';
  }
  const dialog=el('dialog','drawer-dialog pt-world-dialog');dialog.id='ptLivingWorld';dialog.setAttribute('aria-label','Living World 生命世界');
  const inner=el('div','dialog-inner'),head=el('div','dialog-head'),title=el('h2','','🌲 Living World · 生命世界'),close=btn('×','close-action');close.setAttribute('aria-label','關閉生命世界');head.append(title,close);
@@ -3255,10 +3261,10 @@ function ptWorldInstall(){
  weather.setAttribute('aria-label','場景天氣');theme.setAttribute('aria-label','生命世界主題');
  for(const [v,t] of [['auto','天氣：自動'],['clear','晴朗'],['rain','細雨'],['snow','飄雪']])weather.add(new Option(t,v));weather.value=settings.weather;
  for(const [v,t] of [['auto','世界：跟隨主題'],...supported.map(v=>[v,names[v]])])theme.add(new Option(t,v));theme.value=settings.theme;
- const ambientLabel=el('label','check-row'),ambientToggle=el('input');ambientToggle.type='checkbox';ambientToggle.checked=settings.ambient;ambientLabel.append(ambientToggle,document.createTextNode(' 在沉浸播放器背景顯示生命世界（可關閉）'));
+ const ambientLabel=el('label','check-row'),ambientToggle=el('input');ambientToggle.type='checkbox';ambientToggle.checked=settings.ambient;ambientLabel.append(ambientToggle,document.createTextNode(' 在普通及沉浸播放器顯示大幅生命景觀（可關閉）'));
  const note=el('p','dialog-note','解鎖進度只依目前小說已完成章節；天氣為本機視覺情境，不是即時氣象。低耗電、減少動態、背景及鎖屏時停止新動畫；不改動音訊與字幕。');
  controls.append(action,weather,theme);inner.append(head,bookInfo,stage,status,controls,ambientLabel,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
- const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('aria-hidden','true');$('immersiveMode')?.append(ambient);
+ const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');normalSlot?.before(ambient);expand.addEventListener('click',show);hide.addEventListener('click',()=>{settings.ambient=false;ambientToggle.checked=false;save();sync();});
  let zone=0,unlocked=0,worldBook=null,timer=null,suspended=false,stageKey='',ambientKey='',panelX=270,ambientX=270;
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
@@ -3269,26 +3275,26 @@ function ptWorldInstall(){
   for(let i=0;i<zones.length;i++){const b=btn(['🌱','🌿','🌲','✨','🌙','🌳'][i]+' '+zones[i]);b.append(el('small','',i<=unlocked?'已解鎖':limits[i]+' 章解鎖'));b.disabled=i>unlocked;b.setAttribute('aria-pressed',String(i===zone));b.addEventListener('click',()=>{zone=i;refreshMap();render();schedule();});map.append(b);}
  }
  function canMove(active){return ptWorldAllowed({enabled:true,visible:!document.hidden&&!suspended,motion:state.themeMotion,eco:document.body.dataset.ptEco==='on',reduced:reduced.matches,supported:true,active});}
- function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){host.innerHTML=scene(t,z,isAmbient);if(isAmbient){ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);host.dataset.clock=ptStoryScene(hour);art.dataset.moving=canMove(true)?'on':'off';}
- function ambientVisible(){return settings.ambient&&state.immersive&&supported.includes(state.uiTheme)&&!dialog.open&&!document.hidden&&!suspended;}
+ function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){host.innerHTML=scene(t,z,isAmbient);if(isAmbient){ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);art.dataset.moving=canMove(true)?'on':'off';}
+ function ambientVisible(){const slot=state.immersive?immSlot:normalSlot;if(!slot||!settings.ambient||!supported.includes(state.uiTheme)||dialog.open||document.hidden||suspended)return false;if(!state.immersive&&(state.lyricsMax||state.focusMode))return false;return !!slot.getClientRects().length;}
  function render(){
-  const hour=new Date().getHours(),t=currentTheme();ambient.hidden=!ambientVisible();
+  const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&ambient.nextElementSibling!==slot)slot.before(ambient);ambient.hidden=!ambientVisible();
   if(dialog.open){paint(stage,t,zone,hour,false);action.textContent=t==='forest-reading'?'送一顆松果':t==='christmas-season'?'送出聖誕禮物':'放一顆柚子';}
   else if(stage.firstElementChild)stage.firstElementChild.dataset.moving='off';
-  if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambient,state.uiTheme,z,hour,true);}else if(ambient.firstElementChild)ambient.firstElementChild.dataset.moving='off';
+  if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambientArt,state.uiTheme,z,hour,true);}else if(ambientArt.firstElementChild)ambientArt.firstElementChild.dataset.moving='off';
   action.disabled=!canMove(dialog.open);
   if(dialog.open&&!canMove(true))status.textContent='靜態景觀 · 動態效果已暫停。';
  }
  function move(host,t,x,userAction){
   const art=host.firstElementChild;if(!art||art.dataset.moving!=='on')return x;
   const flies=art.querySelectorAll('.ptw-fly'),fly=flies.length?flies[Math.floor(Math.random()*flies.length)]:null;const n=ptWorldNext(t,x,Math.random(),userAction,fly?Number(fly.getAttribute('cx')):null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
-  const y=t==='forest-reading'?247:t==='christmas-season'?209:235;
+  const y=t==='forest-reading'?247:t==='christmas-season'?209:235;n.x=ptWorldSpriteX(t,n.x);
   sprite.style.transform='translate('+n.x+'px,'+y+'px)';const face=sprite.querySelector('.ptw-animal-face');if(face){if(n.x!==x)face.style.scale=n.x<x?'-1 1':'1 1';}
   art.dataset.action=n.kind;art.dataset.gift=userAction==='feed'?'on':'off';
   if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
   return n.x;
  }
- function tick(){timer=null;if(!canMove(dialog.open||!ambient.hidden))return;render();if(dialog.open)panelX=move(stage,currentTheme(),panelX);else if(!ambient.hidden)ambientX=move(ambient,state.uiTheme,ambientX);schedule();}
+ function tick(){timer=null;if(!canMove(dialog.open||!ambient.hidden))return;render();if(dialog.open)panelX=move(stage,currentTheme(),panelX);else if(!ambient.hidden)ambientX=move(ambientArt,state.uiTheme,ambientX);schedule();}
  function schedule(reset=false){const allowed=canMove(dialog.open||!ambient.hidden);if(timer!==null&&(!allowed||reset)){clearTimeout(timer);timer=null;}if(allowed&&timer===null)timer=setTimeout(tick,5500+Math.random()*4000);}
  function sync(){render();schedule();}
  function show(){refreshMap(true);openDialog(dialog.id);render();if(canMove(true))panelX=move(stage,currentTheme(),panelX);schedule();}
@@ -3300,7 +3306,7 @@ function ptWorldInstall(){
  weather.addEventListener('change',()=>{settings.weather=weather.value;save();sync();});ambientToggle.addEventListener('change',()=>{settings.ambient=ambientToggle.checked;save();sync();});
  document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>{suspended=true;sync();});window.addEventListener('pageshow',()=>{suspended=false;sync();});
  if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
- new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-ui-theme','data-theme-motion','data-pt-eco']});
+ window.addEventListener('resize',sync,{passive:true});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-ui-theme','data-theme-motion','data-pt-eco']});
  sync();
 }
 
