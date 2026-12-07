@@ -76,18 +76,25 @@ assert.equal(run("ptWorldSpriteX('forest-reading',640)"),525);
 assert.equal(run("ptWorldSpriteX('christmas-season',0)"),175);
 assert.equal(run("ptWorldSpriteX('christmas-season',640)"),465);
 assert.match(world,/normalSlot=\$\('lyricsWindow'\),immSlot=\$\('imLyrics'\)/);
-assert.match(world,/slot\.before\(ambient,restoreStrip\)/);
 assert.match(world,/z-index:2!important;flex:0 0 auto!important/);
 assert.match(world,/state\.lyricsMax\|\|state\.focusMode/);
 assert.match(world,/hide\.addEventListener\('click',\(\)=>setAmbient\(false\)\)/);
 assert.doesNotMatch(world,/max-height:38%|min\(54vw,420px\)/);
 console.log('PASS Living World 4.7.1: enlarged sprites, bounds, in-flow stage, hide and focus guards');
 
-assert.match(world,/restoreButton\.addEventListener\('click',\(\)=>setAmbient\(true\)\)/);
 assert.match(world,/function setAmbient\(value\)\{settings\.ambient=!!value;save\(\);sync\(\);\}/);
-assert.match(world,/restoreStrip\.hidden=settings\.ambient\|\|!ambientEligible\(\)/);
 assert.match(world,/inner\.append\(head,ambientLabel,controls,bookInfo,stage/);
 assert.match(world,/\.pt-world-controls\{display:flex!important/);
 assert.match(world,/\.pt-world-dialog \.dialog-inner\{display:flex!important/);
 assert.match(world,/ambientToggle\.addEventListener\('click',\(\)=>setAmbient\(!settings\.ambient\)\)/);
 console.log('PASS Living World v4.7.2: reversible collapse, visible settings and safe layout');
+
+assert.match(world,/slot\.before\(ambient\)/);
+assert.match(world,/normalQuick=\$\('ptUiRegion-context'\)\|\|document\.querySelector\('\.app-shell \.listen-extras'\)/);
+assert.match(world,/immQuick=\$\('ptImQuickActions'\)/);
+assert.match(world,/addQuickToggle\(normalQuick,'ptWorldQuickNormal'/);
+assert.match(world,/addQuickToggle\(immQuick,'ptWorldQuickImmersive'/);
+assert.match(world,/control\.addEventListener\('click',\(\)=>setAmbient\(!settings\.ambient\)\)/);
+assert.match(world,/control\.textContent=settings\.ambient\?'🌲 收合景觀':'🌲 展開景觀'/);
+assert.doesNotMatch(world,/restoreStrip|restoreButton|pt-world-restore/);
+console.log('PASS Living World v4.7.3: both quick settings toggles; no standalone restore strip');
