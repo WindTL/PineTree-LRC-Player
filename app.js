@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4702';
-window.PineTreeAppRelease='4702';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4703';
+window.PineTreeAppRelease='4703';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4702',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4703',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4702',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4703',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -2913,7 +2913,7 @@ async function start(){
     state.db=await openDatabase();await migrateLegacyBooks();await refreshLibrary();
     await restoreChapterIndex();
     await syncRestoreTask;await activateLinkedSyncAfterStartup();
-    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.7.2：Living World 一鍵展開 · H7 音訊核心',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
+    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.7.3：Living World 快捷設定 · H7 音訊核心',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
     const interrupted=localStorage.getItem(IMPORT_CHECKPOINT_KEY);
     if(interrupted){try{const p=JSON.parse(interrupted);toast(`上次匯入可能中斷（${p.done||0}/${p.total||'?'} 組）；重新選相同文件可接續並略過已有章節`,8000);}catch{}localStorage.removeItem(IMPORT_CHECKPOINT_KEY);}
     if(pendingSyncedResumeId()){
@@ -3023,7 +3023,7 @@ function ptRInstall(){
     input.checked=input.value===ptRMode;input.addEventListener('change',()=>{if(!input.checked)return;ptHHardStop('切換模式');ptRInvalidate('切換模式');ptRStop('切換模式',true);ptRMode=input.value;ptRBlocked=false;try{localStorage.setItem(PT_R_MODE,ptRMode==='standard'?'standard':'smart');}catch(_){}ptRStatus(ptRMode==='standard'?'標準模式':ptRMode==='smart'?'智慧恢復已啟用':ptRMode==='silent'?'Silent Hold 已選擇 · 本次使用':'實驗模式 · 本次使用');ptRLog('設定模式');if(ptRMode==='experimental')ptRKeep();});
   }
   ptRStatus(ptRMode==='smart'?'智慧恢復已啟用':'標準模式');
-  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.7.2 Living World · H7 audio\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
+  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.7.3 Living World · H7 audio\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
   $('ptRecoveryClear')?.addEventListener('click',()=>{ptRHistory=[];try{localStorage.removeItem(PT_R_LOG);}catch(_){}if($('ptRecoveryDiagnostic'))$('ptRecoveryDiagnostic').textContent='';});
   audio.addEventListener('pause',()=>{if(!audio.paused)return;ptRPausedAt=Date.now();ptRInvalidate('audio pause');ptRKeep();});
   audio.addEventListener('play',()=>{ptRBlocked=false;ptRStop('audio play');ptRLog('audio play');});
@@ -3203,7 +3203,7 @@ function ptWorldInstall(){
 .pt-world-ambient .ptw-water{opacity:.78}.pt-world-ambient .ptw-fly{filter:drop-shadow(0 0 3px #ffde82)}\
 @media(max-height:560px) and (orientation:landscape){.pt-world-ambient{height:clamp(64px,19dvh,100px);margin:2px auto 5px}.pt-world-stage{max-height:52dvh;min-height:100px}.pt-world-stage-tools button{min-height:28px;padding:3px 6px}}\
 @media(max-width:600px) and (orientation:portrait){.pt-world-ambient{height:clamp(105px,17dvh,158px)}}\
-.pt-world-controls{display:flex!important;position:relative!important;gap:8px;flex-wrap:wrap;align-items:center;min-height:44px;overflow:visible!important}.pt-world-controls select,.pt-world-controls button{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:40px;max-width:100%}.pt-world-controls select{display:block!important;width:auto!important;flex:1 1 135px}.pt-world-visibility{display:flex!important;visibility:visible!important;position:relative!important;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--panel-alt);color:var(--text);min-height:42px}.pt-world-visibility button,.pt-world-restore button{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:36px;border:1px solid #a2c59b;color:#f6efcc;background:#224b3b;border-radius:9px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}.pt-world-restore{display:flex!important;position:relative!important;z-index:2!important;flex:0 0 auto!important;align-items:center;justify-content:center;min-height:32px;margin:2px 0 5px}.pt-world-restore[hidden]{display:none!important}.pt-world-restore button{min-height:30px;padding:3px 12px;font-size:12px}.pt-world-ambient-art{position:absolute!important;inset:0;pointer-events:none!important}.pt-world-dialog .pt-world-stage{flex:0 0 auto!important}\
+.pt-world-controls{display:flex!important;position:relative!important;gap:8px;flex-wrap:wrap;align-items:center;min-height:44px;overflow:visible!important}.pt-world-controls select,.pt-world-controls button{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:40px;max-width:100%}.pt-world-controls select{display:block!important;width:auto!important;flex:1 1 135px}.pt-world-visibility{display:flex!important;visibility:visible!important;position:relative!important;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--panel-alt);color:var(--text);min-height:42px}.pt-world-visibility button,.pt-world-quick{white-space:nowrap;flex:0 0 auto}.pt-world-quick[hidden]{display:none!important}.pt-world-ambient-art{position:absolute!important;inset:0;pointer-events:none!important}.pt-world-dialog .pt-world-stage{flex:0 0 auto!important}\
 .pt-world-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pt-world-map button{white-space:normal;min-height:57px;overflow-wrap:anywhere;padding:7px 4px;border:1px solid var(--border);border-radius:12px}.pt-world-map button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.pt-world-map button:disabled{opacity:.55}\
 .pt-world-map small{display:block;font-size:11px;margin-top:3px}.pt-world-dialog .dialog-note{overflow-wrap:anywhere}\
 .ptw-animal{transform-box:view-box;transform-origin:0 0;transition:transform 3.7s linear}.ptw-animal-face{transform-box:fill-box;transform-origin:center}.ptw-tail,.ptw-leg,.ptw-head{transform-box:fill-box;transform-origin:center bottom}\
@@ -3264,7 +3264,7 @@ function ptWorldInstall(){
  const ambientLabel=el('div','pt-world-visibility'),ambientToggle=btn('顯示主畫面景觀','pt-world-toggle'),ambientStatus=el('span','','');ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientLabel.append(ambientToggle,ambientStatus);
  const note=el('p','dialog-note','解鎖進度只依目前小說已完成章節；天氣為本機視覺情境，不是即時氣象。低耗電、減少動態、背景及鎖屏時停止新動畫；不改動音訊與字幕。');
  controls.append(action,weather,theme);inner.append(head,ambientLabel,controls,bookInfo,stage,status,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
- const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');const restoreStrip=el('div','pt-world-restore'),restoreButton=btn('🌲 展開景觀','pt-world-restore-button');restoreStrip.hidden=true;restoreStrip.append(restoreButton);normalSlot?.before(ambient,restoreStrip);expand.addEventListener('click',show);hide.textContent='收合';hide.addEventListener('click',()=>setAmbient(false));restoreButton.addEventListener('click',()=>setAmbient(true));
+ const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');const normalQuick=$('ptUiRegion-context')||document.querySelector('.app-shell .listen-extras'),immQuick=$('ptImQuickActions');const quickButtons=[];function addQuickToggle(host,id,cls){if(!host)return;const control=btn('🌲 展開景觀',cls);control.id=id;control.addEventListener('click',()=>setAmbient(!settings.ambient));host.prepend(control);quickButtons.push(control);}addQuickToggle(normalQuick,'ptWorldQuickNormal','tiny-action pt-world-quick');addQuickToggle(immQuick,'ptWorldQuickImmersive','im-glass pt-world-quick');normalSlot?.before(ambient);expand.addEventListener('click',show);hide.textContent='收合';hide.addEventListener('click',()=>setAmbient(false));
  let zone=0,unlocked=0,worldBook=null,timer=null,suspended=false,stageKey='',ambientKey='',panelX=270,ambientX=270;
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
@@ -3280,7 +3280,7 @@ function ptWorldInstall(){
  function ambientVisible(){return settings.ambient&&ambientEligible();}
  function setAmbient(value){settings.ambient=!!value;save();sync();}
  function render(){
-  const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&(restoreStrip.nextElementSibling!==slot||ambient.nextElementSibling!==restoreStrip))slot.before(ambient,restoreStrip);ambient.hidden=!ambientVisible();restoreStrip.hidden=settings.ambient||!ambientEligible();ambientToggle.textContent=settings.ambient?'收合主畫面景觀':'🌲 顯示主畫面景觀';ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientStatus.textContent=settings.ambient?'已開啟 · 關閉此視窗後顯示':'已收合 · 可在主畫面一鍵展開';
+  const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&ambient.nextElementSibling!==slot)slot.before(ambient);ambient.hidden=!ambientVisible();for(const control of quickButtons){control.textContent=settings.ambient?'🌲 收合景觀':'🌲 展開景觀';control.setAttribute('aria-pressed',String(settings.ambient));control.hidden=!supported.includes(state.uiTheme);}ambientToggle.textContent=settings.ambient?'收合主畫面景觀':'🌲 顯示主畫面景觀';ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientStatus.textContent=settings.ambient?'已開啟 · 關閉此視窗後顯示':'已收合 · 可在快捷設定展開';
   if(dialog.open){paint(stage,t,zone,hour,false);action.textContent=t==='forest-reading'?'送一顆松果':t==='christmas-season'?'送出聖誕禮物':'放一顆柚子';}
   else if(stage.firstElementChild)stage.firstElementChild.dataset.moving='off';
   if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambientArt,state.uiTheme,z,hour,true);}else if(ambientArt.firstElementChild)ambientArt.firstElementChild.dataset.moving='off';
