@@ -18,7 +18,7 @@ for (const [p,expected] of Object.entries(manifest.files)) {
   hashes++;
 }
 const sandbox = vm.createContext({});
-const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime'];
+const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext'];
 for(const name of names) {
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -44,3 +44,26 @@ assert.equal(run("ptStorySeekTime(1,0,NaN)"),null);
 assert.match(source,/if\(ptHSnapshot\|\|state\.importJob/);
 assert.match(source,/await loadTrack\(track,\{autoplay:false\}\)/);
 console.log('PASS: 13 logic checks, 2 guard checks, 3 syntax checks, '+hashes+' resource hashes.');
+
+assert.equal(run("[0,4,5,24,25,99,100,299,300,999,1000].map(ptWorldZone).join(',')"),'0,0,1,1,2,2,3,3,4,4,5');
+assert.equal(run("ptWorldZone(-1)+ptWorldZone(NaN)"),0);
+assert.equal(run("ptWorldAllowed({enabled:true,visible:true,motion:true,supported:true,active:true})"),true);
+for(const key of ['enabled','visible','motion','supported','active'])assert.equal(run("ptWorldAllowed({...{enabled:true,visible:true,motion:true,supported:true,active:true},"+key+":false})"),false,key);
+for(const key of ['eco','reduced'])assert.equal(run("ptWorldAllowed({...{enabled:true,visible:true,motion:true,supported:true,active:true},"+key+":true})"),false,key);
+assert.equal(run("ptWorldWeather('christmas-season','auto',0,12)"),'snow');
+assert.equal(run("ptWorldWeather('capybara-onsen','auto',0,12)"),'mist');
+assert.equal(run("ptWorldWeather('forest-reading','clear',4,22)"),'clear');
+assert.equal(run("ptWorldNext('forest-reading',120,.2,'feed').x"),320);
+assert.equal(run("ptWorldNext('forest-reading',120,.4,null,441).x"),441);
+assert.equal(run("ptWorldNext('forest-reading',120,.6).x"),120);
+assert.equal(run("ptWorldNext('christmas-season',580,.2).x"),105);
+assert.equal(run("ptWorldNext('christmas-season',105,.2,'feed').x"),320);
+assert.equal(run("ptWorldNext('capybara-onsen',300,.3,'feed').kind"),'yuzu');
+const world=source.slice(source.indexOf('/* Living World v4.7.0.'));
+assert.match(world,/function ptWorldInstall\(\)/);
+assert.match(world,/pointer-events:none/);
+assert.match(world,/visibilitychange',sync/);
+assert.match(world,/clearTimeout\(timer\)/);
+assert.match(world,/ptStoryMetrics\(b\?sortedBookTracks\(b\):\[\],state\.progresses\)/);
+assert.doesNotMatch(world,/\baudio\.|\bindexedDB\b|\bMediaSession\b|\bloadTrack\(/);
+console.log('PASS Living World: milestone boundaries, motion gates, weather, target selection, local-only visual isolation.');
