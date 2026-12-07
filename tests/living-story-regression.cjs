@@ -18,7 +18,7 @@ for (const [p,expected] of Object.entries(manifest.files)) {
   hashes++;
 }
 const sandbox = vm.createContext({});
-const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext'];
+const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldSpriteSize','ptWorldSpriteX'];
 for(const name of names) {
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -67,3 +67,18 @@ assert.match(world,/clearTimeout\(timer\)/);
 assert.match(world,/ptStoryMetrics\(b\?sortedBookTracks\(b\):\[\],state\.progresses\)/);
 assert.doesNotMatch(world,/\baudio\.|\bindexedDB\b|\bMediaSession\b|\bloadTrack\(/);
 console.log('PASS Living World: milestone boundaries, motion gates, weather, target selection, local-only visual isolation.');
+
+assert.equal(run("ptWorldSpriteSize('forest-reading')"),2.25);
+assert.equal(run("ptWorldSpriteSize('capybara-onsen')"),2.05);
+assert.equal(run("ptWorldSpriteSize('christmas-season')"),1.55);
+assert.equal(run("ptWorldSpriteX('forest-reading',0)"),115);
+assert.equal(run("ptWorldSpriteX('forest-reading',640)"),525);
+assert.equal(run("ptWorldSpriteX('christmas-season',0)"),175);
+assert.equal(run("ptWorldSpriteX('christmas-season',640)"),465);
+assert.match(world,/normalSlot=\$\('lyricsWindow'\),immSlot=\$\('imLyrics'\)/);
+assert.match(world,/slot\.before\(ambient\)/);
+assert.match(world,/z-index:2!important;flex:0 0 auto!important/);
+assert.match(world,/state\.lyricsMax\|\|state\.focusMode/);
+assert.match(world,/ambientToggle\.checked=false;save\(\);sync\(\)/);
+assert.doesNotMatch(world,/max-height:38%|min\(54vw,420px\)/);
+console.log('PASS Living World 4.7.1: enlarged sprites, bounds, in-flow stage, hide and focus guards');
