@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4802';
-window.PineTreeAppRelease='4802';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4803';
+window.PineTreeAppRelease='4803';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4802',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4803',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4802',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4803',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -3177,6 +3177,7 @@ function ptWorldZone(n){const thresholds=[0,5,25,100,300,1000];let z=0;for(let i
 function ptWorldAllowed({enabled,visible,motion,eco,reduced,supported,active}){return !!(enabled&&visible&&motion&&!eco&&!reduced&&supported&&active);}
 function ptWorldWeather(theme,choice,zone,hour){if(choice==='clear')return 'clear';if(choice==='rain')return 'rain';if(choice==='snow')return 'snow';if(theme==='christmas-season')return 'snow';if(theme==='capybara-onsen')return 'mist';return zone===4?'mist':zone===3&&hour>=17?'mist':'clear';}
 function ptWorldNext(theme,x,r,action,flyX){const u=Math.max(0,Math.min(.999999,Number(r)||0));if(theme==='forest-reading'){const choices=['forage','chase','rest','hop'];const kind=action==='feed'?'forage':choices[Math.floor(u*4)];const target=kind==='rest'?x:action==='feed'?320:kind==='chase'?(Number.isFinite(flyX)?Math.max(35,Math.min(605,flyX)):Math.round(80+u*480)):Math.round(80+u*480);return {kind,x:target};}if(theme==='christmas-season')return {kind:'sleigh',x:action==='feed'?320:x>320?105:530};return {kind:action==='feed'?'yuzu':'soak',x:action==='feed'?340:Math.round(255+u*130)};}
+function ptWorldTravelMs(theme,from,to){return theme==='forest-reading'&&Math.abs(to-from)>=120?12000:3700;}
 function ptWorldSpriteSize(theme){return theme==='christmas-season'?1.55:theme==='capybara-onsen'?2.05:2.25;}
 function ptWorldSpriteX(theme,x){const margin=theme==='christmas-season'?175:115;return Math.max(margin,Math.min(640-margin,Number.isFinite(x)?x:320));}
 function ptWorldArtwork(theme,zone){
@@ -3235,6 +3236,7 @@ function ptWorldInstall(){
 .pt-world-art .ptw-gift{filter:drop-shadow(0 0 5px #ffd984)}\
 .pt-world-art .ptw-sprite-bob{transform-box:fill-box;transform-origin:center bottom}\
 .pt-world-art[data-moving="on"][data-action="rest"] .ptw-sprite-bob{animation:ptwBreathe 3.6s ease-in-out infinite}\
+.pt-world-art[data-moving="on"][data-crossing="on"] .ptw-sheet-4{animation:none!important;transform:none!important}.pt-world-art[data-moving="on"][data-crossing="on"] .ptw-sprite-bob{animation:ptwSlowCross 1.8s ease-in-out infinite}@keyframes ptwSlowCross{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}\
 @keyframes ptwBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.985)}}\
 .ptw-animal{transform-box:view-box;transform-origin:0 0;transition:transform 3.7s linear}.ptw-animal-face{transform-box:fill-box;transform-origin:center}.ptw-tail,.ptw-leg,.ptw-head{transform-box:fill-box;transform-origin:center bottom}\
 .ptw-fly{transform-box:fill-box;transform-origin:center;animation:ptwDrift 5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}\
@@ -3318,14 +3320,17 @@ function ptWorldInstall(){
  }
  function move(host,t,x,userAction){
   const art=host.firstElementChild;if(!art||art.dataset.moving!=='on')return x;
+  if(t==='forest-reading'&&squirrelArrivals.has(art))return x;
   const flies=art.querySelectorAll('.ptw-fly'),fly=flies.length?flies[Math.floor(Math.random()*flies.length)]:null;const n=ptWorldNext(t,x,Math.random(),userAction,fly?Number(fly.getAttribute('cx')):null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
   const y=ptWorldArtwork(t,0).y;n.x=ptWorldSpriteX(t,n.x);
+  const travelMs=ptWorldTravelMs(t,x,n.x);sprite.style.transitionDuration=travelMs+'ms';
+  if(t==='forest-reading')art.dataset.crossing=travelMs>3700?'on':'off';
   sprite.style.transform='translate('+n.x+'px,'+y+'px)';const face=sprite.querySelector('.ptw-animal-face');if(face&&n.x!==x)face.style.transform=n.x<x?'scaleX(-1)':'scaleX(1)';
-  // The run sheet must stop when the 3.7s position transition finishes.
+  // Stop sprite motion at arrival; long forest crossings use a stable frame and gentle bob.
   if(t==='forest-reading'){
    const previous=squirrelArrivals.get(art);if(previous!==undefined)clearTimeout(previous);
    if(n.x===x||n.kind==='rest'){n.kind='rest';squirrelArrivals.delete(art);}
-   else{const arrival=setTimeout(()=>{if(squirrelArrivals.get(art)!==arrival)return;squirrelArrivals.delete(art);art.dataset.action='rest';if(host===stage&&stage.firstElementChild===art&&dialog.open)status.textContent='小松鼠停在原地休息。';},3700);squirrelArrivals.set(art,arrival);}
+   else{const arrival=setTimeout(()=>{if(squirrelArrivals.get(art)!==arrival)return;squirrelArrivals.delete(art);art.dataset.crossing='off';art.dataset.action='rest';if(host===stage&&stage.firstElementChild===art&&dialog.open)status.textContent='小松鼠停在原地休息。';},travelMs);squirrelArrivals.set(art,arrival);}
   }
   art.dataset.action=n.kind;art.dataset.gift=userAction==='feed'?'on':'off';
   if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
