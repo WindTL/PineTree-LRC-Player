@@ -18,7 +18,7 @@ for (const [p,expected] of Object.entries(manifest.files)) {
   hashes++;
 }
 const sandbox = vm.createContext({});
-const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldSpriteSize','ptWorldSpriteX','ptWorldArtwork','ptWorldSpriteMarkup'];
+const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldTravelMs','ptWorldSpriteSize','ptWorldSpriteX','ptWorldArtwork','ptWorldSpriteMarkup'];
 for(const name of names) {
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -135,3 +135,12 @@ assert.match(world,/\.pt-world-ambient-art \.ptw-scenery\{display:none!important
 assert.match(world,/host\.style\.backgroundImage=/);
 assert.notEqual(run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-mini')"),run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-wide')"));
 console.log('PASS Fairy World 4.8.1: explicit frame clip, unique IDs, full-bleed ambient background.');
+
+assert.equal(run("ptWorldTravelMs('forest-reading',115,525)"),12000);
+assert.equal(run("ptWorldTravelMs('forest-reading',525,115)"),12000);
+assert.equal(run("ptWorldTravelMs('forest-reading',270,320)"),3700);
+assert.equal(run("ptWorldTravelMs('christmas-season',175,465)"),3700);
+assert.match(world,/squirrelArrivals\.has\(art\)/);
+assert.match(world,/\},travelMs\);squirrelArrivals\.set/);
+assert.match(world,/data-crossing="on"\] \.ptw-sheet-4\{animation:none!important/);
+console.log('PASS v4.8.3 slow crossing, unchanged short walks, stable sprite and arrival guard');
