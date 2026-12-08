@@ -18,7 +18,7 @@ for (const [p,expected] of Object.entries(manifest.files)) {
   hashes++;
 }
 const sandbox = vm.createContext({});
-const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldSpriteSize','ptWorldSpriteX'];
+const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldSpriteSize','ptWorldSpriteX','ptWorldArtwork','ptWorldSpriteMarkup'];
 for(const name of names) {
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -98,3 +98,29 @@ assert.match(world,/control\.addEventListener\('click',\(\)=>setAmbient\(!settin
 assert.match(world,/control\.textContent=settings\.ambient\?'🌲 收合景觀':'🌲 展開景觀'/);
 assert.doesNotMatch(world,/restoreStrip|restoreButton|pt-world-restore/);
 console.log('PASS Living World v4.7.3: both quick settings toggles; no standalone restore strip');
+
+for(const theme of ['forest-reading','christmas-season','capybara-onsen']){
+ const cfg=run("ptWorldArtwork("+JSON.stringify(theme)+",0)");
+ assert.ok(manifest.files[cfg.background],cfg.background);
+ assert.ok(manifest.files[cfg.sheet],cfg.sheet);
+ if(cfg.gift)assert.ok(manifest.files[cfg.gift],cfg.gift);
+ assert.ok(cfg.width/2<= (theme==='christmas-season'?175:115),'safe visual bounds');
+ assert.ok(cfg.y-cfg.width*cfg.frameH/cfg.frameW>=86,'within cropped stage');
+ const sprite=run("ptWorldSpriteMarkup(ptWorldArtwork("+JSON.stringify(theme)+",0))");
+ assert.ok(sprite.includes('href="./'+cfg.sheet+'"'));
+ assert.ok(sprite.includes('width="'+(cfg.frameW*cfg.frames)+'"'));
+ assert.ok(sprite.includes('class="ptw-sprite-viewport"'));
+ assert.ok(sprite.includes('overflow="hidden"'));
+ assert.ok(sprite.includes('class="ptw-sheet ptw-sheet-'+cfg.frames+'"'));
+}
+assert.equal(run("ptWorldArtwork('forest-reading',0).frames"),4);
+assert.equal(run("ptWorldArtwork('capybara-onsen',0).frames"),9);
+assert.equal(run("ptWorldArtwork('christmas-season',0).frames"),4);
+for(const zone of [0,4,5])assert.ok(manifest.files[run("ptWorldArtwork('forest-reading',"+zone+").background")]);
+assert.match(world,/steps\(4,end\) infinite/);
+assert.match(world,/steps\(9,end\) infinite/);
+assert.match(world,/class="ptw-backdrop" href="\.\//);
+assert.match(world,/pt-world-stage>\.pt-world-art/);
+assert.match(world,/pt-world-art\[data-moving="off"\] \*\{animation:none!important;transition:none!important\}/);
+assert.doesNotMatch(world,/const squirrel='<g class="ptw-animal-face"|const capy='<g class="ptw-animal-face"|const sleigh='<g class="ptw-animal-face"/);
+console.log('PASS Fairy World v4.8: existing artwork integrity, frame clipping, sprite bounds, animated sheets and motion guards');
