@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4800';
-window.PineTreeAppRelease='4800';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4801';
+window.PineTreeAppRelease='4801';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4800',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4801',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4800',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4801',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -2913,7 +2913,7 @@ async function start(){
     state.db=await openDatabase();await migrateLegacyBooks();await refreshLibrary();
     await restoreChapterIndex();
     await syncRestoreTask;await activateLinkedSyncAfterStartup();
-    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.8.0：Fairy World 童話秘境 · H7 音訊核心',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
+    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){toast('PineTree v4.8.1：Fairy World 景觀修復 · H7 音訊核心',6500);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
     const interrupted=localStorage.getItem(IMPORT_CHECKPOINT_KEY);
     if(interrupted){try{const p=JSON.parse(interrupted);toast(`上次匯入可能中斷（${p.done||0}/${p.total||'?'} 組）；重新選相同文件可接續並略過已有章節`,8000);}catch{}localStorage.removeItem(IMPORT_CHECKPOINT_KEY);}
     if(pendingSyncedResumeId()){
@@ -3023,7 +3023,7 @@ function ptRInstall(){
     input.checked=input.value===ptRMode;input.addEventListener('change',()=>{if(!input.checked)return;ptHHardStop('切換模式');ptRInvalidate('切換模式');ptRStop('切換模式',true);ptRMode=input.value;ptRBlocked=false;try{localStorage.setItem(PT_R_MODE,ptRMode==='standard'?'standard':'smart');}catch(_){}ptRStatus(ptRMode==='standard'?'標準模式':ptRMode==='smart'?'智慧恢復已啟用':ptRMode==='silent'?'Silent Hold 已選擇 · 本次使用':'實驗模式 · 本次使用');ptRLog('設定模式');if(ptRMode==='experimental')ptRKeep();});
   }
   ptRStatus(ptRMode==='smart'?'智慧恢復已啟用':'標準模式');
-  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.8.0 Fairy World · H7 audio\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
+  $('ptRecoveryCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PineTree 4.8.1 Fairy World · H7 audio\n'+ptRHistory.join('\n'));toast('診斷已複製');}catch(_){toast('無法使用剪貼簿，請手動選取紀錄');}});
   $('ptRecoveryClear')?.addEventListener('click',()=>{ptRHistory=[];try{localStorage.removeItem(PT_R_LOG);}catch(_){}if($('ptRecoveryDiagnostic'))$('ptRecoveryDiagnostic').textContent='';});
   audio.addEventListener('pause',()=>{if(!audio.paused)return;ptRPausedAt=Date.now();ptRInvalidate('audio pause');ptRKeep();});
   audio.addEventListener('play',()=>{ptRBlocked=false;ptRStop('audio play');ptRLog('audio play');});
@@ -3184,9 +3184,10 @@ function ptWorldArtwork(theme,zone){
  if(theme==='capybara-onsen')return {background:'themes/capybara-onsen/assets/landscape.webp',sheet:'themes/capybara-onsen/assets/capybara-frames.webp',frames:9,frameW:432,frameH:336,width:80*ptWorldSpriteSize(theme),gift:'',y:254};
  return {background:zone>=5?'assets/forest-ultimate-v42.webp':zone>=4?'assets/forest-immersive.webp':'themes/forest-reading/assets/forest-desktop.webp',sheet:'themes/forest-reading/assets/squirrel-run-4.webp',frames:4,frameW:95,frameH:60,width:88*ptWorldSpriteSize(theme),gift:'themes/forest-reading/assets/pinecone.webp',y:254};
 }
-function ptWorldSpriteMarkup(art){
- const height=art.width*art.frameH/art.frameW;
- return '<g class="ptw-animal-face"><ellipse cx="0" cy="-3" rx="'+(art.width*.27)+'" ry="7" fill="#020c08" opacity=".46"/><svg class="ptw-sprite-viewport" x="'+(-art.width/2)+'" y="'+(-height)+'" width="'+art.width+'" height="'+height+'" viewBox="0 0 '+art.frameW+' '+art.frameH+'" overflow="hidden"><image class="ptw-sheet ptw-sheet-'+art.frames+'" href="./'+art.sheet+'" x="0" y="0" width="'+(art.frameW*art.frames)+'" height="'+art.frameH+'" preserveAspectRatio="none"/></svg></g>';
+function ptWorldSpriteMarkup(art,id='ptw-preview'){
+ const height=art.width*art.frameH/art.frameW,left=-art.width/2,clip=id+'-frame';
+ // Explicit local clip avoids nested SVG overflow and filter leakage.
+ return '<g class="ptw-animal-face"><ellipse cx="0" cy="-3" rx="'+(art.width*.27)+'" ry="7" fill="#020c08" opacity=".46"/><defs><clipPath id="'+clip+'" clipPathUnits="userSpaceOnUse"><rect x="'+left+'" y="'+(-height)+'" width="'+art.width+'" height="'+height+'"/></clipPath></defs><g class="ptw-sprite-viewport" clip-path="url(#'+clip+')"><image class="ptw-sheet ptw-sheet-'+art.frames+'" href="./'+art.sheet+'" x="'+left+'" y="'+(-height)+'" width="'+(art.width*art.frames)+'" height="'+height+'" preserveAspectRatio="none"/></g></g>';
 }
 function ptWorldInstall(){
  if($('ptLivingWorld'))return;
@@ -3219,7 +3220,9 @@ function ptWorldInstall(){
 .pt-world-art .ptw-backdrop{filter:saturate(1.18) contrast(1.04)}\
 .pt-world-art .ptw-tone{opacity:.08;transition:opacity 1.2s;fill:#102b45}\
 [data-clock="dawn"] .pt-world-art .ptw-tone{fill:#ffd094;opacity:.17}[data-clock="day"] .pt-world-art .ptw-tone{fill:#c7e5b2;opacity:.08}[data-clock="dusk"] .pt-world-art .ptw-tone{fill:#a8706a;opacity:.14}\
-.pt-world-art .ptw-sprite-viewport{overflow:hidden;filter:drop-shadow(0 3px 3px #03170bba)}\
+.pt-world-art .ptw-sprite-viewport{overflow:hidden}\
+.pt-world-ambient-art{background-size:cover;background-position:center 72%;background-repeat:no-repeat}\
+.pt-world-ambient-art .ptw-scenery{display:none!important}\
 .pt-world-art .ptw-sheet{transform-box:fill-box;transform-origin:0 0}\
 .pt-world-art[data-moving="on"]:is([data-action="chase"],[data-action="forage"],[data-action="hop"],[data-action="sleigh"]) .ptw-sheet-4{animation:ptwFairyFrames .56s steps(4,end) infinite}\
 .pt-world-art[data-moving="on"]:is([data-action="soak"],[data-action="yuzu"]) .ptw-sheet-9{animation:ptwFairyFrames 1.65s steps(9,end) infinite}\
@@ -3278,7 +3281,7 @@ function ptWorldInstall(){
   }
   if(onsen){for(let i=0;i<4;i++)particles+='<ellipse class="ptw-steam" style="--d:-'+(i*1.3)+'s" cx="'+(165+i*103)+'" cy="216" rx="34" ry="11" fill="#e5f3e3" opacity=".17"/>';particles+='<g class="ptw-yuzu" fill="#ffd16b"><circle cx="210" cy="259" r="4"/><circle cx="418" cy="272" r="5"/><circle cx="455" cy="248" r="4"/></g>';}
   const gift=art.gift?'<image class="ptw-gift" href="./'+art.gift+'" x="303" y="248" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>':'<g class="ptw-gift"><circle cx="340" cy="256" r="9" fill="#ffc953"/><circle cx="337" cy="253" r="2.6" fill="#fff2bc"/><path d="M340 246l6 -4 2 4Z" fill="#73934a"/></g>';
-  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="'+(ambient?'0 86 640 214':'0 0 640 300')+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+defs+scenery+water+particles+weather+gift+'<g class="ptw-animal" style="transform:translate(270px,'+art.y+'px)"><g class="ptw-sprite-bob">'+ptWorldSpriteMarkup(art)+'</g></g></svg>';
+  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="'+(ambient?'0 86 640 214':'0 0 640 300')+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+defs+scenery+water+particles+weather+gift+'<g class="ptw-animal" style="transform:translate(270px,'+art.y+'px)"><g class="ptw-sprite-bob">'+ptWorldSpriteMarkup(art,id)+'</g></g></svg>';
  }
  const dialog=el('dialog','drawer-dialog pt-world-dialog');dialog.id='ptLivingWorld';dialog.setAttribute('aria-label','Living World 生命世界');
  const inner=el('div','dialog-inner'),head=el('div','dialog-head'),title=el('h2','','🌲 Living World · 生命世界'),close=btn('×','close-action');close.setAttribute('aria-label','關閉生命世界');head.append(title,close);
@@ -3300,7 +3303,7 @@ function ptWorldInstall(){
   for(let i=0;i<zones.length;i++){const b=btn(['🌱','🌿','🌲','✨','🌙','🌳'][i]+' '+zones[i]);b.append(el('small','',i<=unlocked?'已解鎖':limits[i]+' 章解鎖'));b.disabled=i>unlocked;b.setAttribute('aria-pressed',String(i===zone));b.addEventListener('click',()=>{zone=i;refreshMap();render();schedule();});map.append(b);}
  }
  function canMove(active){return ptWorldAllowed({enabled:true,visible:!document.hidden&&!suspended,motion:state.themeMotion,eco:document.body.dataset.ptEco==='on',reduced:reduced.matches,supported:true,active});}
- function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){host.innerHTML=scene(t,z,isAmbient);if(isAmbient){ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);art.dataset.moving=canMove(true)?'on':'off';}
+ function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){host.innerHTML=scene(t,z,isAmbient);if(isAmbient){host.style.backgroundImage='url("./'+ptWorldArtwork(t,z).background+'")';ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);art.dataset.moving=canMove(true)?'on':'off';}
  function ambientEligible(){const slot=state.immersive?immSlot:normalSlot;if(!slot||!supported.includes(state.uiTheme)||dialog.open||document.hidden||suspended)return false;if(!state.immersive&&(state.lyricsMax||state.focusMode))return false;return !!slot.getClientRects().length;}
  function ambientVisible(){return settings.ambient&&ambientEligible();}
  function setAmbient(value){settings.ambient=!!value;save();sync();}

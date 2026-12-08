@@ -108,9 +108,13 @@ for(const theme of ['forest-reading','christmas-season','capybara-onsen']){
  assert.ok(cfg.y-cfg.width*cfg.frameH/cfg.frameW>=86,'within cropped stage');
  const sprite=run("ptWorldSpriteMarkup(ptWorldArtwork("+JSON.stringify(theme)+",0))");
  assert.ok(sprite.includes('href="./'+cfg.sheet+'"'));
- assert.ok(sprite.includes('width="'+(cfg.frameW*cfg.frames)+'"'));
+ assert.ok(sprite.includes('width="'+(cfg.width*cfg.frames)+'"'));
+ assert.ok(sprite.includes('<clipPath id="ptw-preview-frame" clipPathUnits="userSpaceOnUse">'));
+ assert.ok(sprite.includes('<rect x="'+(-cfg.width/2)+'" y="'+(-cfg.width*cfg.frameH/cfg.frameW)+'" width="'+cfg.width+'"'));
+ assert.ok(sprite.includes('clip-path="url(#ptw-preview-frame)"'));
+ assert.ok(!sprite.includes('<svg'),'avoid nested SVG overflow bug');
  assert.ok(sprite.includes('class="ptw-sprite-viewport"'));
- assert.ok(sprite.includes('overflow="hidden"'));
+ assert.ok(!sprite.includes('filter='),'clip must not have a filter');
  assert.ok(sprite.includes('class="ptw-sheet ptw-sheet-'+cfg.frames+'"'));
 }
 assert.equal(run("ptWorldArtwork('forest-reading',0).frames"),4);
@@ -124,3 +128,10 @@ assert.match(world,/pt-world-stage>\.pt-world-art/);
 assert.match(world,/pt-world-art\[data-moving="off"\] \*\{animation:none!important;transition:none!important\}/);
 assert.doesNotMatch(world,/const squirrel='<g class="ptw-animal-face"|const capy='<g class="ptw-animal-face"|const sleigh='<g class="ptw-animal-face"/);
 console.log('PASS Fairy World v4.8: existing artwork integrity, frame clipping, sprite bounds, animated sheets and motion guards');
+
+assert.match(world,/ptWorldSpriteMarkup\(art,id\)/);
+assert.match(world,/\.pt-world-ambient-art\{background-size:cover/);
+assert.match(world,/\.pt-world-ambient-art \.ptw-scenery\{display:none!important\}/);
+assert.match(world,/host\.style\.backgroundImage=/);
+assert.notEqual(run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-mini')"),run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-wide')"));
+console.log('PASS Fairy World 4.8.1: explicit frame clip, unique IDs, full-bleed ambient background.');
