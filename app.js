@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4801';
-window.PineTreeAppRelease='4801';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4802';
+window.PineTreeAppRelease='4802';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4801',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4802',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4801',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4802',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -3242,7 +3242,7 @@ function ptWorldInstall(){
 .ptw-meteor{opacity:0;animation:ptwMeteor 18s linear infinite;animation-delay:var(--d,0s)}\
 .ptw-weather{display:none}.pt-world-art[data-weather="rain"] .ptw-rain,.pt-world-art[data-weather="snow"] .ptw-snow,.pt-world-art[data-weather="mist"] .ptw-mist{display:block}\
 .ptw-rain,.ptw-snow,.ptw-mist,.ptw-steam{animation:ptwFall 5s linear infinite;animation-delay:var(--d,0s)}.ptw-mist,.ptw-steam{animation-name:ptwSteam;animation-duration:6s}\
-.pt-world-art[data-action="chase"] .ptw-leg,.pt-world-art[data-action="forage"] .ptw-leg,.pt-world-art[data-action="hop"] .ptw-leg{animation:ptwLeg .34s ease-in-out infinite alternate}.pt-world-art[data-action="hop"] .ptw-animal-face{animation:ptwHop .7s ease-in-out infinite}.pt-world-art[data-action="forage"] .ptw-head,.pt-world-art[data-action="yuzu"] .ptw-head{animation:ptwNod .8s ease-in-out infinite alternate}\
+.pt-world-art[data-action="chase"] .ptw-leg,.pt-world-art[data-action="forage"] .ptw-leg,.pt-world-art[data-action="hop"] .ptw-leg{animation:ptwLeg .34s ease-in-out infinite alternate}.pt-world-art[data-action="hop"] .ptw-animal-face{animation:ptwHop .7s ease-in-out 1}.pt-world-art[data-action="forage"] .ptw-head,.pt-world-art[data-action="yuzu"] .ptw-head{animation:ptwNod .8s ease-in-out infinite alternate}\
 .ptw-tail{animation:ptwTail 1.8s ease-in-out infinite alternate}.ptw-yuzu{animation:ptwWater 2.4s ease-in-out infinite alternate}.ptw-gift{opacity:0;transition:opacity .4s}.pt-world-art[data-gift="on"] .ptw-gift{opacity:1}\
 .pt-world-art[data-moving="off"] *{animation:none!important;transition:none!important}.pt-world-art[data-moving="off"] .ptw-meteor{display:none}\
 @keyframes ptwDrift{from{transform:translate(-7px,5px);opacity:.25}to{transform:translate(17px,-16px);opacity:.96}}\
@@ -3294,6 +3294,7 @@ function ptWorldInstall(){
  controls.append(action,weather,theme);inner.append(head,ambientLabel,controls,bookInfo,stage,status,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
  const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');const normalQuick=$('ptUiRegion-context')||document.querySelector('.app-shell .listen-extras'),immQuick=$('ptImQuickActions');const quickButtons=[];function addQuickToggle(host,id,cls){if(!host)return;const control=btn('🌲 展開景觀',cls);control.id=id;control.addEventListener('click',()=>setAmbient(!settings.ambient));host.prepend(control);quickButtons.push(control);}addQuickToggle(normalQuick,'ptWorldQuickNormal','tiny-action pt-world-quick');addQuickToggle(immQuick,'ptWorldQuickImmersive','im-glass pt-world-quick');normalSlot?.before(ambient);expand.addEventListener('click',show);hide.textContent='收合';hide.addEventListener('click',()=>setAmbient(false));
  let zone=0,unlocked=0,worldBook=null,timer=null,suspended=false,stageKey='',ambientKey='',panelX=270,ambientX=270;
+ const squirrelArrivals=new WeakMap();
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
   const b=state.current?.book||state.selectedBook||null;
@@ -3320,6 +3321,12 @@ function ptWorldInstall(){
   const flies=art.querySelectorAll('.ptw-fly'),fly=flies.length?flies[Math.floor(Math.random()*flies.length)]:null;const n=ptWorldNext(t,x,Math.random(),userAction,fly?Number(fly.getAttribute('cx')):null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
   const y=ptWorldArtwork(t,0).y;n.x=ptWorldSpriteX(t,n.x);
   sprite.style.transform='translate('+n.x+'px,'+y+'px)';const face=sprite.querySelector('.ptw-animal-face');if(face&&n.x!==x)face.style.transform=n.x<x?'scaleX(-1)':'scaleX(1)';
+  // The run sheet must stop when the 3.7s position transition finishes.
+  if(t==='forest-reading'){
+   const previous=squirrelArrivals.get(art);if(previous!==undefined)clearTimeout(previous);
+   if(n.x===x||n.kind==='rest'){n.kind='rest';squirrelArrivals.delete(art);}
+   else{const arrival=setTimeout(()=>{if(squirrelArrivals.get(art)!==arrival)return;squirrelArrivals.delete(art);art.dataset.action='rest';if(host===stage&&stage.firstElementChild===art&&dialog.open)status.textContent='小松鼠停在原地休息。';},3700);squirrelArrivals.set(art,arrival);}
+  }
   art.dataset.action=n.kind;art.dataset.gift=userAction==='feed'?'on':'off';
   if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
   return n.x;
