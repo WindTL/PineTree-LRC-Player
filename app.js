@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4803';
-window.PineTreeAppRelease='4803';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4804';
+window.PineTreeAppRelease='4804';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1351,7 +1351,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4803',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4804',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1361,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4803',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4804',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -3177,7 +3177,55 @@ function ptWorldZone(n){const thresholds=[0,5,25,100,300,1000];let z=0;for(let i
 function ptWorldAllowed({enabled,visible,motion,eco,reduced,supported,active}){return !!(enabled&&visible&&motion&&!eco&&!reduced&&supported&&active);}
 function ptWorldWeather(theme,choice,zone,hour){if(choice==='clear')return 'clear';if(choice==='rain')return 'rain';if(choice==='snow')return 'snow';if(theme==='christmas-season')return 'snow';if(theme==='capybara-onsen')return 'mist';return zone===4?'mist':zone===3&&hour>=17?'mist':'clear';}
 function ptWorldNext(theme,x,r,action,flyX){const u=Math.max(0,Math.min(.999999,Number(r)||0));if(theme==='forest-reading'){const choices=['forage','chase','rest','hop'];const kind=action==='feed'?'forage':choices[Math.floor(u*4)];const target=kind==='rest'?x:action==='feed'?320:kind==='chase'?(Number.isFinite(flyX)?Math.max(35,Math.min(605,flyX)):Math.round(80+u*480)):Math.round(80+u*480);return {kind,x:target};}if(theme==='christmas-season')return {kind:'sleigh',x:action==='feed'?320:x>320?105:530};return {kind:action==='feed'?'yuzu':'soak',x:action==='feed'?340:Math.round(255+u*130)};}
-function ptWorldTravelMs(theme,from,to){return theme==='forest-reading'&&Math.abs(to-from)>=120?12000:3700;}
+function ptSquirrelPlan(x,r=Math.random(),direction=Math.random(),distance=Math.random(),feed=false){
+ const clamp=v=>Math.max(115,Math.min(525,v)),u=Math.max(0,Math.min(.999999,r)),kind=feed?'forage':u<.4?'rest':u<.7?'walk':u<.85?'forage':u<.95?'observe':'hop';
+ const step=32+Math.floor(64*distance),sign=direction<.5?-1:1;let target=x;
+ if(feed)target=320;else if(kind==='walk'||kind==='forage'){target=clamp(x+sign*step);if(Math.abs(target-x)<24)target=clamp(x-sign*step);}
+ const travel=Math.abs(target-x);
+ return {kind,target,duration:travel?Math.max(1800,Math.round(travel/14*1000)):kind==='hop'?1050:0,hold:kind==='rest'?10000+Math.round(distance*15000):kind==='forage'?6500:kind==='observe'?5500:kind==='hop'?3500:2500};
+}
+function ptSquirrelSample(from,to,elapsed,duration,hop=false){const p=duration?Math.max(0,Math.min(1,elapsed/duration)):1;return {x:from+(to-from)*p,y:hop?Math.sin(Math.PI*p)*-7:0,done:p===1};}
+let ptSquirrelFramesPromise;
+function ptSquirrelFrames(){
+ if(ptSquirrelFramesPromise)return ptSquirrelFramesPromise;
+ ptSquirrelFramesPromise=new Promise(resolve=>{
+  const fallback=()=>resolve(['./themes/forest-reading/assets/squirrel-running.webp']);
+  const src=new Image();src.onload=()=>{try{
+   const w=Math.floor(src.naturalWidth/4),h=src.naturalHeight;if(!w||!h||src.naturalWidth%4)throw Error('Invalid frame sheet');
+   const frames=[];for(let i=0;i<4;i++){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas unavailable');
+    ctx.drawImage(src,i*w,0,w,h,0,0,w,h);const px=ctx.getImageData(0,0,w,h).data;let count=0;for(let j=3;j<px.length;j+=4)if(px[j]>96)count++;if(count<w*h*.045)throw Error('Blank sprite frame');frames.push(canvas.toDataURL('image/png'));}
+   resolve(frames);
+  }catch(e){fallback();}};src.onerror=fallback;src.src='./themes/forest-reading/assets/squirrel-run-4.webp';
+ });
+ return ptSquirrelFramesPromise;
+}
+function ptSquirrelMount(host,art,isAmbient,onStatus,initialX=270){
+ const root=document.createElement('div');root.className='pt-squirrel-layer';root.setAttribute('aria-hidden','true');
+ const position=document.createElement('div');position.className='pt-squirrel-position';const pose=document.createElement('div');pose.className='pt-squirrel-pose';position.append(pose);root.append(position);host.append(root);
+ const baseHeight=isAmbient?214:300,baseTop=isAmbient?86:0;
+ let x=ptWorldSpriteX('forest-reading',initialX),scale=1,active=false,disposed=false,ready=false,timer=null,raf=null,queued=false,imgs=[],shown=-1,epoch=0,offsetY=0;
+ function draw(at,y){x=at;offsetY=y;position.style.transform='translate3d('+((at*scale).toFixed(2))+'px,'+(((254-baseTop+y)*scale).toFixed(2))+'px,0)';}
+ function layout(){const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;scale=Math.min(width/640,height/baseHeight);root.style.width=640*scale+'px';root.style.height=baseHeight*scale+'px';root.style.left=(width-640*scale)/2+'px';root.style.bottom='0px';position.style.width=198*scale+'px';position.style.height=125*scale+'px';draw(x,offsetY);}
+ function face(d){pose.style.setProperty('--pt-squirrel-face',String(d));}
+ function frame(i){if(!imgs.length)return;i=i%imgs.length;if(i===shown)return;for(let k=0;k<imgs.length;k++)imgs[k].style.opacity=k===i?'1':'0';shown=i;}
+ function setPhase(p){root.dataset.phase=p;onStatus(p);}
+ function cancel(){epoch++;if(timer!==null)clearTimeout(timer);timer=null;if(raf!==null)cancelAnimationFrame(raf);raf=null;}
+ function wait(ms,fn){const token=epoch;timer=setTimeout(()=>{timer=null;if(active&&!disposed&&token===epoch)fn();},ms);}
+ function gift(show,target=320){const g=art.querySelector('.ptw-gift');if(g&&g.tagName.toLowerCase()==='image')g.setAttribute('x',String(target-17));art.dataset.gift=show?'on':'off';}
+ function choose(){const feed=queued;queued=false;begin(ptSquirrelPlan(x,Math.random(),Math.random(),Math.random(),feed));}
+ function finish(plan){draw(plan.target,0);frame(0);setPhase(plan.kind==='forage'?'eat':plan.kind==='observe'?'observe':'rest');wait(plan.hold,()=>{gift(false);if(queued||plan.kind==='rest')choose();else{setPhase('rest');wait(10000+Math.random()*15000,choose);}});}
+ function begin(plan){cancel();gift(plan.kind==='forage',plan.target);const from=x;if(plan.target!==x)face(plan.target<x?-1:1);if(!plan.duration){finish(plan);return;}
+  setPhase(plan.kind==='hop'?'hop':plan.kind==='forage'?'forage':'walk');const token=epoch;let start=null,last=-Infinity;
+  function step(now){if(!active||disposed||token!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(now-last>=33||elapsed>=plan.duration){last=now;const s=ptSquirrelSample(from,plan.target,elapsed,plan.duration,plan.kind==='hop');draw(s.x,s.y);
+   if(plan.kind!=='hop'&&Math.abs(plan.target-from)<=96)frame(Math.floor(elapsed/400));
+   if(s.done){raf=null;finish(plan);return;}}raf=requestAnimationFrame(step);}raf=requestAnimationFrame(step);
+ }
+ function setActive(on){on=!!on;if(disposed||on===active)return;active=on;root.dataset.active=on?'on':'off';cancel();draw(x,0);frame(0);gift(false);setPhase('rest');if(on&&ready)wait(queued?0:10000+Math.random()*15000,choose);}
+ function feed(){if(disposed||!active)return;queued=true;if(ready&&raf===null){cancel();choose();}}
+ function dispose(){disposed=true;active=false;cancel();root.remove();}
+ ptSquirrelFrames().then(async urls=>{const loaded=await Promise.all(urls.map(url=>new Promise(resolve=>{const im=new Image();im.alt='';im.draggable=false;im.className='pt-squirrel-frame';im.style.opacity='0';im.onload=()=>{if(im.decode)im.decode().then(()=>resolve(im),()=>resolve(im));else resolve(im);};im.onerror=()=>resolve(null);im.src=url;})));if(disposed)return;imgs=loaded.filter(Boolean);if(!imgs.length)return;for(const im of imgs)pose.append(im);ready=true;frame(0);layout();if(active)wait(queued?0:10000+Math.random()*15000,choose);});
+ layout();face(1);return {setActive,feed,dispose,layout,position:()=>x};
+}
 function ptWorldSpriteSize(theme){return theme==='christmas-season'?1.55:theme==='capybara-onsen'?2.05:2.25;}
 function ptWorldSpriteX(theme,x){const margin=theme==='christmas-season'?175:115;return Math.max(margin,Math.min(640-margin,Number.isFinite(x)?x:320));}
 function ptWorldArtwork(theme,zone){
@@ -3258,6 +3306,7 @@ function ptWorldInstall(){
 @keyframes ptwNod{from{transform:rotate(0)}to{transform:rotate(10deg)}}\
 @media(prefers-reduced-motion:reduce){.pt-world-art *{animation:none!important;transition:none!important}}\
 @media(max-width:400px){.pt-world-map{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+ style.textContent+=".pt-squirrel-layer{position:absolute;pointer-events:none;z-index:1;overflow:visible}.pt-squirrel-position{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}.pt-squirrel-pose{position:absolute;inset:0;transform:translate(-50%,-100%) scaleX(var(--pt-squirrel-face,1));transform-origin:50% 100%}.pt-squirrel-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:none!important;animation:none!important;filter:none!important}.pt-squirrel-layer[data-active=\"on\"][data-phase=\"rest\"] .pt-squirrel-pose{animation:ptSquirrelBreath 4.5s ease-in-out infinite}.pt-squirrel-layer[data-active=\"on\"]:is([data-phase=\"eat\"],[data-phase=\"observe\"]) .pt-squirrel-pose{animation:ptSquirrelNod 2.8s ease-in-out infinite}@keyframes ptSquirrelBreath{0%,100%{transform:translate(-50%,-100%) scale(var(--pt-squirrel-face,1),1)}50%{transform:translate(-50%,-100%) scale(var(--pt-squirrel-face,1),.985)}}@keyframes ptSquirrelNod{0%,100%{transform:translate(-50%,-100%) scaleX(var(--pt-squirrel-face,1)) rotate(0)}50%{transform:translate(-50%,-100%) scaleX(var(--pt-squirrel-face,1)) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.pt-squirrel-pose{animation:none!important}}";
  document.head.append(style);
  // All SVG markup is built from fixed local geometry and bounded numbers; no book text or remote URLs.
  function scene(theme,zone,ambient){
@@ -3283,7 +3332,7 @@ function ptWorldInstall(){
   }
   if(onsen){for(let i=0;i<4;i++)particles+='<ellipse class="ptw-steam" style="--d:-'+(i*1.3)+'s" cx="'+(165+i*103)+'" cy="216" rx="34" ry="11" fill="#e5f3e3" opacity=".17"/>';particles+='<g class="ptw-yuzu" fill="#ffd16b"><circle cx="210" cy="259" r="4"/><circle cx="418" cy="272" r="5"/><circle cx="455" cy="248" r="4"/></g>';}
   const gift=art.gift?'<image class="ptw-gift" href="./'+art.gift+'" x="303" y="248" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>':'<g class="ptw-gift"><circle cx="340" cy="256" r="9" fill="#ffc953"/><circle cx="337" cy="253" r="2.6" fill="#fff2bc"/><path d="M340 246l6 -4 2 4Z" fill="#73934a"/></g>';
-  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="'+(ambient?'0 86 640 214':'0 0 640 300')+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+defs+scenery+water+particles+weather+gift+'<g class="ptw-animal" style="transform:translate(270px,'+art.y+'px)"><g class="ptw-sprite-bob">'+ptWorldSpriteMarkup(art,id)+'</g></g></svg>';
+  return '<svg class="pt-world-art" data-moving="off" data-action="rest" viewBox="'+(ambient?'0 86 640 214':'0 0 640 300')+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+defs+scenery+water+particles+weather+gift+(theme==='forest-reading'?'':'<g class="ptw-animal" style="transform:translate(270px,'+art.y+'px)"><g class="ptw-sprite-bob">'+ptWorldSpriteMarkup(art,id)+'</g></g>')+'</svg>';
  }
  const dialog=el('dialog','drawer-dialog pt-world-dialog');dialog.id='ptLivingWorld';dialog.setAttribute('aria-label','Living World 生命世界');
  const inner=el('div','dialog-inner'),head=el('div','dialog-head'),title=el('h2','','🌲 Living World · 生命世界'),close=btn('×','close-action');close.setAttribute('aria-label','關閉生命世界');head.append(title,close);
@@ -3296,7 +3345,7 @@ function ptWorldInstall(){
  controls.append(action,weather,theme);inner.append(head,ambientLabel,controls,bookInfo,stage,status,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
  const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');const normalQuick=$('ptUiRegion-context')||document.querySelector('.app-shell .listen-extras'),immQuick=$('ptImQuickActions');const quickButtons=[];function addQuickToggle(host,id,cls){if(!host)return;const control=btn('🌲 展開景觀',cls);control.id=id;control.addEventListener('click',()=>setAmbient(!settings.ambient));host.prepend(control);quickButtons.push(control);}addQuickToggle(normalQuick,'ptWorldQuickNormal','tiny-action pt-world-quick');addQuickToggle(immQuick,'ptWorldQuickImmersive','im-glass pt-world-quick');normalSlot?.before(ambient);expand.addEventListener('click',show);hide.textContent='收合';hide.addEventListener('click',()=>setAmbient(false));
  let zone=0,unlocked=0,worldBook=null,timer=null,suspended=false,stageKey='',ambientKey='',panelX=270,ambientX=270;
- const squirrelArrivals=new WeakMap();
+ const squirrels=new Map();
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
   const b=state.current?.book||state.selectedBook||null;
@@ -3306,38 +3355,30 @@ function ptWorldInstall(){
   for(let i=0;i<zones.length;i++){const b=btn(['🌱','🌿','🌲','✨','🌙','🌳'][i]+' '+zones[i]);b.append(el('small','',i<=unlocked?'已解鎖':limits[i]+' 章解鎖'));b.disabled=i>unlocked;b.setAttribute('aria-pressed',String(i===zone));b.addEventListener('click',()=>{zone=i;refreshMap();render();schedule();});map.append(b);}
  }
  function canMove(active){return ptWorldAllowed({enabled:true,visible:!document.hidden&&!suspended,motion:state.themeMotion,eco:document.body.dataset.ptEco==='on',reduced:reduced.matches,supported:true,active});}
- function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){host.innerHTML=scene(t,z,isAmbient);if(isAmbient){host.style.backgroundImage='url("./'+ptWorldArtwork(t,z).background+'")';ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);art.dataset.moving=canMove(true)?'on':'off';}
+ function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){const old=squirrels.get(host),last=old?.position()??270;old?.dispose();squirrels.delete(host);host.innerHTML=scene(t,z,isAmbient);if(isAmbient){host.style.backgroundImage='url("./'+ptWorldArtwork(t,z).background+'")';ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}if(t==='forest-reading')squirrels.set(host,ptSquirrelMount(host,host.firstElementChild,isAmbient,p=>{if(host===stage&&dialog.open)status.textContent=({rest:'小松鼠在湖邊休息。',walk:'小松鼠悠閒散步。',forage:'小松鼠正在尋找松果。',eat:'小松鼠正在啃食松果。',observe:'小松鼠正在觀察螢火蟲。',hop:'小松鼠輕輕跳了一下。'})[p]||'';},last));}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);const on=canMove(true);art.dataset.moving=on?'on':'off';const squirrel=squirrels.get(host);squirrel?.layout();squirrel?.setActive(on);}
  function ambientEligible(){const slot=state.immersive?immSlot:normalSlot;if(!slot||!supported.includes(state.uiTheme)||dialog.open||document.hidden||suspended)return false;if(!state.immersive&&(state.lyricsMax||state.focusMode))return false;return !!slot.getClientRects().length;}
  function ambientVisible(){return settings.ambient&&ambientEligible();}
  function setAmbient(value){settings.ambient=!!value;save();sync();}
  function render(){
   const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&ambient.nextElementSibling!==slot)slot.before(ambient);ambient.hidden=!ambientVisible();for(const control of quickButtons){control.textContent=settings.ambient?'🌲 收合景觀':'🌲 展開景觀';control.setAttribute('aria-pressed',String(settings.ambient));control.hidden=!supported.includes(state.uiTheme);}ambientToggle.textContent=settings.ambient?'收合主畫面景觀':'🌲 顯示主畫面景觀';ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientStatus.textContent=settings.ambient?'已開啟 · 關閉此視窗後顯示':'已收合 · 可在快捷設定展開';
   if(dialog.open){paint(stage,t,zone,hour,false);action.textContent=t==='forest-reading'?'送一顆松果':t==='christmas-season'?'送出聖誕禮物':'放一顆柚子';}
-  else if(stage.firstElementChild)stage.firstElementChild.dataset.moving='off';
-  if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambientArt,state.uiTheme,z,hour,true);}else if(ambientArt.firstElementChild)ambientArt.firstElementChild.dataset.moving='off';
+  else if(stage.firstElementChild){stage.firstElementChild.dataset.moving='off';squirrels.get(stage)?.setActive(false);}
+  if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambientArt,state.uiTheme,z,hour,true);}else if(ambientArt.firstElementChild){ambientArt.firstElementChild.dataset.moving='off';squirrels.get(ambientArt)?.setActive(false);}
   action.disabled=!canMove(dialog.open);
   if(dialog.open&&!canMove(true))status.textContent='靜態景觀 · 動態效果已暫停。';
  }
  function move(host,t,x,userAction){
   const art=host.firstElementChild;if(!art||art.dataset.moving!=='on')return x;
-  if(t==='forest-reading'&&squirrelArrivals.has(art))return x;
-  const flies=art.querySelectorAll('.ptw-fly'),fly=flies.length?flies[Math.floor(Math.random()*flies.length)]:null;const n=ptWorldNext(t,x,Math.random(),userAction,fly?Number(fly.getAttribute('cx')):null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
+  if(t==='forest-reading'){if(userAction==='feed')squirrels.get(host)?.feed();return x;}
+  const n=ptWorldNext(t,x,Math.random(),userAction,null),sprite=art.querySelector('.ptw-animal');if(!sprite)return x;
   const y=ptWorldArtwork(t,0).y;n.x=ptWorldSpriteX(t,n.x);
-  const travelMs=ptWorldTravelMs(t,x,n.x);sprite.style.transitionDuration=travelMs+'ms';
-  if(t==='forest-reading')art.dataset.crossing=travelMs>3700?'on':'off';
   sprite.style.transform='translate('+n.x+'px,'+y+'px)';const face=sprite.querySelector('.ptw-animal-face');if(face&&n.x!==x)face.style.transform=n.x<x?'scaleX(-1)':'scaleX(1)';
-  // Stop sprite motion at arrival; long forest crossings use a stable frame and gentle bob.
-  if(t==='forest-reading'){
-   const previous=squirrelArrivals.get(art);if(previous!==undefined)clearTimeout(previous);
-   if(n.x===x||n.kind==='rest'){n.kind='rest';squirrelArrivals.delete(art);}
-   else{const arrival=setTimeout(()=>{if(squirrelArrivals.get(art)!==arrival)return;squirrelArrivals.delete(art);art.dataset.crossing='off';art.dataset.action='rest';if(host===stage&&stage.firstElementChild===art&&dialog.open)status.textContent='小松鼠停在原地休息。';},travelMs);squirrelArrivals.set(art,arrival);}
-  }
   art.dataset.action=n.kind;art.dataset.gift=userAction==='feed'?'on':'off';
-  if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({forage:'小松鼠正在尋找松果。',chase:'小松鼠追著螢火蟲穿越林間。',rest:'小松鼠停在原地休息。',hop:'小松鼠在林間跳躍。',sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
+  if(host===stage)status.textContent=userAction==='feed'&&t==='christmas-season'?'聖誕老人正在前往禮物旁。':({sleigh:'聖誕老人與雙馴鹿正在送禮。',soak:'卡比巴拉在暖泉中慢慢漂浮。',yuzu:'卡比巴拉正在靠近柚子。'})[n.kind];
   return n.x;
  }
  function tick(){timer=null;if(!canMove(dialog.open||!ambient.hidden))return;render();if(dialog.open)panelX=move(stage,currentTheme(),panelX);else if(!ambient.hidden)ambientX=move(ambientArt,state.uiTheme,ambientX);schedule();}
- function schedule(reset=false){const allowed=canMove(dialog.open||!ambient.hidden);if(timer!==null&&(!allowed||reset)){clearTimeout(timer);timer=null;}if(allowed&&timer===null)timer=setTimeout(tick,5500+Math.random()*4000);}
+ function schedule(reset=false){const allowed=canMove(dialog.open||!ambient.hidden)&&(dialog.open?currentTheme():state.uiTheme)!=='forest-reading';if(timer!==null&&(!allowed||reset)){clearTimeout(timer);timer=null;}if(allowed&&timer===null)timer=setTimeout(tick,5500+Math.random()*4000);}
  function sync(){render();schedule();}
  function show(){refreshMap(true);openDialog(dialog.id);render();if(canMove(true))panelX=move(stage,currentTheme(),panelX);schedule();}
  function addEntry(host,from){if(!host)return;const b=btn('🌲 生命世界');b.addEventListener('click',()=>{if(from)closeDialog(from);show();});host.append(b);}
