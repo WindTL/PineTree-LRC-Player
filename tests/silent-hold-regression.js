@@ -12,7 +12,7 @@ const snap={position:37,duration:500,source:'blob:original',rate:1.5};ctx.snap(s
 assert.equal(audio.currentTime,37);assert.equal(audio.duration,500);assert.equal(audio.src,'blob:original');assert.equal(audio.paused,true);assert.equal(audio.ended,false);assert.equal(audio.playbackRate,1.5);raw.fn();assert.equal(calls,1);audio.currentTime=45;assert.equal(snap.position,45);assert.equal(raw.currentTime,1);ctx.snap(null);raw.fn();assert.equal(calls,2);
 assert(html.includes('name="ptRecoveryMode" value="silent"'));assert(html.includes('id="ptHoldMinutes"'));
 const release=JSON.parse(fs.readFileSync('version.json','utf8'));
-assert.equal(release.version,'4806');assert.equal(release.displayVersion,'4.8.6');
+assert.equal(release.version,'4807');assert.equal(release.displayVersion,'4.8.7');
 const holdSrc=html.indexOf('src="./silent-hold.js?v='+release.version+'"'),appSrc=html.indexOf('src="./app.js?v='+release.version+'"');
 assert(holdSrc>=0&&appSrc>holdSrc);
 assert(html.includes('name="pinetree-release" content="'+release.version+'"'));
@@ -552,5 +552,16 @@ console.log('PASS hide only home bookmark shortcuts');
  const savePending=new Promise(resolve=>releaseSave=resolve);
  const env={state,audio:raw,ptHSnapshot:null,sortedBookTracks:()=>tracks,getStore:async(n,id)=>({blob:{id}}),ptRLog:noop,ptHTrace:noop,ptHDiscard:noop,ptRInvalidate:noop,ptRStop:noop,ptHRememberSource:noop,releaseAudio:()=>calls.push('release'),saveProgress:()=>{calls.push('save');return savePending},URL:{createObjectURL:()=> 'blob:b',revokeObjectURL:()=>calls.push('revoke')},document:{hidden:true},window:{matchMedia:()=>({matches:false})},localStorage:{setItem:noop},$:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},bookTitle:()=>'',chapterDisplayName:()=>'',displayLyrics:noop,updateStoryArt:noop,updateBookBrand:noop,drawChapterList:noop,scrollActiveChapter:noop,requestAnimationFrame:noop,updateProgressDisplay:noop,updateLyrics:noop,updateMediaPosition:noop,updateMediaSession:noop,formatTime:x=>x,startPlayback:()=>{calls.push('play');return Promise.resolve(true)},stopSleepTimer:()=>calls.push('sleep'),checkSleepTimer:()=>calls.push('expired'),toast:noop};
  const api=new Function('env','with(env){'+body+';return {target:ptNextTarget,warm:ptNextWarmChapter,ended:handleTrackEnded};}')(env);
- return (async()=>{api.warm();await Promise.resolve();await Promise.resolve();const pending=api.ended();assert.ok(calls.includes('play'));assert.ok(!calls.includes('release'));assert.ok(!calls.includes('load'));assert.equal(state.current.id,'b');releaseSave();await pending;assert.equal(api.target(tracks[1],'sequence'),null);assert.equal(api.target(tracks[1],'repeat-all').track,tracks[0]);assert.equal(api.target(tracks[0],'repeat-one').track,tracks[0]);state.current=tracks[0];raw.ended=true;state.sleepEndChapter=true;const count=calls.filter(x=>x==='play').length;await api.ended();assert.ok(calls.includes('sleep'));assert.equal(calls.filter(x=>x==='play').length,count);console.log('PASS v4.8.6 prepared lockscreen auto advance and sleep guards');})().catch(e=>{console.error(e);process.exitCode=1;});
+ return (async()=>{api.warm();await Promise.resolve();await Promise.resolve();const pending=api.ended();assert.ok(calls.includes('play'));assert.ok(!calls.includes('release'));assert.ok(!calls.includes('load'));assert.equal(state.current.id,'b');releaseSave();await pending;assert.equal(api.target(tracks[1],'sequence'),null);assert.equal(api.target(tracks[1],'repeat-all').track,tracks[0]);assert.equal(api.target(tracks[0],'repeat-one').track,tracks[0]);state.current=tracks[0];raw.ended=true;state.sleepEndChapter=true;const count=calls.filter(x=>x==='play').length;await api.ended();assert.ok(calls.includes('sleep'));assert.equal(calls.filter(x=>x==='play').length,count);console.log('PASS v4.8.7 prepared lockscreen auto advance and sleep guards');})().catch(e=>{console.error(e);process.exitCode=1;});
 })();
+
+/* Rotating Play Core: visual-only and stable timeline across pause/resume. */
+{
+ const css=fs.readFileSync('themes/forest-reading/theme.css','utf8');
+ assert.match(css,/@keyframes ptPlayCoreSpin\{from\{rotate:0deg\}to\{rotate:360deg\}\}/);
+ assert.match(css,/animation:ptPlayCoreSpin 10s linear infinite,ptBreath 3\.4s ease-in-out infinite!important/);
+ assert.match(css,/animation-play-state:paused,paused!important/);
+ assert.match(css,/\[data-theme-motion="on"\]\[data-pt-eco="off"\]\[data-playing="true"\]:not\(\[data-page-visible="false"\]\) :is\(#playBtn\.forest-crystal,#immersiveMode #imPlay\):not\(:disabled\)\{\s*animation-play-state:running,running!important/);
+ assert.equal((css.match(/animation:ptPlayCoreSpin/g)||[]).length,1);
+ console.log('PASS v4.8.7 forest play core CSS timeline and motion gates');
+}
