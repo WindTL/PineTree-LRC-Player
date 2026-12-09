@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4805';
-window.PineTreeAppRelease='4805';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4806';
+window.PineTreeAppRelease='4806';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1100,7 +1100,10 @@ function ptUiMoreInstall(header){
   const close=ptAudioCenterButton('ptUiMoreClose','×','close-action');close.setAttribute('aria-label','關閉更多功能');
   head.append(ptAudioCenterElement('h2',{text:'更多功能'}),close);inner.append(head);
   const group=ptAudioCenterElement('div',{className:'pt-ui-more-grid'});
-  for(const [id,name] of [['themeOpen','◐ 外觀設定'],['bookManagerOpen','▤ 書庫管理'],['immersiveEnter','✦ 沉浸模式']]){
+  const engine=ptAudioCenterButton('ptUiTopEngine','音效控制 ♪');
+  engine.addEventListener('click',()=>{closeDialog('ptUiMoreDialog');ptAudioCenterOpen();});
+  group.append(engine);
+  for(const [id,name] of [['immersiveEnter','✦ 沉浸模式']]){
     const original=$(id);if(!original||!header.contains(original))continue;
     const b=ptAudioCenterButton('ptUiMore-'+id,name);
     b.addEventListener('click',()=>{closeDialog('ptUiMoreDialog');original.click();});
@@ -1291,11 +1294,12 @@ function ptUiInstall(){
   const header=document.querySelector('.app-shell .header-actions'),library=document.querySelector('.app-shell .library');
   const tools=document.querySelector('.app-shell .lyrics-tools'),context=document.querySelector('.app-shell .listen-extras');
   if(header){
-    const engine=ptAudioCenterButton('ptUiTopEngine','音效控制 ♪','top-action pt-ui-top-action');
-    engine.addEventListener('click',()=>ptAudioCenterOpen());
     const hold=ptAudioCenterButton('ptUiTopHold','♨ 暫停音效','top-action pt-ui-top-action');
     hold.addEventListener('click',()=>ptAudioCenterOpen('hold'));
-    hold.classList.add('pt-ui-merged-sound');header.prepend(engine,hold);ptUiMoreInstall(header);
+    hold.classList.add('pt-ui-merged-sound');header.prepend(hold);
+    // Restore original top buttons, preserving all theme artwork and existing handlers.
+    for(const id of ['bookManagerOpen','themeOpen']){const original=$(id);if(original&&header.contains(original)){original.classList.remove('pt-ui-relocated');header.prepend(original);}}
+    ptUiMoreInstall(header);
     const toggle=ptUiToggleButton('header',header);
     if(library){const b=ptUiToggleButton('library',toggle,'before');if(b)b.classList.add('pt-ui-library-toggle');}
     // Top shortcuts stay distinct from the current-state controls in the lower row.
@@ -1382,7 +1386,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4805',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4806',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1392,7 +1396,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4805',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4806',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
