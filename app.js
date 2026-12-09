@@ -3192,9 +3192,12 @@ function ptSquirrelFrames(){
   const fallback=()=>resolve(['./themes/forest-reading/assets/squirrel-running.webp']);
   const src=new Image();src.onload=()=>{try{
    const w=Math.floor(src.naturalWidth/4),h=src.naturalHeight;if(!w||!h||src.naturalWidth%4)throw Error('Invalid frame sheet');
-   const frames=[];for(let i=0;i<4;i++){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas unavailable');
-    ctx.drawImage(src,i*w,0,w,h,0,0,w,h);const px=ctx.getImageData(0,0,w,h).data;let count=0;for(let j=3;j<px.length;j+=4)if(px[j]>96)count++;if(count<w*h*.045)throw Error('Blank sprite frame');frames.push(canvas.toDataURL('image/png'));}
-   resolve(frames);
+   const frames=[],bounds=[];for(let i=0;i<4;i++){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas unavailable');
+    ctx.drawImage(src,i*w,0,w,h,0,0,w,h);const px=ctx.getImageData(0,0,w,h).data;let count=0,minX=w,minY=h,maxX=-1,maxY=-1;for(let j=3;j<px.length;j+=4)if(px[j]>96){const n=(j-3)/4,x=n%w,y=Math.floor(n/w);count++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}if(count<w*h*.045){if(!frames.length)throw Error('Blank sprite frame');resolve([frames[0]]);return;}
+    bounds.push({count,spanX:maxX-minX+1,spanY:maxY-minY+1});
+    const aligned=document.createElement('canvas');aligned.width=w;aligned.height=h;const ac=aligned.getContext('2d');if(!ac)throw Error('Canvas unavailable');
+    const dx=Math.round((w-1-minX-maxX)/2),dy=h-2-maxY;ac.drawImage(canvas,dx,dy);frames.push(aligned.toDataURL('image/png'));}
+   const stable=bounds.every(b=>b.count>=bounds[0].count*.55&&b.count<=bounds[0].count*1.65&&b.spanX>=bounds[0].spanX*.65&&b.spanY>=bounds[0].spanY*.65);resolve(stable?frames:[frames[0]]);
   }catch(e){fallback();}};src.onerror=fallback;src.src='./themes/forest-reading/assets/squirrel-run-4.webp';
  });
  return ptSquirrelFramesPromise;
@@ -3207,7 +3210,7 @@ function ptSquirrelMount(host,art,isAmbient,onStatus,initialX=270){
  function draw(at,y){x=at;offsetY=y;position.style.transform='translate3d('+((at*scale).toFixed(2))+'px,'+(((254-baseTop+y)*scale).toFixed(2))+'px,0)';}
  function layout(){const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;scale=Math.min(width/640,height/baseHeight);root.style.width=640*scale+'px';root.style.height=baseHeight*scale+'px';root.style.left=(width-640*scale)/2+'px';root.style.bottom='0px';position.style.width=198*scale+'px';position.style.height=125*scale+'px';draw(x,offsetY);}
  function face(d){pose.style.setProperty('--pt-squirrel-face',String(d));}
- function frame(i){if(!imgs.length)return;i=i%imgs.length;if(i===shown)return;for(let k=0;k<imgs.length;k++)imgs[k].style.opacity=k===i?'1':'0';shown=i;}
+ function frame(i){if(!imgs.length)return;i=i%imgs.length;if(i===shown)return;imgs[i].style.opacity='1';for(let k=0;k<imgs.length;k++)if(k!==i)imgs[k].style.opacity='0';shown=i;}
  function setPhase(p){root.dataset.phase=p;onStatus(p);}
  function cancel(){epoch++;if(timer!==null)clearTimeout(timer);timer=null;if(raf!==null)cancelAnimationFrame(raf);raf=null;}
  function wait(ms,fn){const token=epoch;timer=setTimeout(()=>{timer=null;if(active&&!disposed&&token===epoch)fn();},ms);}
@@ -3284,7 +3287,6 @@ function ptWorldInstall(){
 .pt-world-art .ptw-gift{filter:drop-shadow(0 0 5px #ffd984)}\
 .pt-world-art .ptw-sprite-bob{transform-box:fill-box;transform-origin:center bottom}\
 .pt-world-art[data-moving="on"][data-action="rest"] .ptw-sprite-bob{animation:ptwBreathe 3.6s ease-in-out infinite}\
-.pt-world-art[data-moving="on"][data-crossing="on"] .ptw-sheet-4{animation:none!important;transform:none!important}.pt-world-art[data-moving="on"][data-crossing="on"] .ptw-sprite-bob{animation:ptwSlowCross 1.8s ease-in-out infinite}@keyframes ptwSlowCross{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}\
 @keyframes ptwBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.985)}}\
 .ptw-animal{transform-box:view-box;transform-origin:0 0;transition:transform 3.7s linear}.ptw-animal-face{transform-box:fill-box;transform-origin:center}.ptw-tail,.ptw-leg,.ptw-head{transform-box:fill-box;transform-origin:center bottom}\
 .ptw-fly{transform-box:fill-box;transform-origin:center;animation:ptwDrift 5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}\
