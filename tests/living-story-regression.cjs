@@ -18,7 +18,7 @@ for (const [p,expected] of Object.entries(manifest.files)) {
   hashes++;
 }
 const sandbox = vm.createContext({});
-const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldTravelMs','ptWorldSpriteSize','ptWorldSpriteX','ptWorldArtwork','ptWorldSpriteMarkup'];
+const names=['ptSearchNormalize','ptSearchMatches','ptStoryMetrics','ptStoryMilestone','ptStoryScene','ptStorySeekTime','ptWorldZone','ptWorldAllowed','ptWorldWeather','ptWorldNext','ptWorldSpriteSize','ptWorldSpriteX','ptWorldArtwork','ptWorldSpriteMarkup'];
 for(const name of names) {
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -136,11 +136,21 @@ assert.match(world,/host\.style\.backgroundImage=/);
 assert.notEqual(run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-mini')"),run("ptWorldSpriteMarkup(ptWorldArtwork('forest-reading',0),'ptw-wide')"));
 console.log('PASS Fairy World 4.8.1: explicit frame clip, unique IDs, full-bleed ambient background.');
 
-assert.equal(run("ptWorldTravelMs('forest-reading',115,525)"),12000);
-assert.equal(run("ptWorldTravelMs('forest-reading',525,115)"),12000);
-assert.equal(run("ptWorldTravelMs('forest-reading',270,320)"),3700);
-assert.equal(run("ptWorldTravelMs('christmas-season',175,465)"),3700);
-assert.match(world,/squirrelArrivals\.has\(art\)/);
-assert.match(world,/\},travelMs\);squirrelArrivals\.set/);
-assert.match(world,/data-crossing="on"\] \.ptw-sheet-4\{animation:none!important/);
-console.log('PASS v4.8.3 slow crossing, unchanged short walks, stable sprite and arrival guard');
+const naturalStart=source.indexOf('function ptSquirrelPlan('),naturalEnd=source.indexOf('let ptSquirrelFramesPromise',naturalStart);
+vm.runInContext(source.slice(naturalStart,naturalEnd),sandbox);
+const counts=run("Array.from({length:1000},(_,i)=>ptSquirrelPlan(320,(i+.5)/1000,.7,.9).kind).reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{})");
+assert.equal(JSON.stringify(counts),JSON.stringify({rest:400,walk:300,forage:150,observe:100,hop:50}));
+for(const x of [115,116,270,524,525])for(const r of [.5,.75])for(const dir of [0,.99]){
+ const p=run("ptSquirrelPlan("+[x,r,dir,.99].join(',')+")");
+ assert(p.target>=115&&p.target<=525);assert(Math.abs(p.target-x)>=24&&Math.abs(p.target-x)<=96);
+}
+assert.equal(run("ptSquirrelPlan(115,.3,.8,.5,true).target"),320);
+assert.equal(run("ptSquirrelSample(115,525,100,100).x"),525);
+assert.equal(run("ptSquirrelSample(270,270,500,1000,true).y"),-7);
+assert.match(world,/theme==='forest-reading'\?'':'<g class="ptw-animal"/);
+assert.match(world,/requestAnimationFrame\(step\)/);
+assert.match(world,/cancelAnimationFrame\(raf\)/);
+assert.match(world,/im\.decode\(\)/);
+assert.match(world,/squirrels\.get\(ambientArt\)\?\.setActive\(false\)/);
+assert.doesNotMatch(world,/squirrelArrivals|data-crossing="on"/);
+console.log('PASS Natural Squirrel 4.8.4: probability distribution, movement bounds, feed, hop, independent HTML layer and motion lifecycle.');
