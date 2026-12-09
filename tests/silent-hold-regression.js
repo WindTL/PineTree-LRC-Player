@@ -12,7 +12,7 @@ const snap={position:37,duration:500,source:'blob:original',rate:1.5};ctx.snap(s
 assert.equal(audio.currentTime,37);assert.equal(audio.duration,500);assert.equal(audio.src,'blob:original');assert.equal(audio.paused,true);assert.equal(audio.ended,false);assert.equal(audio.playbackRate,1.5);raw.fn();assert.equal(calls,1);audio.currentTime=45;assert.equal(snap.position,45);assert.equal(raw.currentTime,1);ctx.snap(null);raw.fn();assert.equal(calls,2);
 assert(html.includes('name="ptRecoveryMode" value="silent"'));assert(html.includes('id="ptHoldMinutes"'));
 const release=JSON.parse(fs.readFileSync('version.json','utf8'));
-assert.equal(release.version,'4804');assert.equal(release.displayVersion,'4.8.4');
+assert.equal(release.version,'4805');assert.equal(release.displayVersion,'4.8.5');
 const holdSrc=html.indexOf('src="./silent-hold.js?v='+release.version+'"'),appSrc=html.indexOf('src="./app.js?v='+release.version+'"');
 assert(holdSrc>=0&&appSrc>holdSrc);
 assert(html.includes('name="pinetree-release" content="'+release.version+'"'));
@@ -530,3 +530,19 @@ console.log('PASS hide only home bookmark shortcuts');
   assert(!/createWritable|removeEntry|create:true|putTrackAndAudio|putStore\(/.test(smart),'smart scanning must not mutate the source or chapter store');
   console.log('PASS smart book matching, ambiguity, output/read exclusion, content hash, LRC-only changes, missing MP3, cancellation, read-only preview');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+/* Auto advance: preload one chapter and issue playback before disk commit. */
+(()=>{
+ const source=app;
+ const begin=source.indexOf('// Preload exactly one next chapter'),end=source.indexOf('function releaseAudio()',begin);
+ const loadStart=source.indexOf('async function loadTrack(track,'),loadEnd=source.indexOf('// Failed hold must not endlessly',loadStart);
+ const endedStart=source.indexOf('async function handleTrackEnded(){'),endedEnd=source.indexOf('function skipSeconds(',endedStart);
+ const body=source.slice(begin,end)+source.slice(loadStart,loadEnd)+source.slice(endedStart,endedEnd);
+ const calls=[],tracks=[{id:'a',book:'book',name:'1'},{id:'b',book:'book',name:'2'}],state={db:{},current:tracks[0],playMode:'sequence',loadingToken:1,fileUrl:'blob:a',speed:2,progresses:new Map()};
+ const noop=()=>{},nodes=new Map(),raw={ended:true,readyState:4,duration:100,currentSrc:'blob:a',_src:'blob:a',set src(v){this._src=v;this.currentSrc=v;this.ended=false;this.readyState=0;calls.push('source')},get src(){return this._src},load(){calls.push('load')},addEventListener(){},paused:false};
+ let releaseSave;
+ const savePending=new Promise(resolve=>releaseSave=resolve);
+ const env={state,audio:raw,ptHSnapshot:null,sortedBookTracks:()=>tracks,getStore:async(n,id)=>({blob:{id}}),ptRLog:noop,ptHTrace:noop,ptHDiscard:noop,ptRInvalidate:noop,ptRStop:noop,ptHRememberSource:noop,releaseAudio:()=>calls.push('release'),saveProgress:()=>{calls.push('save');return savePending},URL:{createObjectURL:()=> 'blob:b',revokeObjectURL:()=>calls.push('revoke')},document:{hidden:true},window:{matchMedia:()=>({matches:false})},localStorage:{setItem:noop},$:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},bookTitle:()=>'',chapterDisplayName:()=>'',displayLyrics:noop,updateStoryArt:noop,updateBookBrand:noop,drawChapterList:noop,scrollActiveChapter:noop,requestAnimationFrame:noop,updateProgressDisplay:noop,updateLyrics:noop,updateMediaPosition:noop,updateMediaSession:noop,formatTime:x=>x,startPlayback:()=>{calls.push('play');return Promise.resolve(true)},stopSleepTimer:()=>calls.push('sleep'),checkSleepTimer:()=>calls.push('expired'),toast:noop};
+ const api=new Function('env','with(env){'+body+';return {target:ptNextTarget,warm:ptNextWarmChapter,ended:handleTrackEnded};}')(env);
+ return (async()=>{api.warm();await Promise.resolve();await Promise.resolve();const pending=api.ended();assert.ok(calls.includes('play'));assert.ok(!calls.includes('release'));assert.ok(!calls.includes('load'));assert.equal(state.current.id,'b');releaseSave();await pending;assert.equal(api.target(tracks[1],'sequence'),null);assert.equal(api.target(tracks[1],'repeat-all').track,tracks[0]);assert.equal(api.target(tracks[0],'repeat-one').track,tracks[0]);state.current=tracks[0];raw.ended=true;state.sleepEndChapter=true;const count=calls.filter(x=>x==='play').length;await api.ended();assert.ok(calls.includes('sleep'));assert.equal(calls.filter(x=>x==='play').length,count);console.log('PASS v4.8.5 prepared lockscreen auto advance and sleep guards');})().catch(e=>{console.error(e);process.exitCode=1;});
+})();
