@@ -68,8 +68,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4804';
-window.PineTreeAppRelease='4804';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4805';
+window.PineTreeAppRelease='4805';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -877,7 +877,38 @@ function updateLyrics(force=false){
   }
 }
 async function saveProgress(ended=false){if(ptHProtectTruncated(ptRawAudio))return;if(!state.db||!state.current||state.suppressProgressWrites||!state.fileUrl||audio.readyState<1||!Number.isFinite(audio.duration)||audio.duration<=0)return;const id=state.current.id;const done=ended||audio.ended;const record={id,position:done?(Number(audio.duration)||0):(Number(audio.currentTime)||0),ended:done,updatedAt:Date.now()};state.progresses.set(id,record);try{await putStore('progress',record);}catch(error){console.warn('进度保存失败：',error);}}
-function releaseAudio(){ptHDiscard('章節釋放');ptRInvalidate('章節釋放');ptRStop('章節釋放',true);if(!audio.paused)state.skipNextPauseAutoSync=true;audio.pause();audio.removeAttribute('src');audio.load();if(state.fileUrl)URL.revokeObjectURL(state.fileUrl);state.fileUrl=null;}
+// Preload exactly one next chapter while native narration is still playing.
+// Never allocate another media element or treat a temporary Hold WAV as a chapter.
+let ptNextWarm=null;
+function ptNextTarget(completed,mode=state.playMode){
+ if(!completed)return null;
+ if(mode==='repeat-one')return {track:completed,restart:true};
+ const list=sortedBookTracks(completed.book),i=list.findIndex(t=>t.id===completed.id);
+ if(i>=0&&i<list.length-1)return {track:list[i+1],restart:false};
+ if(i>=0&&mode==='repeat-all'&&list.length)return {track:list[0],restart:true};
+ return null;
+}
+function ptNextInvalidate(){ptNextWarm=null;}
+function ptNextWarmChapter(){
+ const current=state.current,target=ptNextTarget(current);
+ if(!state.db||!current||!target||state.suppressProgressWrites||state.importJob?.running||state.episodeDeleteRunning||ptHSnapshot||!state.fileUrl)return;
+ const track=target.track,mode=state.playMode,token=state.loadingToken;
+ if(ptNextWarm?.from===current.id&&ptNextWarm.track===track&&ptNextWarm.mode===mode&&ptNextWarm.token===token)return;
+ const entry={from:current.id,track,mode,token,blob:null};ptNextWarm=entry;
+ Promise.resolve(getStore('audio',track.id)).then(stored=>{
+  if(ptNextWarm!==entry||state.loadingToken!==token)return;
+  if(stored?.blob){entry.blob=stored.blob;ptRLog('AUTO next MP3 ready');}
+  else{ptNextInvalidate();ptRLog('AUTO next MP3 missing');}
+ }).catch(()=>{if(ptNextWarm===entry)ptNextInvalidate();ptRLog('AUTO next MP3 read failed');});
+}
+function ptNextTake(completed,target){
+ const entry=ptNextWarm;
+ if(!entry?.blob||entry.from!==completed.id||entry.track!==target.track||entry.mode!==state.playMode||entry.token!==state.loadingToken||state.suppressProgressWrites||state.importJob?.running||state.episodeDeleteRunning||ptHSnapshot)return null;
+ ptNextInvalidate();
+ return {blob:entry.blob,progress:state.progresses.get(target.track.id)||null};
+}
+
+function releaseAudio(){ptNextInvalidate();ptHDiscard('章節釋放');ptRInvalidate('章節釋放');ptRStop('章節釋放',true);if(!audio.paused)state.skipNextPauseAutoSync=true;audio.pause();audio.removeAttribute('src');audio.load();if(state.fileUrl)URL.revokeObjectURL(state.fileUrl);state.fileUrl=null;}
 function updateStoryArt(){const cover=$('currentCover'),fallback=$('storyArtFallback');const book=getBook(state.current?.book||state.selectedBook);const title=book?bookTitle(book.id):'选择一本小说';$('storyBookName').textContent=title;$('storyBookName').title=title;$('storyBookName').classList.toggle('long-title',title.length>15);const url=coverUrl(book);if(url){cover.src=url;cover.hidden=false;fallback.hidden=true;}else{cover.hidden=true;cover.removeAttribute('src');fallback.hidden=false;}}
 // Experimental lock-screen subtitles use OS media metadata, not native system karaoke lyrics.
 // iOS may throttle/suspend background JavaScript, timeupdate and metadata rendering.
@@ -1351,7 +1382,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4804',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4805',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1361,7 +1392,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4804',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4805',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -1544,8 +1575,44 @@ function setupMediaSession(){if(!('mediaSession' in navigator))return;
  for(const [action,fn]of Object.entries(handlers))try{navigator.mediaSession.setActionHandler(action,fn);}catch(_){}
 }
 function clearCurrent(message='请选择章节'){++state.loadingToken;state.current=null;state.lockScreenMetaKey='';releaseAudio();try{if('mediaSession'in navigator)navigator.mediaSession.metadata=null;}catch(_){}state.lines=[];state.lineIndex=-1;localStorage.removeItem('lyra-last-id');$('currentBook').textContent=state.selectedBook?bookTitle(state.selectedBook):'READY TO LISTEN';$('currentTitle').textContent=message;$('chapterHint').textContent='从章节目录选择一章';$('playBtn').disabled=true;$('seekBar').disabled=true;$('deleteBtn').disabled=true;$('bookmarkAdd').disabled=true;setPlayButtonVisual(false);$('playStatus').textContent='未选章节';$('lrcState').textContent='· 暂无字幕';$('elapsed').textContent='00:00';$('duration').textContent='00:00';displayPlaceholder(message,'MP3 和 LRC 将保存在本机书库');updateStoryArt();updateBookBrand();drawChapterList();}
-async function loadTrack(track,{autoplay=false,restart=false}={}){if(!track)return;ptHTrace('loadTrack '+(track.id===state.current?.id?'same':'different')+' autoplay='+Number(autoplay)+' restart='+Number(restart));const token=++state.loadingToken;if(state.current&&state.current.id!==track.id&&!audio.ended)await saveProgress();if(token!==state.loadingToken)return;releaseAudio();state.current=track;localStorage.setItem('lyra-last-id',track.id);localStorage.setItem('lyra-last-book-track:'+track.book,track.id);$('currentBook').textContent=bookTitle(track.book);$('currentTitle').textContent=chapterDisplayName(track.name);$('chapterHint').textContent='自动保存续听进度 · 点击字幕可跳转';$('deleteBtn').disabled=false;$('bookmarkAdd').disabled=false;$('playBtn').disabled=true;$('seekBar').disabled=true;$('playStatus').textContent='读取音频中…';state.lockScreenMetaKey='';displayLyrics(track.lrcText||'');updateStoryArt();updateBookBrand();drawChapterList();if(window.matchMedia('(max-width:850px), (orientation:landscape) and (max-height:820px) and (pointer:coarse)').matches)setMobileTab('player',true);else requestAnimationFrame(scrollActiveChapter);
-  try{const [stored,progress]=await Promise.all([getStore('audio',track.id),getStore('progress',track.id)]);if(token!==state.loadingToken)return;if(!stored?.blob)throw new Error('本章 MP3 已清理或未匯入；請從 iCloud Drive 重新匯入同名 MP3');const resumeAt=restart||progress?.ended?0:Math.max(0,Number(progress?.position)||0);state.fileUrl=URL.createObjectURL(stored.blob);ptHRememberSource(stored.blob,state.fileUrl);audio.src=state.fileUrl;audio.defaultPlaybackRate=state.speed;audio.playbackRate=state.speed;audio.load();$('playBtn').disabled=false;$('seekBar').disabled=false;updateMediaSession();let restored=false;const resume=()=>{if(token!==state.loadingToken||restored)return;const d=audio.duration;if(Number.isFinite(d)&&d>0){if(resumeAt>0){try{audio.currentTime=Math.min(resumeAt,Math.max(0,d-0.5));}catch(_) {}}restored=true;updateProgressDisplay();updateLyrics(true);updateMediaPosition();}};if(audio.readyState>=1)resume();else{audio.addEventListener('loadedmetadata',resume,{once:true});audio.addEventListener('canplay',resume,{once:true});}$('playStatus').textContent=progress?.ended?'已听完 · 从头开始':resumeAt>1?`续听 ${formatTime(resumeAt)}`:'准备播放';if(autoplay)await startPlayback();}catch(error){if(token!==state.loadingToken)return;console.error(error);$('playBtn').disabled=true;$('seekBar').disabled=true;$('playStatus').textContent='音频读取失败';toast(`播放失败：${error.message||error}`);}}
+async function loadTrack(track,{autoplay=false,restart=false,prepared=null}={}){
+ if(!track)return;
+ ptHTrace('loadTrack '+(track.id===state.current?.id?'same':'different')+' autoplay='+Number(autoplay)+' restart='+Number(restart));
+ const token=++state.loadingToken,fast=!!(prepared?.blob&&autoplay&&!ptHSnapshot&&audio.ended);
+ if(state.current&&state.current.id!==track.id&&!audio.ended)await saveProgress();
+ if(token!==state.loadingToken)return;
+ const previousUrl=state.fileUrl;
+ if(fast){ptNextInvalidate();ptHDiscard('章節釋放');ptRInvalidate('連播切換');ptRStop('連播切換',true);}
+ else releaseAudio();
+ state.current=track;state.lockScreenMetaKey='';
+ let playback=null;
+ function attach(stored,progress){
+  if(!stored?.blob)throw new Error('本章 MP3 已清理或未匯入；請從 iCloud Drive 重新匯入同名 MP3');
+  const resumeAt=restart||progress?.ended?0:Math.max(0,Number(progress?.position)||0);
+  const url=URL.createObjectURL(stored.blob);state.fileUrl=url;ptHRememberSource(stored.blob,url);
+  // Set listeners before changing source. No empty source, explicit load(), or IDB wait on a prepared handoff.
+  let restored=false;
+  const resume=()=>{if(token!==state.loadingToken||restored||audio.currentSrc!==url)return;const d=audio.duration;if(Number.isFinite(d)&&d>0){if(resumeAt>0){try{audio.currentTime=Math.min(resumeAt,Math.max(0,d-0.5));}catch(_){}}restored=true;updateProgressDisplay();updateLyrics(true);updateMediaPosition();}};
+  audio.addEventListener('loadedmetadata',resume,{once:true});audio.addEventListener('canplay',resume,{once:true});
+  audio.src=url;audio.defaultPlaybackRate=state.speed;audio.playbackRate=state.speed;
+  if(!fast)audio.load();
+  if(audio.readyState>=1)resume();
+  if(fast&&previousUrl&&previousUrl!==url)URL.revokeObjectURL(previousUrl);
+  if(fast){ptRLog('AUTO prepared handoff '+(document.hidden?'hidden':'visible'));playback=startPlayback({fromLockScreen:document.hidden});}
+  return resumeAt;
+ }
+ try{
+  let resumeAt=0,progress=null;
+  if(fast){progress=prepared.progress;resumeAt=attach(prepared,progress);}
+  localStorage.setItem('lyra-last-id',track.id);localStorage.setItem('lyra-last-book-track:'+track.book,track.id);
+  $('currentBook').textContent=bookTitle(track.book);$('currentTitle').textContent=chapterDisplayName(track.name);$('chapterHint').textContent='自动保存续听进度 · 点击字幕可跳转';$('deleteBtn').disabled=false;$('bookmarkAdd').disabled=false;$('playBtn').disabled=true;$('seekBar').disabled=true;$('playStatus').textContent='读取音频中…';displayLyrics(track.lrcText||'');updateStoryArt();updateBookBrand();drawChapterList();
+  if(window.matchMedia('(max-width:850px), (orientation:landscape) and (max-height:820px) and (pointer:coarse)').matches)setMobileTab('player',true);else if(!document.hidden)requestAnimationFrame(scrollActiveChapter);
+  if(!fast){const [stored,saved]=await Promise.all([getStore('audio',track.id),getStore('progress',track.id)]);if(token!==state.loadingToken)return;progress=saved;resumeAt=attach(stored,progress);}
+  $('playBtn').disabled=false;$('seekBar').disabled=false;updateMediaSession(fast);
+  $('playStatus').textContent=progress?.ended?'已听完 · 从头开始':resumeAt>1?`续听 ${formatTime(resumeAt)}`:'准备播放';
+  if(autoplay){const ok=await (playback||startPlayback());if(token!==state.loadingToken)return;if(!ok)ptRLog('AUTO/play rejected '+(state.mediaResumeError||'unknown'));}
+ }catch(error){if(token!==state.loadingToken)return;console.error(error);$('playBtn').disabled=true;$('seekBar').disabled=true;$('playStatus').textContent='音频读取失败';toast('播放失败：'+(error.message||error));}
+}
 // Failed hold must not endlessly retry the same broken native seek path.
 // Use the proven normal chapter loading flow after an explicit foreground Play.
 let ptHSafeRecoveryPending=false;
@@ -1598,7 +1665,7 @@ const PLAY_MODES=Object.freeze([
 ]);
 function setPlayMode(value,{persist=true}={}){
   const mode=PLAY_MODES.find(item=>item.id===value)||PLAY_MODES[0];
-  state.playMode=mode.id;
+  state.playMode=mode.id;ptNextInvalidate();if(state.current&&!audio.paused)ptNextWarmChapter();
   for(const id of ['playModeBtn','imPlayMode']){
     const button=$(id);if(!button)continue;
     button.dataset.mode=mode.id;
@@ -1619,28 +1686,20 @@ function cyclePlayMode(){
   toast('播放模式：'+next.label);
 }
 async function handleTrackEnded(){
-  if(typeof ptHTrace==='function')ptHTrace('chapter ended handler');
-  if(!state.current)return;
-  const completed=state.current;
-  await saveProgress(true);
-  // Cancel auto-advance if the listener picked another chapter while saving.
-  if(state.current?.id!==completed.id||!audio.ended)return;
-  // End-of-chapter sleep timer always takes priority over any repeat mode.
-  if(state.sleepEndChapter){stopSleepTimer('本章播放完成，睡眠定時已停止');return;}
-  if(state.playMode==='repeat-one'){
-    await loadTrack(completed,{autoplay:true,restart:true});
-    return;
-  }
-  const list=sortedBookTracks(completed.book);
-  const i=list.findIndex(track=>track.id===completed.id);
-  if(i>=0&&i<list.length-1){
-    await loadTrack(list[i+1],{autoplay:true});
-  }else if(i>=0&&state.playMode==='repeat-all'&&list.length){
-    await loadTrack(list[0],{autoplay:true,restart:true});
-  }else{
-    $('playStatus').textContent='本書已播放完畢';
-    drawChapterList();
-  }
+ if(typeof ptHTrace==='function')ptHTrace('chapter ended handler');
+ if(!state.current||!audio.ended||ptHSnapshot)return;
+ const completed=state.current,token=state.loadingToken;
+ // saveProgress captures the completed chapter synchronously; disk commit must not block playback.
+ const saved=saveProgress(true);
+ Promise.resolve(saved).catch(e=>console.warn('章節完成進度保存失敗',e));
+ if(state.current?.id!==completed.id||state.loadingToken!==token||!audio.ended)return;
+ if(state.sleepDeadline&&Date.now()>=state.sleepDeadline){checkSleepTimer();return;}
+ if(state.sleepEndChapter){stopSleepTimer('本章播放完成，睡眠定時已停止');return;}
+ const target=ptNextTarget(completed);
+ if(!target){$('playStatus').textContent='本書已播放完畢';drawChapterList();return;}
+ const prepared=ptNextTake(completed,target);
+ ptRLog('AUTO advance '+(document.hidden?'hidden':'visible')+' '+(prepared?'prepared':'cold'));
+ await loadTrack(target.track,{autoplay:true,restart:target.restart,prepared});
 }
 function skipSeconds(n){if(!state.current||!Number.isFinite(audio.duration))return;audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+n));updateProgressDisplay();updateLyrics();saveProgress();}
 function adjacentTrack(delta){ptHTrace('adjacentTrack '+delta);const list=state.current?sortedBookTracks(state.current.book):[];const i=list.findIndex(t=>t.id===state.current?.id);if(i<0||!list[i+delta]){toast(delta>0?'这已是本书最后一章':'这已是本书第一章');return;}return loadTrack(list[i+delta],{autoplay:true});}
@@ -2708,10 +2767,10 @@ function setupEvents(){
   audio.addEventListener('loadedmetadata',()=>{updateProgressDisplay();updateMediaPosition();updateMediaSession();});
   audio.addEventListener('seeked',()=>{updateMediaSession(true);updateMediaPosition(true);});
   audio.addEventListener('timeupdate',()=>{checkSleepTimer();updateProgressDisplay();updateLyrics();updateMediaSession();if(!audio.paused&&Date.now()-state.lastSave>2000){state.lastSave=Date.now();saveProgress();}updateMediaPosition();});
-  audio.addEventListener('play',()=>{requestPlaybackAudioSession();setPlayButtonVisual(true);$('playStatus').textContent='正在播放';updateMediaSession();try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing';}catch(_){};});
-  audio.addEventListener('pause',()=>{setPlayButtonVisual(false);$('playBtn').setAttribute('aria-label','播放');const skipSync=!!state.skipNextPauseAutoSync;state.skipNextPauseAutoSync=false;let commit=Promise.resolve();const skipProgress=!!state.skipNextPauseProgress;state.skipNextPauseProgress=false;if(state.current){$('playStatus').textContent=audio.ended?'本章已结束':'已暂停';if(!skipProgress)commit=saveProgress(audio.ended);}if(!skipSync&&!state.suppressProgressWrites)Promise.resolve(commit).then(queuePauseSyncExport).catch(e=>console.warn('暫停進度提交失敗',e));try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused';}catch(_){};});
+  audio.addEventListener('play',()=>{requestPlaybackAudioSession();setPlayButtonVisual(true);$('playStatus').textContent='正在播放';ptNextWarmChapter();updateMediaSession();try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing';}catch(_){};});
+  audio.addEventListener('pause',()=>{setPlayButtonVisual(false);$('playBtn').setAttribute('aria-label','播放');const skipSync=!!state.skipNextPauseAutoSync;state.skipNextPauseAutoSync=false;let commit=Promise.resolve();const skipProgress=!!state.skipNextPauseProgress;state.skipNextPauseProgress=false;if(state.current){$('playStatus').textContent=audio.ended?'本章已结束':'已暂停';if(!skipProgress)commit=saveProgress(audio.ended);}if(!audio.ended&&!skipSync&&!state.suppressProgressWrites)Promise.resolve(commit).then(queuePauseSyncExport).catch(e=>console.warn('暫停進度提交失敗',e));try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused';}catch(_){};});
   audio.addEventListener('ratechange',updateMediaPosition);
-  audio.addEventListener('ended',handleTrackEnded);
+  // Automatic advance is installed after all existing ended observers in start().
   audio.addEventListener('error',()=>{if(state.current&&audio.src){$('playStatus').textContent='音频无法播放';toast('MP3 无法播放，请确认音频格式有效');}});
   window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);
   document.addEventListener('visibilitychange',()=>{document.body.dataset.pageVisible=document.hidden?'false':'true';if(document.hidden){saveProgress();releaseWakeLock();}else{checkSleepTimer();requestPlaybackAudioSession();requestWakeLock();setupMediaSession();updateMediaSession();updateMediaPosition();refreshLockScreenControls();syncLyricsViewportPadding();updateLyrics(true);}});window.addEventListener('pagehide',()=>saveProgress());window.addEventListener('pageshow',()=>{requestPlaybackAudioSession();setupMediaSession();updateMediaPosition();});
@@ -2890,7 +2949,7 @@ window.PineTreeBeforeResourceReload=async function(manual){
 async function start(){
   syncRestoreTask=restoreSyncFolder().catch(error=>console.warn("恢復同步資料夾授權失敗",error));
   const oneButton=$('iosSingleButtonCompatibility');if(oneButton)oneButton.checked=state.iosSingleButtonCompatibility;
-  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}try{ptSearchInstall();}catch(error){console.warn('字幕搜尋初始化失敗',error);}try{ptStoryInstall();}catch(error){console.warn('Living Story 初始化失敗',error);}try{ptWorldInstall();}catch(error){console.warn('Living World 初始化失敗',error);}requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
+  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}try{ptSearchInstall();}catch(error){console.warn('字幕搜尋初始化失敗',error);}try{ptStoryInstall();}catch(error){console.warn('Living Story 初始化失敗',error);}try{ptWorldInstall();}catch(error){console.warn('Living World 初始化失敗',error);}audio.addEventListener('ended',handleTrackEnded);requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
   setMobileTab(localStorage.getItem('lyra-mobile-tab')==='chapters'?'chapters':'player');
   setImmersiveMode(state.immersive,{persist:false});
   setLineSpacing(state.lineSpacing,false);setKeepAwake(state.keepAwake,false);setFocusMode(state.focusMode,false);setLyricsCentered(state.lyricsCentered,false);updateSleepUI();
