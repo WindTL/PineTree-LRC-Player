@@ -465,7 +465,7 @@ body[data-ui-theme="forest-reading"] #offsetLabel::before{
 body[data-ui-theme="forest-reading"].focus-reading #offsetLabel{display:none!important;}
 @media(max-width:540px){body[data-ui-theme="forest-reading"] #offsetLabel{min-width:62px!important;height:28px!important;padding:2px 5px 2px 25px!important;font-size:10px!important;}body[data-ui-theme="forest-reading"] #offsetLabel::before{width:21px!important;height:21px!important;left:2px!important;}}
 
-:root{--pt-theme-release:4806;}
+:root{--pt-theme-release:4807;}
 
 /* Living Forest 4.5: only forest theme. */
 body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"][data-pt-squirrel="hop"] :is(.squirrel-chase,#immersiveMode .im-squirrel){animation:pineGallopFrames .55s step-end infinite,ptHop 1.2s ease-in-out infinite!important;}
@@ -475,7 +475,17 @@ body[data-ui-theme="forest-reading"][data-pt-squirrel="rest"] :is(.squirrel-chas
 @keyframes ptSniff{from{rotate:-3deg;scale:1 .96}to{rotate:3deg;scale:1 1.04}}
 body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"] #forestFireflies .forest-firefly{animation:ptCurve var(--t) linear var(--delay) infinite!important;}
 @keyframes ptCurve{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:var(--peak)}38%{transform:translate3d(calc(var(--dx)*.38 + 12px),calc(var(--dy)*.38 - 12px),0);opacity:.4}65%{transform:translate3d(calc(var(--dx)*.65 - 12px),calc(var(--dy)*.65 + 10px),0);opacity:var(--peak)}100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}}
-body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"][data-playing="true"] :is(#playBtn.forest-crystal,#immersiveMode #imPlay){animation:ptBreath 3.4s ease-in-out infinite!important;}
+/* Rotating Play Core 4.8.7: retain the animation timeline through pause/resume.
+   Independent rotate property keeps the existing hover/press transform intact. */
+@keyframes ptPlayCoreSpin{from{rotate:0deg}to{rotate:360deg}}
+body[data-ui-theme="forest-reading"] :is(#playBtn.forest-crystal,#immersiveMode #imPlay){
+  transform-origin:50% 50%;
+  animation:ptPlayCoreSpin 10s linear infinite,ptBreath 3.4s ease-in-out infinite!important;
+  animation-play-state:paused,paused!important;
+}
+body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"][data-playing="true"]:not([data-page-visible="false"]) :is(#playBtn.forest-crystal,#immersiveMode #imPlay):not(:disabled){
+  animation-play-state:running,running!important;
+}
 @keyframes ptBreath{0%,100%{filter:drop-shadow(0 0 3px #b4d87c44)}50%{filter:drop-shadow(0 0 12px #a3f5a277)}}
 body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"] :is(.reader,#immersiveMode)::after{animation:ptLake 13s ease-in-out infinite alternate!important;}
 @keyframes ptLake{from{opacity:.45}to{opacity:.78}}
