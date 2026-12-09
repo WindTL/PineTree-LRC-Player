@@ -1610,7 +1610,7 @@ async function loadTrack(track,{autoplay=false,restart=false,prepared=null}={}){
   if(!fast){const [stored,saved]=await Promise.all([getStore('audio',track.id),getStore('progress',track.id)]);if(token!==state.loadingToken)return;progress=saved;resumeAt=attach(stored,progress);}
   $('playBtn').disabled=false;$('seekBar').disabled=false;updateMediaSession(fast);
   $('playStatus').textContent=progress?.ended?'已听完 · 从头开始':resumeAt>1?`续听 ${formatTime(resumeAt)}`:'准备播放';
-  if(autoplay){const ok=await (playback||startPlayback());if(token!==state.loadingToken)return;if(!ok)ptRLog('AUTO/play rejected '+(state.mediaResumeError||'unknown'));}
+  if(autoplay){const ok=await (playback||startPlayback());if(token!==state.loadingToken)return;if(!ok)ptRLog('AUTO/play rejected '+(state.mediaResumeError||'unknown'));else ptNextWarmChapter();}
  }catch(error){if(token!==state.loadingToken)return;console.error(error);$('playBtn').disabled=true;$('seekBar').disabled=true;$('playStatus').textContent='音频读取失败';toast('播放失败：'+(error.message||error));}
 }
 // Failed hold must not endlessly retry the same broken native seek path.
@@ -2768,7 +2768,7 @@ function setupEvents(){
   audio.addEventListener('seeked',()=>{updateMediaSession(true);updateMediaPosition(true);});
   audio.addEventListener('timeupdate',()=>{checkSleepTimer();updateProgressDisplay();updateLyrics();updateMediaSession();if(!audio.paused&&Date.now()-state.lastSave>2000){state.lastSave=Date.now();saveProgress();}updateMediaPosition();});
   audio.addEventListener('play',()=>{requestPlaybackAudioSession();setPlayButtonVisual(true);$('playStatus').textContent='正在播放';ptNextWarmChapter();updateMediaSession();try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing';}catch(_){};});
-  audio.addEventListener('pause',()=>{setPlayButtonVisual(false);$('playBtn').setAttribute('aria-label','播放');const skipSync=!!state.skipNextPauseAutoSync;state.skipNextPauseAutoSync=false;let commit=Promise.resolve();const skipProgress=!!state.skipNextPauseProgress;state.skipNextPauseProgress=false;if(state.current){$('playStatus').textContent=audio.ended?'本章已结束':'已暂停';if(!skipProgress)commit=saveProgress(audio.ended);}if(!audio.ended&&!skipSync&&!state.suppressProgressWrites)Promise.resolve(commit).then(queuePauseSyncExport).catch(e=>console.warn('暫停進度提交失敗',e));try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused';}catch(_){};});
+  audio.addEventListener('pause',()=>{setPlayButtonVisual(false);$('playBtn').setAttribute('aria-label','播放');const skipSync=!!state.skipNextPauseAutoSync;state.skipNextPauseAutoSync=false;let commit=Promise.resolve();const skipProgress=!!state.skipNextPauseProgress;state.skipNextPauseProgress=false;if(state.current){$('playStatus').textContent=audio.ended?'本章已结束':'已暂停';if(!skipProgress)commit=saveProgress(audio.ended);}if(!skipSync&&!state.suppressProgressWrites)Promise.resolve(commit).then(queuePauseSyncExport).catch(e=>console.warn('暫停進度提交失敗',e));try{if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused';}catch(_){};});
   audio.addEventListener('ratechange',updateMediaPosition);
   // Automatic advance is installed after all existing ended observers in start().
   audio.addEventListener('error',()=>{if(state.current&&audio.src){$('playStatus').textContent='音频无法播放';toast('MP3 无法播放，请确认音频格式有效');}});
