@@ -3464,14 +3464,14 @@ function ptWorldInstall(){
  try{const saved=JSON.parse(localStorage.getItem('pinetree-climate-cache-v1')||'null');if(saved?.key===cityKey()&&Number.isFinite(saved.data?.at)&&saved.data.at<=Date.now()/1000&&Date.now()/1000-saved.data.at<10800&&['clear','cloud','mist','rain','snow'].includes(saved.data.kind))climateCache=saved.data;}catch(_){}
  const weatherNames={clear:'晴朗',cloud:'多雲',mist:'薄霧',rain:'細雨',snow:'飄雪'},lightNames={dawn:'晨曦',day:'日間',dusk:'黃昏',night:'月夜'};
  function climateFresh(){return climateCache&&Date.now()/1000-climateCache.at<10800?climateCache:null;}
- function climateLight(){const c=settings.weather==='auto'?climateFresh():null;return settings.light!=='auto'?settings.light:ptClimateLight(Date.now()/1000,c?.days,c?.zone,new Date().getHours());}
+ function climateLight(){const c=settings.weather!=='local'?climateFresh():null;return settings.light!=='auto'?settings.light:ptClimateLight(Date.now()/1000,c?.days,c?.zone,new Date().getHours());}
  function climateWeather(t,z,hour){const choice=settings.weather;if(choice==='auto'&&t==='forest-reading')return climateFresh()?.kind||ptWorldWeather(t,'auto',z,hour);if(choice==='local'||choice==='auto')return ptWorldWeather(t,'auto',z,hour);return choice;}
  function climateLabel(){
   const c=settings.weather==='auto'?climateFresh():null,kind=climateWeather('forest-reading',zone,new Date().getHours());
   const source=settings.weather!=='auto'?(settings.weather==='local'?'離線情境':'手動天氣'):c?(climateError?'快取天氣（更新未成功）':'城市天氣 · '+new Date(c.at*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})):'離線情境 · 尚無有效天氣';
   return settings.city.name+' · '+lightNames[climateLight()]+' · '+(weatherNames[kind]||kind)+' · '+source;
  }
- function climateNeeded(){return !document.hidden&&!suspended&&settings.weather==='auto'&&(state.uiTheme==='forest-reading'||(dialog.open&&currentTheme()==='forest-reading'));}
+ function climateNeeded(){return !document.hidden&&!suspended&&settings.weather!=='local'&&(settings.weather==='auto'||settings.light==='auto')&&(state.uiTheme==='forest-reading'||(dialog.open&&currentTheme()==='forest-reading'));}
  function climateStop(){if(climateRequest){climateRequest.abort();climateRequest=null;}if(climateTimer!==null){clearTimeout(climateTimer);climateTimer=null;}}
  async function climateRefresh(force=false){
   if(!climateNeeded()||climateRequest)return;
@@ -3491,8 +3491,8 @@ function ptWorldInstall(){
   finally{clearTimeout(timeout);if(climateRequest===controller){climateRequest=null;if(climateNeeded())render();}}
  }
  function climateSchedule(){
-  if(document.hidden||suspended){climateStop();return;}
-  if(!climateNeeded()&&climateRequest){climateRequest.abort();climateRequest=null;}
+  if(document.hidden||suspended){climateStop();if(cityController)cityController.abort();return;}
+  if(!climateNeeded()&&climateRequest){climateRequest.abort();climateRequest=null;climateAttempt=0;}
   if(climateNeeded())climateRefresh();
   if(climateTimer===null&&(state.uiTheme==='forest-reading'||(dialog.open&&currentTheme()==='forest-reading')))climateTimer=setTimeout(()=>{climateTimer=null;render();climateSchedule();},60000);
  }
@@ -3532,7 +3532,7 @@ function ptWorldInstall(){
   if(document.body.dataset.ptClimateWeather!==kind)document.body.dataset.ptClimateWeather=kind;
   light.value=lightMirror.value=settings.light;weather.value=weatherMirror.value=settings.weather;
   climateStatus.textContent=climateReadout.textContent=climateLabel();
-  cityName.textContent='目前天氣城市：'+settings.city.name;weatherNow.disabled=settings.weather!=='auto';
+  cityName.textContent='目前天氣城市：'+settings.city.name;weatherNow.disabled=settings.weather==='local'||(settings.weather!=='auto'&&settings.light!=='auto');
  }
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
