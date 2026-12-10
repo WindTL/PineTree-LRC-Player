@@ -465,7 +465,7 @@ body[data-ui-theme="forest-reading"] #offsetLabel::before{
 body[data-ui-theme="forest-reading"].focus-reading #offsetLabel{display:none!important;}
 @media(max-width:540px){body[data-ui-theme="forest-reading"] #offsetLabel{min-width:62px!important;height:28px!important;padding:2px 5px 2px 25px!important;font-size:10px!important;}body[data-ui-theme="forest-reading"] #offsetLabel::before{width:21px!important;height:21px!important;left:2px!important;}}
 
-:root{--pt-theme-release:4808;}
+:root{--pt-theme-release:4809;}
 
 /* Living Forest 4.5: only forest theme. */
 body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"][data-pt-squirrel="hop"] :is(.squirrel-chase,#immersiveMode .im-squirrel){animation:pineGallopFrames .55s step-end infinite,ptHop 1.2s ease-in-out infinite!important;}
@@ -475,7 +475,7 @@ body[data-ui-theme="forest-reading"][data-pt-squirrel="rest"] :is(.squirrel-chas
 @keyframes ptSniff{from{rotate:-3deg;scale:1 .96}to{rotate:3deg;scale:1 1.04}}
 body[data-ui-theme="forest-reading"][data-theme-motion="on"][data-pt-eco="off"] #forestFireflies .forest-firefly{animation:ptCurve var(--t) linear var(--delay) infinite!important;}
 @keyframes ptCurve{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:var(--peak)}38%{transform:translate3d(calc(var(--dx)*.38 + 12px),calc(var(--dy)*.38 - 12px),0);opacity:.4}65%{transform:translate3d(calc(var(--dx)*.65 - 12px),calc(var(--dy)*.65 + 10px),0);opacity:var(--peak)}100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}}
-/* Rotating Play Core 4.8.8: retain the animation timeline through pause/resume.
+/* Rotating Play Core 4.8.9: retain the animation timeline through pause/resume.
    Independent rotate property keeps the existing hover/press transform intact. */
 @keyframes ptPlayCoreSpin{from{rotate:0deg}to{rotate:360deg}}
 body[data-ui-theme="forest-reading"] :is(#playBtn.forest-crystal,#immersiveMode #imPlay){
@@ -499,3 +499,43 @@ body[data-ui-theme="forest-reading"][data-pt-eco="on"] #forestFireflies .forest-
 body[data-ui-theme="forest-reading"][data-pt-eco="on"] #forestFireflies .forest-firefly::before{display:none!important;}
 body[data-ui-theme="forest-reading"][data-page-visible="false"] :is(.squirrel-chase,.im-squirrel,#playBtn,#imPlay,#forestFireflies .forest-firefly),body[data-ui-theme="forest-reading"][data-page-visible="false"] :is(.reader,#immersiveMode)::after{animation-play-state:paused!important;}
 @media(prefers-reduced-motion:reduce){body[data-ui-theme="forest-reading"] :is(.squirrel-chase,#immersiveMode .im-squirrel,#playBtn.forest-crystal,#immersiveMode #imPlay),body[data-ui-theme="forest-reading"] :is(.reader,#immersiveMode)::after{animation:none!important;}body[data-ui-theme="forest-reading"] :is(.lyric-line,.im-lyric){transition:none!important;}}
+
+
+/* Forest Climate v4.8.9 — existing art, smooth color grading and independent weather layers. */
+body[data-ui-theme="forest-reading"],
+.pt-world-stage[data-forest-light],.pt-world-ambient-art[data-forest-light]{
+  --pt-light-bright:1;--pt-light-sat:1;--pt-light-sepia:0;--pt-light-hue:0deg;--pt-weather-bright:1;--pt-weather-sat:1;
+}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="dawn"],[data-forest-light="dawn"]{--pt-light-bright:1.25;--pt-light-sat:.83;--pt-light-sepia:.28;--pt-light-hue:-12deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="day"],[data-forest-light="day"]{--pt-light-bright:1.43;--pt-light-sat:.88;--pt-light-sepia:.12;--pt-light-hue:-8deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="dusk"],[data-forest-light="dusk"]{--pt-light-bright:1.13;--pt-light-sat:.92;--pt-light-sepia:.37;--pt-light-hue:-25deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="cloud"],[data-forest-weather="cloud"]{--pt-weather-bright:.85;--pt-weather-sat:.70}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="mist"],[data-forest-weather="mist"]{--pt-weather-bright:1.02;--pt-weather-sat:.62}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="rain"],[data-forest-weather="rain"]{--pt-weather-bright:.80;--pt-weather-sat:.78}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="snow"],[data-forest-weather="snow"]{--pt-weather-bright:1.07;--pt-weather-sat:.69}
+body[data-ui-theme="forest-reading"][data-pt-climate-light] .reader::before,
+body[data-ui-theme="forest-reading"][data-pt-climate-light] #immersiveMode .im-background,
+.pt-world-stage[data-forest-light]:not([data-forest-light="off"]) .ptw-backdrop,
+.pt-world-ambient-art[data-forest-light]:not([data-forest-light="off"])::before{
+ filter:brightness(calc(var(--pt-light-bright)*var(--pt-weather-bright))) saturate(calc(var(--pt-light-sat)*var(--pt-weather-sat))) sepia(var(--pt-light-sepia)) hue-rotate(var(--pt-light-hue))!important;
+ transition:filter 4s ease-in-out!important;
+}
+.pt-world-ambient-art[data-forest-light]:not([data-forest-light="off"])::before{
+ content:"";position:absolute;inset:0;pointer-events:none;background-image:inherit;background-position:inherit;background-size:inherit;background-repeat:no-repeat;
+}
+.pt-world-stage[data-forest-light]:not([data-forest-light="off"]) .ptw-tone{transition:fill 4s ease-in-out,opacity 4s ease-in-out}
+[data-forest-light]:not([data-forest-light="off"]) .pt-world-art .ptw-weather{display:block!important;opacity:0;transition:opacity 2.5s ease-in-out;animation-play-state:paused!important}
+[data-forest-light]:not([data-forest-light="off"]) .pt-world-art[data-weather="rain"] .ptw-rain{opacity:.46;animation-play-state:running!important}
+[data-forest-light]:not([data-forest-light="off"]) .pt-world-art[data-weather="snow"] .ptw-snow{opacity:.74;animation-play-state:running!important}
+[data-forest-light]:not([data-forest-light="off"]) .pt-world-art[data-weather="mist"] .ptw-mist{opacity:.23;animation-play-state:running!important}
+[data-forest-light="day"] .ptw-fly,[data-forest-light="day"] .ptw-fly-halo,[data-forest-light="day"] .ptw-meteor{visibility:hidden}
+body[data-pt-eco="on"] .pt-world-art *,body[data-theme-motion="off"] .pt-world-art *{animation-play-state:paused!important}
+body[data-pt-eco="on"][data-ui-theme="forest-reading"] .reader::before,
+body[data-pt-eco="on"][data-ui-theme="forest-reading"] #immersiveMode .im-background,
+body[data-theme-motion="off"][data-ui-theme="forest-reading"] .reader::before,
+body[data-theme-motion="off"][data-ui-theme="forest-reading"] #immersiveMode .im-background,
+body[data-page-visible="false"] .reader::before,body[data-page-visible="false"] #immersiveMode .im-background,body[data-page-visible="false"] .pt-world-ambient-art::before{transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ body[data-ui-theme="forest-reading"] .reader::before,body[data-ui-theme="forest-reading"] #immersiveMode .im-background,
+ .pt-world-ambient-art::before,.pt-world-stage .ptw-backdrop,.pt-world-art .ptw-weather,.pt-world-art .ptw-tone{transition:none!important}
+}
