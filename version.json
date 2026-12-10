@@ -1,9 +1,9 @@
 {
   "format": "pinetree-shell-v1",
-  "version": "4807",
-  "displayVersion": "4.8.7",
+  "version": "4808",
+  "displayVersion": "4.8.8",
   "files": {
-    "app.js": "af8a3764d8e1fca3027cf021eb20cdf0f4baadb30fd2a5db79ea9f219b46c8a4",
+    "app.js": "2cbf8ab2b5bcf11e89d32f3de9dc37558b7ad15d6c532e0cb295d2b58385796d",
     "apple-touch-icon.png": "ac067a317711224c414bbc45925a318f5f1f197e55804eac1bfcb81cfb5c631f",
     "assets/emerald-facets-phase2.svg": "a915e3096cd2bb652c37bc2bc33458e18e625d54aeb2248f4af93fc63968e05c",
     "assets/forest-immersive.webp": "7edffc6414e6f6492eb8d637b44aa617cb2cfece94f9c0a3e458339cf46eee21",
@@ -16,12 +16,12 @@
     "assets/scene-tea.webp": "c2c244f289662d15dfeec77c3a5fa011e9c01795a3238d842a8f1862c6cec630",
     "icon-192.png": "05f8324b3c40ea28898a62ce2d3688f663ef4e7a24c6c4e9c5d389fecd459193",
     "icon-512.png": "dfcafb3f2441bb92e5d0f8b3fcfaa5b7b246646af53ab757a271a5c115a03df9",
-    "index.html": "4449bcd5c1b77a747ff1e126ec86d87d928c4ce830ccc3a3f812f710aa0ab737",
+    "index.html": "e17c2fa3d90186ce4a9ac0262f7a8d27d4234cd1994a0f186398fc800e56b730",
     "manifest.webmanifest": "43a26052cd155276604e91c39379909f9dc0c30135ba9efc5b210c0bfcdf38a7",
-    "repair.html": "45932aa5ffa0aed70d1be62efa51cf98ff1788b4fba137521b14c70d45e96256",
+    "repair.html": "cfcaadc4347be723753777845777e6869cdc4ff671f243672fe42a69aa3658e2",
     "silent-hold.js": "bf85bee4646dca9ffed04f5471210e181b00ea36febff7b00152592a75874cba",
-    "styles.css": "b6de6b33ec6d3e5b5ad4111322a3b6dfd2a5f0ed6f4c57bc0055058e91c6a2b6",
-    "sw.js": "9d4a52f56c1d1b72d3b583eab62db659ad078cfeae8eb02e4038fa937a0fccd1",
+    "styles.css": "4a90234afdf3870c6ebdfd026f118e0fa2fa1588c0a84202a69cdb7e3deeb0b4",
+    "sw.js": "74225510a7d652455f535f598d2136c2ff6ab04b386defe4135bb45b939f6424",
     "themes/base-controls/standard-v4400.css": "e50bc982b324fe7e99451ceaaaf7ba1b0d1ea99ae831dcafc43d19b2edafaaa6",
     "themes/capybara-onsen/assets/back-library.webp": "bd0b0ca4363dd1602f05a8450c20d8418b4c83364bc2d0822438f41555b03025",
     "themes/capybara-onsen/assets/back15.webp": "a743a4b7ffd866d39d0ed2024b27f5c4784f7c4dce6568688d64378a97c5c15a",
@@ -144,7 +144,7 @@
     "themes/forest-reading/assets/top-library-border.webp": "bc8c939128a000a44e2d73c849c3e93d451902ad1a991f1424fe8b8dd78dbb86",
     "themes/forest-reading/assets/top-resume-border.webp": "6869acbdefd98f49256a5fd99c582a0bd864af3e53e4b497a627e3b6319a7f88",
     "themes/forest-reading/landscape-v4395.css": "e007439dfa39909a5fccbf9e34cd69224c0dd54a764a3648d42fc319d738edcc",
-    "themes/forest-reading/theme.css": "c4ea496679e9f957faa6e7902681b07f9e41a2e44ac6cab09de9eed19cb42998",
+    "themes/forest-reading/theme.css": "5ac768709714a088fd84c5806e8e95b9afcb9640e0096aeec9f9df9af51f5bf5",
     "themes/forest-reading/transport-mirror-v4400.css": "18e6e7ab18e5008d6f4320e23456e6dbf6be0bf1e3496856a46542a678bc0aae"
   }
 }
