@@ -506,13 +506,13 @@ body[data-ui-theme="forest-reading"],
 .pt-world-stage[data-forest-light],.pt-world-ambient-art[data-forest-light]{
   --pt-light-bright:1;--pt-light-sat:1;--pt-light-sepia:0;--pt-light-hue:0deg;--pt-weather-bright:1;--pt-weather-sat:1;
 }
-body[data-ui-theme="forest-reading"][data-pt-climate-light="dawn"],[data-forest-light="dawn"]{--pt-light-bright:1.25;--pt-light-sat:.83;--pt-light-sepia:.28;--pt-light-hue:-12deg}
-body[data-ui-theme="forest-reading"][data-pt-climate-light="day"],[data-forest-light="day"]{--pt-light-bright:1.43;--pt-light-sat:.88;--pt-light-sepia:.12;--pt-light-hue:-8deg}
-body[data-ui-theme="forest-reading"][data-pt-climate-light="dusk"],[data-forest-light="dusk"]{--pt-light-bright:1.13;--pt-light-sat:.92;--pt-light-sepia:.37;--pt-light-hue:-25deg}
-body[data-ui-theme="forest-reading"][data-pt-climate-weather="cloud"],[data-forest-weather="cloud"]{--pt-weather-bright:.85;--pt-weather-sat:.70}
-body[data-ui-theme="forest-reading"][data-pt-climate-weather="mist"],[data-forest-weather="mist"]{--pt-weather-bright:1.02;--pt-weather-sat:.62}
-body[data-ui-theme="forest-reading"][data-pt-climate-weather="rain"],[data-forest-weather="rain"]{--pt-weather-bright:.80;--pt-weather-sat:.78}
-body[data-ui-theme="forest-reading"][data-pt-climate-weather="snow"],[data-forest-weather="snow"]{--pt-weather-bright:1.07;--pt-weather-sat:.69}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="dawn"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-light="dawn"]{--pt-light-bright:1.25;--pt-light-sat:.83;--pt-light-sepia:.28;--pt-light-hue:-12deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="day"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-light="day"]{--pt-light-bright:1.43;--pt-light-sat:.88;--pt-light-sepia:.12;--pt-light-hue:-8deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-light="dusk"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-light="dusk"]{--pt-light-bright:1.13;--pt-light-sat:.92;--pt-light-sepia:.37;--pt-light-hue:-25deg}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="cloud"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-weather="cloud"]{--pt-weather-bright:.85;--pt-weather-sat:.70}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="mist"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-weather="mist"]{--pt-weather-bright:1.02;--pt-weather-sat:.62}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="rain"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-weather="rain"]{--pt-weather-bright:.80;--pt-weather-sat:.78}
+body[data-ui-theme="forest-reading"][data-pt-climate-weather="snow"],:is(.pt-world-stage,.pt-world-ambient-art)[data-forest-weather="snow"]{--pt-weather-bright:1.07;--pt-weather-sat:.69}
 body[data-ui-theme="forest-reading"][data-pt-climate-light] .reader::before,
 body[data-ui-theme="forest-reading"][data-pt-climate-light] #immersiveMode .im-background,
 .pt-world-stage[data-forest-light]:not([data-forest-light="off"]) .ptw-backdrop,
