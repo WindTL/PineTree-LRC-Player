@@ -69,8 +69,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4808';
-window.PineTreeAppRelease='4808';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4809';
+window.PineTreeAppRelease='4809';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1387,7 +1387,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4808',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4809',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1397,7 +1397,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4808',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4809',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -3236,15 +3236,48 @@ function ptStoryInstall(){
  const currentSearch=$('ptReadingSearch')?.querySelector('.dialog-inner');add(currentSearch,'搜尋整本小說',()=>{closeDialog('ptReadingSearch');showSearch();});
  const moreHost=$('ptUiMoreDialog')?.querySelector('.pt-ui-more-grid');add(moreHost,'🌲 閱讀旅程',()=>{closeDialog('ptUiMoreDialog');showDashboard();});add(moreHost,'⌕ 跨章搜尋',()=>{closeDialog('ptUiMoreDialog');showSearch();});
  const lib=$('bookGrid');if(lib){const b=btn('🌲 閱讀旅程 / 完成率');b.addEventListener('click',showDashboard);lib.before(b);}
- const theme=$('themeDialog')?.querySelector('.dialog-inner');if(theme){const label=el('label','check-row'),toggle=el('input');toggle.type='checkbox';try{toggle.checked=localStorage.getItem('pt-story-motion-v46')==='1';}catch(_){}label.append(toggle,document.createTextNode(' 森林時光 · 光影變化（預覽）'));theme.append(label);const update=()=>{document.body.dataset.ptStoryMotion=toggle.checked?'on':'off';try{localStorage.setItem('pt-story-motion-v46',toggle.checked?'1':'0');}catch(_){}syncScene();};toggle.addEventListener('change',update);update();}
- function syncScene(){document.body.dataset.ptStoryScene=ptStoryScene(new Date().getHours());document.body.classList.toggle('pt-story-background',document.hidden||!state.themeMotion||!!$('ptEco')?.checked);}
+ const theme=$('themeDialog')?.querySelector('.dialog-inner');if(theme){const label=el('label','check-row'),toggle=el('input');toggle.type='checkbox';try{toggle.checked=localStorage.getItem('pt-story-motion-v46')==='1';}catch(_){}label.append(toggle,document.createTextNode(' 森林時光 · 額外呼吸光影'));theme.append(label);const update=()=>{document.body.dataset.ptStoryMotion=toggle.checked?'on':'off';try{localStorage.setItem('pt-story-motion-v46',toggle.checked?'1':'0');}catch(_){}syncScene();};toggle.addEventListener('change',update);update();}
+ function syncScene(){document.body.dataset.ptStoryScene=document.body.dataset.ptClimateLight||ptStoryScene(new Date().getHours());document.body.classList.toggle('pt-story-background',document.hidden||!state.themeMotion||!!$('ptEco')?.checked);}
  for(const host of [$('storyArt'),$('immersiveMode')?.querySelector('.im-background')])if(host){const n=el('div','pt-story-atmosphere');n.setAttribute('aria-hidden','true');host.append(n);}
- document.addEventListener('visibilitychange',syncScene);window.addEventListener('pageshow',syncScene);audio.addEventListener('play',syncScene);$('ptEco')?.addEventListener('change',syncScene);new MutationObserver(syncScene).observe(document.body,{attributes:true,attributeFilter:['data-theme-motion','data-ui-theme','data-pt-eco']});syncScene();
+ document.addEventListener('visibilitychange',syncScene);window.addEventListener('pageshow',syncScene);audio.addEventListener('play',syncScene);$('ptEco')?.addEventListener('change',syncScene);new MutationObserver(syncScene).observe(document.body,{attributes:true,attributeFilter:['data-theme-motion','data-ui-theme','data-pt-eco','data-pt-climate-light']});syncScene();
  const night=el('dialog','pt-story-night');night.id='ptStoryNight';night.setAttribute('aria-label','深夜防誤觸模式');const n=el('div','pt-story-night-inner'),leave=btn('退出深夜模式');n.append(el('span','','☾'),el('p','','深夜閱讀 · 保留現有播放及睡眠定時'),leave);night.append(n);document.body.append(night);leave.addEventListener('click',()=>closeDialog(night.id));const sleep=$('sleepDialog')?.querySelector('.dialog-inner');add(sleep,'☾ 開啟深夜防誤觸模式',()=>{closeDialog('sleepDialog');openDialog(night.id);});
 }
 
 
 /* Living World v4.7.0. Decorative only; no audio, sync, database or media-session writes. */
+// Royal Forest climate: city-level weather only, no GPS or book/account data.
+function ptClimateWeather(code){
+ if(!Number.isInteger(code))return null;
+ if(code===0||code===1)return 'clear';
+ if(code===2||code===3)return 'cloud';
+ if(code===45||code===48)return 'mist';
+ if([71,73,75,77,85,86].includes(code))return 'snow';
+ if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(code))return 'rain';
+ return null;
+}
+function ptClimateDayKey(epoch,zone){
+ try{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(epoch*1000));return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');}catch(_){return '';}
+}
+function ptClimateLight(now,days,zone,hour){
+ const key=ptClimateDayKey(now,zone),day=Array.isArray(days)&&days.find(d=>ptClimateDayKey(d.rise,zone)===key);
+ if(day&&Number.isFinite(day.rise)&&Number.isFinite(day.set)&&day.set>day.rise){
+  if(now>=day.rise-2700&&now<day.rise+2700)return 'dawn';
+  if(now>=day.set-3600&&now<day.set+2700)return 'dusk';
+  return now>=day.rise&&now<day.set?'day':'night';
+ }
+ return ptStoryScene(hour);
+}
+function ptClimateCity(raw){
+ if(!raw||typeof raw.name!=='string'||!raw.name.trim()||!Number.isFinite(raw.lat)||!Number.isFinite(raw.lon)||Math.abs(raw.lat)>90||Math.abs(raw.lon)>180)return {name:'Toronto, Canada',lat:43.65,lon:-79.38};
+ return {name:raw.name.slice(0,120),lat:Math.round(raw.lat*100)/100,lon:Math.round(raw.lon*100)/100};
+}
+function ptClimateDecode(data,now){
+ const kind=ptClimateWeather(data?.current?.weather_code),zone=data?.timezone;
+ if(!kind||typeof zone!=='string'||!ptClimateDayKey(now,zone))return null;
+ const rises=data?.daily?.sunrise,sets=data?.daily?.sunset;
+ const days=Array.isArray(rises)&&Array.isArray(sets)?rises.map((rise,i)=>({rise,set:sets[i]})).filter(d=>Number.isFinite(d.rise)&&Number.isFinite(d.set)&&d.set>d.rise):[];
+ return {kind,zone,days,at:now};
+}
 function ptWorldZone(n){const thresholds=[0,5,25,100,300,1000];let z=0;for(let i=1;i<thresholds.length;i++)if(Number(n)>=thresholds[i])z=i;return z;}
 function ptWorldAllowed({enabled,visible,motion,eco,reduced,supported,active}){return !!(enabled&&visible&&motion&&!eco&&!reduced&&supported&&active);}
 function ptWorldWeather(theme,choice,zone,hour){if(choice==='clear')return 'clear';if(choice==='rain')return 'rain';if(choice==='snow')return 'snow';if(theme==='christmas-season')return 'snow';if(theme==='capybara-onsen')return 'mist';return zone===4?'mist':zone===3&&hour>=17?'mist':'clear';}
@@ -3319,8 +3352,8 @@ function ptWorldInstall(){
  const supported=['forest-reading','christmas-season','capybara-onsen'];
  const names={'forest-reading':'森夜秘境','christmas-season':'雪夜小鎮','capybara-onsen':'柚香溫泉'};
  const key='pinetree-living-world-v471';
- let settings={ambient:true,weather:'auto',theme:'auto'};
- try{const fresh=localStorage.getItem(key),saved=JSON.parse(fresh||localStorage.getItem('pinetree-living-world-v47')||'{}');settings={ambient:fresh?saved.ambient!==false:true,weather:['auto','clear','rain','snow'].includes(saved.weather)?saved.weather:'auto',theme:supported.includes(saved.theme)?saved.theme:'auto'};}catch(_){}
+ let settings={ambient:true,weather:'auto',theme:'auto',light:'auto',city:ptClimateCity(null)};
+ try{const fresh=localStorage.getItem(key),saved=JSON.parse(fresh||localStorage.getItem('pinetree-living-world-v47')||'{}');settings={ambient:fresh?saved.ambient!==false:true,weather:['auto','clear','rain','snow','cloud','mist','local'].includes(saved.weather)?saved.weather:'auto',theme:supported.includes(saved.theme)?saved.theme:'auto',light:['auto','dawn','day','dusk','night'].includes(saved.light)?saved.light:'auto',city:ptClimateCity(saved.city)};}catch(_){}
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(settings));}catch(_){}};
  const el=(tag,cls='',txt='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n;};
  const btn=(txt,cls='btn btn-quiet')=>{const n=el('button',cls,txt);n.type='button';return n;};
@@ -3412,14 +3445,95 @@ function ptWorldInstall(){
  const inner=el('div','dialog-inner'),head=el('div','dialog-head'),title=el('h2','','🌲 Living World · 生命世界'),close=btn('×','close-action');close.setAttribute('aria-label','關閉生命世界');head.append(title,close);
  const bookInfo=el('p','dialog-note'),stage=el('div','pt-world-stage'),status=el('p','dialog-note'),map=el('div','pt-world-map'),controls=el('div','pt-world-controls'),action=btn('送一顆松果','btn btn-accent'),weather=el('select','field'),theme=el('select','field');
  weather.setAttribute('aria-label','場景天氣');theme.setAttribute('aria-label','生命世界主題');
- for(const [v,t] of [['auto','天氣：自動'],['clear','晴朗'],['rain','細雨'],['snow','飄雪']])weather.add(new Option(t,v));weather.value=settings.weather;
+ const weatherChoices=[['auto','天氣：城市即時資料'],['local','天氣：離線情境'],['clear','晴朗'],['cloud','多雲'],['mist','薄霧'],['rain','細雨'],['snow','飄雪']];
+ const lightChoices=[['auto','光影：依時間／日出日落'],['dawn','晨曦'],['day','日間'],['dusk','黃昏'],['night','月夜']];
+ const fillSelect=(select,choices,value)=>{for(const [v,t] of choices)select.add(new Option(t,v));select.value=value;};
+ fillSelect(weather,weatherChoices,settings.weather);
+ const light=el('select','field');light.setAttribute('aria-label','森林光影');fillSelect(light,lightChoices,settings.light);
  for(const [v,t] of [['auto','世界：跟隨主題'],...supported.map(v=>[v,names[v]])])theme.add(new Option(t,v));theme.value=settings.theme;
  const ambientLabel=el('div','pt-world-visibility'),ambientToggle=btn('顯示主畫面景觀','pt-world-toggle'),ambientStatus=el('span','','');ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientLabel.append(ambientToggle,ambientStatus);
- const note=el('p','dialog-note','解鎖進度只依目前小說已完成章節；天氣為本機視覺情境，不是即時氣象。低耗電、減少動態、背景及鎖屏時停止新動畫；不改動音訊與字幕。');
- controls.append(action,weather,theme);inner.append(head,ambientLabel,controls,bookInfo,stage,status,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
+ const note=el('p','dialog-note','解鎖進度只依目前小說已完成章節。自動天氣使用 Open-Meteo 城市級模型資料；離線或失效時退回本地情境。低耗電、減少動態、背景及鎖屏時停止新動畫；不改動音訊與字幕。');
+ const climateStatus=el('p','dialog-note');
+ controls.append(action,light,weather,theme);inner.append(head,ambientLabel,controls,climateStatus,bookInfo,stage,status,el('strong','','🗺 閱讀世界地圖'),map,note);dialog.append(inner);document.body.append(dialog);
  const ambient=el('div','pt-world-ambient');ambient.hidden=true;ambient.setAttribute('role','region');ambient.setAttribute('aria-label','生命世界景觀');const ambientArt=el('div','pt-world-ambient-art');const ambientTools=el('div','pt-world-stage-tools'),expand=btn('⛶ 大景觀'),hide=btn('隱藏');ambientTools.append(expand,hide);ambient.append(ambientArt,ambientTools);const normalSlot=$('lyricsWindow'),immSlot=$('imLyrics')?.closest('.im-lyrics');const normalQuick=$('ptUiRegion-context')||document.querySelector('.app-shell .listen-extras'),immQuick=$('ptImQuickActions');const quickButtons=[];function addQuickToggle(host,id,cls){if(!host)return;const control=btn('🌲 展開景觀',cls);control.id=id;control.addEventListener('click',()=>setAmbient(!settings.ambient));host.prepend(control);quickButtons.push(control);}addQuickToggle(normalQuick,'ptWorldQuickNormal','tiny-action pt-world-quick');addQuickToggle(immQuick,'ptWorldQuickImmersive','im-glass pt-world-quick');normalSlot?.before(ambient);expand.addEventListener('click',show);hide.textContent='收合';hide.addEventListener('click',()=>setAmbient(false));
  let zone=0,unlocked=0,worldBook=null,timer=null,suspended=false,stageKey='',ambientKey='',panelX=270,ambientX=270;
  const squirrels=new Map();
+ // One bounded city request at a time. Refresh only while visible and automatic.
+ let climateCache=null,climateRequest=null,climateAttempt=0,climateTimer=null,climateError=false,climateCityGeneration=0;
+ const cityKey=()=>settings.city.lat+','+settings.city.lon;
+ try{const saved=JSON.parse(localStorage.getItem('pinetree-climate-cache-v1')||'null');if(saved?.key===cityKey()&&Number.isFinite(saved.data?.at)&&saved.data.at<=Date.now()/1000&&Date.now()/1000-saved.data.at<10800&&['clear','cloud','mist','rain','snow'].includes(saved.data.kind))climateCache=saved.data;}catch(_){}
+ const weatherNames={clear:'晴朗',cloud:'多雲',mist:'薄霧',rain:'細雨',snow:'飄雪'},lightNames={dawn:'晨曦',day:'日間',dusk:'黃昏',night:'月夜'};
+ function climateFresh(){return climateCache&&Date.now()/1000-climateCache.at<10800?climateCache:null;}
+ function climateLight(){const c=settings.weather==='auto'?climateFresh():null;return settings.light!=='auto'?settings.light:ptClimateLight(Date.now()/1000,c?.days,c?.zone,new Date().getHours());}
+ function climateWeather(t,z,hour){const choice=settings.weather;if(choice==='auto'&&t==='forest-reading')return climateFresh()?.kind||ptWorldWeather(t,'auto',z,hour);if(choice==='local'||choice==='auto')return ptWorldWeather(t,'auto',z,hour);return choice;}
+ function climateLabel(){
+  const c=settings.weather==='auto'?climateFresh():null,kind=climateWeather('forest-reading',zone,new Date().getHours());
+  const source=settings.weather!=='auto'?(settings.weather==='local'?'離線情境':'手動天氣'):c?(climateError?'快取天氣（更新未成功）':'城市天氣 · '+new Date(c.at*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})):'離線情境 · 尚無有效天氣';
+  return settings.city.name+' · '+lightNames[climateLight()]+' · '+(weatherNames[kind]||kind)+' · '+source;
+ }
+ function climateNeeded(){return !document.hidden&&!suspended&&settings.weather==='auto'&&(state.uiTheme==='forest-reading'||(dialog.open&&currentTheme()==='forest-reading'));}
+ function climateStop(){if(climateRequest){climateRequest.abort();climateRequest=null;}if(climateTimer!==null){clearTimeout(climateTimer);climateTimer=null;}}
+ async function climateRefresh(force=false){
+  if(!climateNeeded()||climateRequest)return;
+  const now=Date.now(),fresh=climateFresh();
+  if(!force&&((fresh&&now/1000-fresh.at<1800&&!climateError)||now-climateAttempt<300000))return;
+  climateAttempt=now;const controller=new AbortController(),key=cityKey();climateRequest=controller;
+  const timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+   const params=new URLSearchParams({latitude:String(settings.city.lat),longitude:String(settings.city.lon),current:'weather_code',daily:'sunrise,sunset',timezone:'auto',timeformat:'unixtime',forecast_days:'2'});
+   const res=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('Weather HTTP '+res.status);
+   const decoded=ptClimateDecode(await res.json(),Date.now()/1000);
+   if(!decoded)throw Error('Invalid weather');
+   if(climateRequest!==controller||key!==cityKey()||!climateNeeded())return;
+   climateCache=decoded;climateError=false;try{localStorage.setItem('pinetree-climate-cache-v1',JSON.stringify({key,data:decoded}));}catch(_){}
+  }catch(_){if(climateRequest===controller)climateError=true;}
+  finally{clearTimeout(timeout);if(climateRequest===controller){climateRequest=null;if(climateNeeded())render();}}
+ }
+ function climateSchedule(){
+  if(document.hidden||suspended){climateStop();return;}
+  if(!climateNeeded()&&climateRequest){climateRequest.abort();climateRequest=null;}
+  if(climateNeeded())climateRefresh();
+  if(climateTimer===null&&(state.uiTheme==='forest-reading'||(dialog.open&&currentTheme()==='forest-reading')))climateTimer=setTimeout(()=>{climateTimer=null;render();climateSchedule();},60000);
+ }
+ const themeSettings=$('themeDialog')?.querySelector('.dialog-inner');
+ const weatherBox=el('section','sync-guide'),cityName=el('p','dialog-note'),cityInput=el('input','field'),citySearch=btn('搜尋城市'),cityResults=el('select','field'),cityApply=btn('使用選定城市'),weatherNow=btn('更新城市天氣'),climateReadout=el('p','dialog-note'),weatherMirror=el('select','field'),lightMirror=el('select','field');
+ weatherBox.append(el('strong','','🌦 森林時光 · 智慧天氣'));
+ lightMirror.setAttribute('aria-label','森林背景光影');weatherMirror.setAttribute('aria-label','森林背景天氣');fillSelect(lightMirror,lightChoices,settings.light);fillSelect(weatherMirror,weatherChoices,settings.weather);
+ cityInput.placeholder='輸入城市，例如 Toronto';cityInput.setAttribute('aria-label','搜尋天氣城市');cityInput.maxLength=80;
+ cityResults.setAttribute('aria-label','城市搜尋結果');cityResults.hidden=true;cityApply.hidden=true;
+ const cityHelp=el('p','dialog-note','僅使用選定城市的約略座標，不要求 GPS 或住址。天氣由 Open-Meteo 提供。離線情境不會查詢天氣。');
+ const sourceLink=el('a','','Open-Meteo');sourceLink.href='https://open-meteo.com/';sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
+ weatherBox.append(lightMirror,weatherMirror,cityName,cityInput,citySearch,cityResults,cityApply,weatherNow,climateReadout,cityHelp,sourceLink);themeSettings?.append(weatherBox);
+ let cities=[],cityController=null;
+ citySearch.addEventListener('click',async()=>{
+  const q=cityInput.value.trim();if(q.length<2){cityName.textContent='請輸入至少兩個字元的城市名稱';return;}
+  if(cityController)cityController.abort();const c=new AbortController();cityController=c;const generation=++climateCityGeneration;
+  const timeout=setTimeout(()=>c.abort(),10000);citySearch.disabled=true;cityResults.hidden=true;cityApply.hidden=true;
+  try{
+   const p=new URLSearchParams({name:q,count:'6',language:'en',format:'json'});
+   const res=await fetch('https://geocoding-api.open-meteo.com/v1/search?'+p,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('City search failed');const result=await res.json();if(generation!==climateCityGeneration)return;
+   cities=(Array.isArray(result.results)?result.results:[]).filter(v=>Number.isFinite(v.latitude)&&Number.isFinite(v.longitude)).map(v=>ptClimateCity({name:[v.name,v.admin1,v.country].filter(Boolean).join(', '),lat:v.latitude,lon:v.longitude}));
+   cityResults.replaceChildren();cities.forEach((v,i)=>cityResults.add(new Option(v.name,String(i))));
+   cityResults.hidden=!cities.length;cityApply.hidden=!cities.length;if(!cities.length)cityName.textContent='找不到城市，請換一個名稱。';
+  }catch(_){if(generation===climateCityGeneration)cityName.textContent='城市搜尋暫時失敗，原設定不變。';}
+  finally{clearTimeout(timeout);if(generation===climateCityGeneration){citySearch.disabled=false;cityController=null;}}
+ });
+ cityApply.addEventListener('click',()=>{const selected=cities[Number(cityResults.value)];if(!selected)return;climateStop();settings.city=selected;climateCache=null;climateAttempt=0;climateError=false;save();cityResults.hidden=true;cityApply.hidden=true;sync();});
+ function chooseLight(value){settings.light=value;save();sync();}
+ function chooseWeather(value){settings.weather=value;save();sync();}
+ light.addEventListener('change',()=>chooseLight(light.value));lightMirror.addEventListener('change',()=>chooseLight(lightMirror.value));
+ weatherMirror.addEventListener('change',()=>chooseWeather(weatherMirror.value));
+ weatherNow.addEventListener('click',()=>climateRefresh(true));
+ function climatePublish(){
+  const phase=climateLight(),kind=climateWeather('forest-reading',zone,new Date().getHours());
+  if(document.body.dataset.ptClimateLight!==phase)document.body.dataset.ptClimateLight=phase;
+  if(document.body.dataset.ptClimateWeather!==kind)document.body.dataset.ptClimateWeather=kind;
+  light.value=lightMirror.value=settings.light;weather.value=weatherMirror.value=settings.weather;
+  climateStatus.textContent=climateReadout.textContent=climateLabel();
+  cityName.textContent='目前天氣城市：'+settings.city.name;weatherNow.disabled=settings.weather!=='auto';
+ }
  function currentTheme(){return settings.theme==='auto'?(supported.includes(state.uiTheme)?state.uiTheme:'forest-reading'):settings.theme;}
  function refreshMap(reset=false){
   const b=state.current?.book||state.selectedBook||null;
@@ -3429,12 +3543,12 @@ function ptWorldInstall(){
   for(let i=0;i<zones.length;i++){const b=btn(['🌱','🌿','🌲','✨','🌙','🌳'][i]+' '+zones[i]);b.append(el('small','',i<=unlocked?'已解鎖':limits[i]+' 章解鎖'));b.disabled=i>unlocked;b.setAttribute('aria-pressed',String(i===zone));b.addEventListener('click',()=>{zone=i;refreshMap();render();schedule();});map.append(b);}
  }
  function canMove(active){return ptWorldAllowed({enabled:true,visible:!document.hidden&&!suspended,motion:state.themeMotion,eco:document.body.dataset.ptEco==='on',reduced:reduced.matches,supported:true,active});}
- function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){const old=squirrels.get(host),last=old?.position()??270;old?.dispose();squirrels.delete(host);host.innerHTML=scene(t,z,isAmbient);if(isAmbient){host.style.backgroundImage='url("./'+ptWorldArtwork(t,z).background+'")';ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}if(t==='forest-reading')squirrels.set(host,ptSquirrelMount(host,host.firstElementChild,isAmbient,p=>{if(host===stage&&dialog.open)status.textContent=({rest:'小松鼠在湖邊休息。',walk:'小松鼠悠閒散步。',forage:'小松鼠正在尋找松果。',eat:'小松鼠正在啃食松果。',observe:'小松鼠正在觀察螢火蟲。',hop:'小松鼠輕輕跳了一下。'})[p]||'';},last));}const art=host.firstElementChild;art.dataset.weather=ptWorldWeather(t,settings.weather,z,hour);(isAmbient?ambient:host).dataset.clock=ptStoryScene(hour);const on=canMove(true);art.dataset.moving=on?'on':'off';const squirrel=squirrels.get(host);squirrel?.layout();squirrel?.setActive(on);}
+ function paint(host,t,z,hour,isAmbient){const id=t+':'+z;if(isAmbient?ambientKey!==id:stageKey!==id){const old=squirrels.get(host),last=old?.position()??270;old?.dispose();squirrels.delete(host);host.innerHTML=scene(t,z,isAmbient);if(isAmbient){host.style.backgroundImage='url("./'+ptWorldArtwork(t,z).background+'")';ambientKey=id;ambientX=270;}else{stageKey=id;panelX=270;}if(t==='forest-reading')squirrels.set(host,ptSquirrelMount(host,host.firstElementChild,isAmbient,p=>{if(host===stage&&dialog.open)status.textContent=({rest:'小松鼠在湖邊休息。',walk:'小松鼠悠閒散步。',forage:'小松鼠正在尋找松果。',eat:'小松鼠正在啃食松果。',observe:'小松鼠正在觀察螢火蟲。',hop:'小松鼠輕輕跳了一下。'})[p]||'';},last));}const art=host.firstElementChild;art.dataset.weather=climateWeather(t,z,hour);const phase=t==='forest-reading'?climateLight():ptStoryScene(hour);(isAmbient?ambient:host).dataset.clock=phase;host.dataset.forestLight=t==='forest-reading'?phase:'off';host.dataset.forestWeather=t==='forest-reading'?art.dataset.weather:'off';const on=canMove(true);art.dataset.moving=on?'on':'off';const squirrel=squirrels.get(host);squirrel?.layout();squirrel?.setActive(on);}
  function ambientEligible(){const slot=state.immersive?immSlot:normalSlot;if(!slot||!supported.includes(state.uiTheme)||dialog.open||document.hidden||suspended)return false;if(!state.immersive&&(state.lyricsMax||state.focusMode))return false;return !!slot.getClientRects().length;}
  function ambientVisible(){return settings.ambient&&ambientEligible();}
  function setAmbient(value){settings.ambient=!!value;save();sync();}
  function render(){
-  const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&ambient.nextElementSibling!==slot)slot.before(ambient);ambient.hidden=!ambientVisible();for(const control of quickButtons){control.textContent=settings.ambient?'🌲 收合景觀':'🌲 展開景觀';control.setAttribute('aria-pressed',String(settings.ambient));control.hidden=!supported.includes(state.uiTheme);}ambientToggle.textContent=settings.ambient?'收合主畫面景觀':'🌲 顯示主畫面景觀';ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientStatus.textContent=settings.ambient?'已開啟 · 關閉此視窗後顯示':'已收合 · 可在快捷設定展開';
+  climatePublish();const hour=new Date().getHours(),t=currentTheme(),slot=state.immersive?immSlot:normalSlot;if(slot&&ambient.nextElementSibling!==slot)slot.before(ambient);ambient.hidden=!ambientVisible();for(const control of quickButtons){control.textContent=settings.ambient?'🌲 收合景觀':'🌲 展開景觀';control.setAttribute('aria-pressed',String(settings.ambient));control.hidden=!supported.includes(state.uiTheme);}ambientToggle.textContent=settings.ambient?'收合主畫面景觀':'🌲 顯示主畫面景觀';ambientToggle.setAttribute('aria-pressed',String(settings.ambient));ambientStatus.textContent=settings.ambient?'已開啟 · 關閉此視窗後顯示':'已收合 · 可在快捷設定展開';
   if(dialog.open){paint(stage,t,zone,hour,false);action.textContent=t==='forest-reading'?'送一顆松果':t==='christmas-season'?'送出聖誕禮物':'放一顆柚子';}
   else if(stage.firstElementChild){stage.firstElementChild.dataset.moving='off';squirrels.get(stage)?.setActive(false);}
   if(!ambient.hidden){const b=state.current?.book||state.selectedBook;const z=ptWorldZone(ptStoryMetrics(b?sortedBookTracks(b):[],state.progresses).completed);paint(ambientArt,state.uiTheme,z,hour,true);}else if(ambientArt.firstElementChild){ambientArt.firstElementChild.dataset.moving='off';squirrels.get(ambientArt)?.setActive(false);}
@@ -3453,14 +3567,14 @@ function ptWorldInstall(){
  }
  function tick(){timer=null;if(!canMove(dialog.open||!ambient.hidden))return;render();if(dialog.open)panelX=move(stage,currentTheme(),panelX);else if(!ambient.hidden)ambientX=move(ambientArt,state.uiTheme,ambientX);schedule();}
  function schedule(reset=false){const allowed=canMove(dialog.open||!ambient.hidden)&&(dialog.open?currentTheme():state.uiTheme)!=='forest-reading';if(timer!==null&&(!allowed||reset)){clearTimeout(timer);timer=null;}if(allowed&&timer===null)timer=setTimeout(tick,5500+Math.random()*4000);}
- function sync(){render();schedule();}
- function show(){refreshMap(true);openDialog(dialog.id);render();if(canMove(true))panelX=move(stage,currentTheme(),panelX);schedule();}
+ function sync(){render();schedule();climateSchedule();}
+ function show(){refreshMap(true);openDialog(dialog.id);render();if(canMove(true))panelX=move(stage,currentTheme(),panelX);schedule();climateSchedule();}
  function addEntry(host,from){if(!host)return;const b=btn('🌲 生命世界');b.addEventListener('click',()=>{if(from)closeDialog(from);show();});host.append(b);}
  addEntry($('ptUiMoreDialog')?.querySelector('.pt-ui-more-grid'),'ptUiMoreDialog');addEntry($('ptImMoreDialog')?.querySelector('.pt-ui-more-grid'),'ptImMoreDialog');addEntry($('themeDialog')?.querySelector('.dialog-inner'),'themeDialog');addEntry($('ptStoryDashboard')?.querySelector('.dialog-inner'),'ptStoryDashboard');
  close.addEventListener('click',()=>closeDialog(dialog.id));dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog(dialog.id);});dialog.addEventListener('close',sync);
  action.addEventListener('click',()=>{if(canMove(dialog.open)){panelX=move(stage,currentTheme(),panelX,'feed');schedule(true);}});
- theme.addEventListener('change',()=>{settings.theme=theme.value;save();render();if(canMove(dialog.open))panelX=move(stage,currentTheme(),panelX);schedule();});
- weather.addEventListener('change',()=>{settings.weather=weather.value;save();sync();});ambientToggle.addEventListener('click',()=>setAmbient(!settings.ambient));
+ theme.addEventListener('change',()=>{settings.theme=theme.value;save();render();if(canMove(dialog.open))panelX=move(stage,currentTheme(),panelX);schedule();climateSchedule();});
+ weather.addEventListener('change',()=>chooseWeather(weather.value));ambientToggle.addEventListener('click',()=>setAmbient(!settings.ambient));
  document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>{suspended=true;sync();});window.addEventListener('pageshow',()=>{suspended=false;sync();});
  if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
  window.addEventListener('resize',sync,{passive:true});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-ui-theme','data-theme-motion','data-pt-eco']});
