@@ -42,6 +42,7 @@ const state = {
   focusMode:localStorage.getItem('pinetree-focus-mode')==='1',
   keepAwake:localStorage.getItem('pinetree-keep-awake')==='1',wakeLock:null,
   themeMotion:localStorage.getItem('pinetree-theme-motion-v310')!=='0',
+  playCoreSpin:localStorage.getItem('pinetree-play-core-spin-v1')!=='0',
   mediaResumeError:'',
   immersive:localStorage.getItem('pinetree-immersive-v4101')==='1',
   immersiveLastLyricKey:'',
@@ -68,8 +69,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v4807';
-window.PineTreeAppRelease='4807';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v4808';
+window.PineTreeAppRelease='4808';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -1386,7 +1387,7 @@ function updateMediaSession(force=false){
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
       title:info.title,artist:info.artist,album:info.album,
-      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4807',document.baseURI).href,sizes:'512x512',type:'image/png'}]
+      artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4808',document.baseURI).href,sizes:'512x512',type:'image/png'}]
     });
     state.lockScreenMetaKey=info.key;
     state.lockScreenLastText=info.title;
@@ -1396,7 +1397,7 @@ function updateMediaSession(force=false){
       try{
         navigator.mediaSession.metadata=new MediaMetadata({title:state.current.name,
           artist:'PineTree 有聲書',album:info.album,
-          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4807',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+          artwork:url?[{src:url,type:'image/jpeg'}]:[{src:new URL('./icon-512.png?v=4808',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
         state.lockScreenMetaKey=info.key;
         state.lockScreenLastAt=now;
         return;
@@ -1427,6 +1428,13 @@ function setPlayButtonVisual(playing){
   document.body.dataset.playing=playing?'true':'false';
   button.setAttribute('aria-label',playing?'暫停':'播放');
   button.title=playing?'暫停':'播放';
+}
+// Independent, device-local visual preference. No audio or other theme motion changes.
+function setPlayCoreSpin(value,{persist=true}={}){
+  state.playCoreSpin=!!value;
+  document.body.dataset.ptPlayCoreSpin=state.playCoreSpin?'on':'off';
+  const control=$('ptPlayCoreSpin');if(control)control.checked=state.playCoreSpin;
+  if(persist){try{localStorage.setItem('pinetree-play-core-spin-v1',state.playCoreSpin?'1':'0');}catch(_){}}
 }
 function setThemeMotion(value,{persist=true}={}){
   state.themeMotion=!!value;
@@ -2662,6 +2670,7 @@ function setupEvents(){
   $('focusToggle').addEventListener('click',()=>setFocusMode(!state.focusMode));
   $('lineSpacing').addEventListener('input',e=>setLineSpacing(e.target.value));
   $('themeMotion').addEventListener('change',event=>setThemeMotion(event.target.checked));
+  $('ptPlayCoreSpin')?.addEventListener('change',event=>setPlayCoreSpin(event.target.checked));
   $('fireflyIntensity')?.addEventListener('change',event=>setFireflyIntensity(event.target.value));
   $('fireflyTrails')?.addEventListener('change',event=>setFireflyTrails(event.target.checked));
   $('calibrationPicker').addEventListener('click',event=>{const choice=event.target.closest('button.calibration-choice');if(choice)setCalibrationStyle(choice.dataset.calibrationStyle);});
@@ -2953,7 +2962,7 @@ window.PineTreeBeforeResourceReload=async function(manual){
 async function start(){
   syncRestoreTask=restoreSyncFolder().catch(error=>console.warn("恢復同步資料夾授權失敗",error));
   const oneButton=$('iosSingleButtonCompatibility');if(oneButton)oneButton.checked=state.iosSingleButtonCompatibility;
-  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}try{ptSearchInstall();}catch(error){console.warn('字幕搜尋初始化失敗',error);}try{ptStoryInstall();}catch(error){console.warn('Living Story 初始化失敗',error);}try{ptWorldInstall();}catch(error){console.warn('Living World 初始化失敗',error);}audio.addEventListener('ended',handleTrackEnded);requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
+  ptAudioCenterInstall();setupEvents();setupImmersiveEvents();ptRInstall();ptHInstall();ptAudioCenterRefresh();ptPrivateCampfireInstall();ptInstall();try{ptUiInstall();}catch(error){console.warn('PineTree UI layout enhancement unavailable',error);}try{ptSmartInstall();}catch(error){console.warn('智慧匯入介面初始化失敗',error);}try{ptSearchInstall();}catch(error){console.warn('字幕搜尋初始化失敗',error);}try{ptStoryInstall();}catch(error){console.warn('Living Story 初始化失敗',error);}try{ptWorldInstall();}catch(error){console.warn('Living World 初始化失敗',error);}audio.addEventListener('ended',handleTrackEnded);requestPlaybackAudioSession();setupMediaSession();updateNetwork();installThemeParticles();setThemeMotion(state.themeMotion,{persist:false});setPlayCoreSpin(state.playCoreSpin,{persist:false});setFireflyIntensity(state.fireflyIntensity,{persist:false});setCalibrationStyle(state.calibrationStyle,{persist:false});setFireflyTrails(state.fireflyTrails,{persist:false});setPlayButtonVisual(false);
   setMobileTab(localStorage.getItem('lyra-mobile-tab')==='chapters'?'chapters':'player');
   setImmersiveMode(state.immersive,{persist:false});
   setLineSpacing(state.lineSpacing,false);setKeepAwake(state.keepAwake,false);setFocusMode(state.focusMode,false);setLyricsCentered(state.lyricsCentered,false);updateSleepUI();
