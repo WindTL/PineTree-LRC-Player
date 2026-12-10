@@ -154,3 +154,20 @@ assert.match(world,/im\.decode\(\)/);
 assert.match(world,/squirrels\.get\(ambientArt\)\?\.setActive\(false\)/);
 assert.doesNotMatch(world,/squirrelArrivals|data-crossing="on"/);
 console.log('PASS Natural Squirrel 4.8.4: probability distribution, movement bounds, feed, hop, independent HTML layer and motion lifecycle.');
+
+/* Forest Climate: WMO code mapping, season-aware solar boundaries and safe offline fallback. */
+{
+ const start=source.indexOf('function ptClimateWeather('),end=source.indexOf('function ptWorldZone(',start);
+ vm.runInContext(source.slice(start,end),sandbox);
+ const rise=Date.parse('2026-12-09T07:40:00-05:00')/1000,set=Date.parse('2026-12-09T16:42:00-05:00')/1000;
+ for(const [time,want] of [[rise-3000,'night'],[rise,'dawn'],[rise+3600,'day'],[set-1800,'dusk'],[set+3000,'night']])assert.equal(run("ptClimateLight("+time+",[{rise:"+rise+",set:"+set+"}],'America/Toronto',12)"),want);
+ for(const [code,want] of [[0,'clear'],[3,'cloud'],[45,'mist'],[61,'rain'],[73,'snow'],[95,'rain'],[100,null]])assert.equal(run("ptClimateWeather("+code+")"),want);
+ assert.equal(run("ptClimateLight(0,null,null,22)"),'night');
+ assert.equal(run("ptClimateCity({name:'Bad',lat:900,lon:0}).name"),'Toronto, Canada');
+ assert.match(world,/credentials:'omit'/);
+ assert.match(world,/climateStop\(\)/);
+ assert.match(world,/timeformat:'unixtime'/);
+ assert.match(world,/climateTimer=setTimeout/);
+ assert.match(read('themes/forest-reading/theme.css'),/transition:filter 4s ease-in-out!important/);
+ console.log('PASS Forest Climate: weather mapping, solar phase, city validation, offline fallback and visual transitions.');
+}
