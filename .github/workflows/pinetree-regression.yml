@@ -13,6 +13,8 @@ on:
       - 'silent-hold.js'
       - 'tests/lock-screen-recovery-regression.js'
       - 'themes/**'
+      - 'tests/royal-forest-regression.cjs'
+      - 'tests/royal-forest-art-regression.cjs'
       - 'styles.css'
       - '.github/workflows/pinetree-regression.yml'
   pull_request:
@@ -28,6 +30,8 @@ on:
       - 'silent-hold.js'
       - 'tests/lock-screen-recovery-regression.js'
       - 'themes/**'
+      - 'tests/royal-forest-regression.cjs'
+      - 'tests/royal-forest-art-regression.cjs'
       - 'styles.css'
       - '.github/workflows/pinetree-regression.yml'
 permissions:
@@ -55,3 +59,11 @@ jobs:
 
       - name: Check Silent Hold engine syntax and regression
         run: node --check silent-hold.js && node tests/silent-hold-regression.js
+
+      - name: Check Royal Forest climate and theme isolation
+        if: always()
+        run: node --check themes/royal-forest/climate.js && node tests/royal-forest-regression.cjs
+
+      - name: Check Royal Forest artwork pack and fallback
+        if: always()
+        run: node tests/royal-forest-art-regression.cjs

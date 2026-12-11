@@ -1,0 +1,40 @@
+/* Royal Forest only; no overrides to forest-reading. */
+body[data-ui-theme="royal-forest"] .reader{isolation:isolate;overflow:hidden;background:#082820!important;border-color:#d6b87380!important}
+body[data-ui-theme="royal-forest"] .reader::before,body[data-ui-theme="royal-forest"] .reader::after{display:none!important}
+body[data-ui-theme="royal-forest"] .im-background{background:#082820!important;filter:none!important}
+.pt-royal-layer{display:none!important}
+body[data-ui-theme="royal-forest"] .pt-royal-layer{display:block!important;position:absolute!important;inset:0!important;width:100%;height:100%;z-index:0!important;overflow:hidden;pointer-events:none!important;isolation:isolate;background:#082820}
+body[data-ui-theme="royal-forest"] .pt-royal-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07171122,#05191155 45%,#041511aa);pointer-events:none}
+body[data-ui-theme="royal-forest"] .pt-royal-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--pt-royal-duration,20s) ease-in-out;pointer-events:none}
+body[data-ui-theme="royal-forest"] .pt-royal-scene.pt-royal-current{opacity:1}
+body[data-ui-theme="royal-forest"] .lyrics-window,body[data-ui-theme="royal-forest"] .im-lyrics{background:rgba(3,21,19,.52)!important;border-color:#e0c17b66!important;text-shadow:0 2px 5px #00120d}
+body[data-ui-theme="royal-forest"] .pt-royal-effects{position:absolute;inset:0;pointer-events:none}
+.pt-royal-fly,.pt-royal-animal{display:none}
+body[data-ui-theme="royal-forest"][data-pt-royal-firefly="on"][data-pt-royal-motion="on"] .pt-royal-fly{display:block;position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#fff2a1;box-shadow:0 0 9px 2px #e1cf67;opacity:calc(var(--pt-royal-intensity,.3)*.75);animation:ptRoyalFly 14s ease-in-out var(--delay) infinite alternate}
+body[data-ui-theme="royal-forest"][data-pt-royal-eco="on"] .pt-royal-fly:nth-child(n+4){display:none!important}
+body[data-ui-theme="royal-forest"][data-pt-royal-animal="on"][data-pt-royal-motion="on"] .pt-royal-animal{display:block;position:absolute;bottom:8%;left:8%;width:clamp(34px,7vw,75px);height:auto;object-fit:contain;animation:ptRoyalWalk var(--pt-royal-animal-duration,120s) ease-in-out infinite alternate;opacity:.88}
+@keyframes ptRoyalFly{from{transform:translate(0,0);opacity:.08}to{transform:translate(12px,-18px);opacity:calc(var(--pt-royal-intensity,.3)*.85)}}
+@keyframes ptRoyalWalk{0%,18%{left:8%}82%,100%{left:76%}}
+body[data-ui-theme="royal-forest"][data-pt-royal-motion="off"] .pt-royal-scene{transition-duration:0s!important}
+@media(prefers-reduced-motion:reduce){body[data-ui-theme="royal-forest"] .pt-royal-scene{transition:none!important}body[data-ui-theme="royal-forest"] .pt-royal-effects{display:none!important}}
+.pt-royal-settings[hidden]{display:none!important}
+.pt-royal-settings .pt-royal-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+.pt-royal-settings .pt-royal-field .field{width:min(60%,260px)}
+.pt-royal-settings .pt-royal-check{display:inline-flex;align-items:center;gap:8px;margin:7px 13px 7px 0}
+.flagship-royal i{background:radial-gradient(circle at 66% 27%,#ffe6a0 0 11%,transparent 12%),linear-gradient(145deg,#123b3c,#4e8f72 55%,#091c2b)!important;border-color:#dcb86b!important}
+
+/* Small compositor-friendly weather layer; never runs when hidden or reduced motion. */
+.pt-royal-precipitation{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+body[data-ui-theme="royal-forest"][data-pt-royal-motion="on"]:is([data-pt-royal-weather="rain"],[data-pt-royal-weather="storm"],[data-pt-royal-weather="snow"]) .pt-royal-precipitation{display:block}
+.pt-royal-drop{position:absolute;left:var(--x);top:-5%;width:1px;height:17px;background:#d7e9f0;opacity:calc(var(--pt-royal-intensity,.3)*.75);animation:ptRoyalRain 3s linear var(--delay) infinite}
+body[data-ui-theme="royal-forest"][data-pt-royal-weather="snow"] .pt-royal-drop{width:3px;height:3px;border-radius:50%;animation:ptRoyalSnow 15s linear var(--delay) infinite}
+body[data-ui-theme="royal-forest"][data-pt-royal-eco="on"] .pt-royal-drop:nth-child(n+5){display:none}
+@keyframes ptRoyalRain{from{transform:translate(0,0)}to{transform:translate(-42px,110vh)}}
+@keyframes ptRoyalSnow{from{transform:translate(0,0)}to{transform:translate(26px,110vh)}}
+
+/* Photo packs preserve weather composition; seasonal color grade is a preview, not separate seasonal artwork. */
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="autumn"] .pt-royal-scene{filter:sepia(.14) saturate(.92)}
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="spring"] .pt-royal-scene{filter:saturate(1.08)}
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="winter"]:not([data-pt-royal-weather="snow"]) .pt-royal-scene{filter:saturate(.75)}
+body[data-ui-theme="royal-forest"] .pt-royal-scene{object-position:50% 48%}
+@media(max-width:720px){body[data-ui-theme="royal-forest"] .pt-royal-scene{object-position:50% 50%}}
