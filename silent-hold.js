@@ -360,8 +360,9 @@ function ptMixStart(){
     if(ptMixContext||ptMixSource)ptMixStop('iOS 鎖屏相容');
     if(ptAmbientMixEnabled)ptMixStatus('鎖屏相容 · 解鎖後自動恢復混音');return;
   }
-  const sound=ptAmbientResolve(ptAmbientMix);
-  if(!ptMixAllowed({enabled:ptAmbientMixEnabled,sound,volume:ptAmbientMixVolume,loaded:!!(state.current&&state.fileUrl&&ptRawAudio.src===state.fileUrl&&ptRawAudio.readyState>=2),paused:ptRawAudio.paused,ended:ptRawAudio.ended,holding:!!ptHSnapshot,expired:!!(state.sleepDeadline&&Date.now()>=state.sleepDeadline)}))return;
+  const royal=document.body.dataset.uiTheme==='royal-forest'&&!document.hidden?document.body.dataset.ptRoyalSound:null;
+  const sound=royal||ptAmbientResolve(ptAmbientMix);
+  if(!ptMixAllowed({enabled:ptAmbientMixEnabled||!!royal,sound,volume:ptAmbientMixVolume,loaded:!!(state.current&&state.fileUrl&&ptRawAudio.src===state.fileUrl&&ptRawAudio.readyState>=2),paused:ptRawAudio.paused,ended:ptRawAudio.ended,holding:!!ptHSnapshot,expired:!!(state.sleepDeadline&&Date.now()>=state.sleepDeadline)}))return;
   if(ptMixContext){ptMixSetGain();return;}
   const C=window.AudioContext||window.webkitAudioContext;
   if(!C){ptMixStatus('此瀏覽器不支援環境音混音');return;}
