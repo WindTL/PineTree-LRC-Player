@@ -22,3 +22,12 @@ body[data-ui-theme="royal-forest"][data-pt-royal-motion="off"] .pt-royal-scene{t
 .pt-royal-settings .pt-royal-field .field{width:min(60%,260px)}
 .pt-royal-settings .pt-royal-check{display:inline-flex;align-items:center;gap:8px;margin:7px 13px 7px 0}
 .flagship-royal i{background:radial-gradient(circle at 66% 27%,#ffe6a0 0 11%,transparent 12%),linear-gradient(145deg,#123b3c,#4e8f72 55%,#091c2b)!important;border-color:#dcb86b!important}
+
+/* Small compositor-friendly weather layer; never runs when hidden or reduced motion. */
+.pt-royal-precipitation{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+body[data-ui-theme="royal-forest"][data-pt-royal-motion="on"]:is([data-pt-royal-weather="rain"],[data-pt-royal-weather="storm"],[data-pt-royal-weather="snow"]) .pt-royal-precipitation{display:block}
+.pt-royal-drop{position:absolute;left:var(--x);top:-5%;width:1px;height:17px;background:#d7e9f0;opacity:calc(var(--pt-royal-intensity,.3)*.75);animation:ptRoyalRain 3s linear var(--delay) infinite}
+body[data-ui-theme="royal-forest"][data-pt-royal-weather="snow"] .pt-royal-drop{width:3px;height:3px;border-radius:50%;animation:ptRoyalSnow 15s linear var(--delay) infinite}
+body[data-ui-theme="royal-forest"][data-pt-royal-eco="on"] .pt-royal-drop:nth-child(n+5){display:none}
+@keyframes ptRoyalRain{from{transform:translate(0,0)}to{transform:translate(-42px,110vh)}}
+@keyframes ptRoyalSnow{from{transform:translate(0,0)}to{transform:translate(26px,110vh)}}
