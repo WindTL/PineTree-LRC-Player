@@ -12,7 +12,7 @@ const snap={position:37,duration:500,source:'blob:original',rate:1.5};ctx.snap(s
 assert.equal(audio.currentTime,37);assert.equal(audio.duration,500);assert.equal(audio.src,'blob:original');assert.equal(audio.paused,true);assert.equal(audio.ended,false);assert.equal(audio.playbackRate,1.5);raw.fn();assert.equal(calls,1);audio.currentTime=45;assert.equal(snap.position,45);assert.equal(raw.currentTime,1);ctx.snap(null);raw.fn();assert.equal(calls,2);
 assert(html.includes('name="ptRecoveryMode" value="silent"'));assert(html.includes('id="ptHoldMinutes"'));
 const release=JSON.parse(fs.readFileSync('version.json','utf8'));
-assert.equal(release.version,'4810');assert.equal(release.displayVersion,'4.8.10');
+assert.equal(release.version,'4811');assert.equal(release.displayVersion,'4.8.11');
 const holdSrc=html.indexOf('src="./silent-hold.js?v='+release.version+'"'),appSrc=html.indexOf('src="./app.js?v='+release.version+'"');
 assert(holdSrc>=0&&appSrc>holdSrc);
 assert(html.includes('name="pinetree-release" content="'+release.version+'"'));

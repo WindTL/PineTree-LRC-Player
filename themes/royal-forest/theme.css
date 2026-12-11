@@ -31,3 +31,10 @@ body[data-ui-theme="royal-forest"][data-pt-royal-weather="snow"] .pt-royal-drop{
 body[data-ui-theme="royal-forest"][data-pt-royal-eco="on"] .pt-royal-drop:nth-child(n+5){display:none}
 @keyframes ptRoyalRain{from{transform:translate(0,0)}to{transform:translate(-42px,110vh)}}
 @keyframes ptRoyalSnow{from{transform:translate(0,0)}to{transform:translate(26px,110vh)}}
+
+/* Photo packs preserve weather composition; seasonal color grade is a preview, not separate seasonal artwork. */
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="autumn"] .pt-royal-scene{filter:sepia(.14) saturate(.92)}
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="spring"] .pt-royal-scene{filter:saturate(1.08)}
+body[data-ui-theme="royal-forest"][data-pt-royal-art="photo"][data-pt-royal-season="winter"]:not([data-pt-royal-weather="snow"]) .pt-royal-scene{filter:saturate(.75)}
+body[data-ui-theme="royal-forest"] .pt-royal-scene{object-position:50% 48%}
+@media(max-width:720px){body[data-ui-theme="royal-forest"] .pt-royal-scene{object-position:50% 50%}}

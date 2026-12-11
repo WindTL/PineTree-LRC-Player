@@ -14,6 +14,7 @@ on:
       - 'tests/lock-screen-recovery-regression.js'
       - 'themes/**'
       - 'tests/royal-forest-regression.cjs'
+      - 'tests/royal-forest-art-regression.cjs'
       - 'styles.css'
       - '.github/workflows/pinetree-regression.yml'
   pull_request:
@@ -30,6 +31,7 @@ on:
       - 'tests/lock-screen-recovery-regression.js'
       - 'themes/**'
       - 'tests/royal-forest-regression.cjs'
+      - 'tests/royal-forest-art-regression.cjs'
       - 'styles.css'
       - '.github/workflows/pinetree-regression.yml'
 permissions:
@@ -61,3 +63,7 @@ jobs:
       - name: Check Royal Forest climate and theme isolation
         if: always()
         run: node --check themes/royal-forest/climate.js && node tests/royal-forest-regression.cjs
+
+      - name: Check Royal Forest artwork pack and fallback
+        if: always()
+        run: node tests/royal-forest-art-regression.cjs

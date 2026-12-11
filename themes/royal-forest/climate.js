@@ -46,11 +46,23 @@ function ptRoyalScene(t,w,s){
  return out+'<rect width="1440" height="900" fill="url(#vignette)"/></svg>';
 }
 
+function ptRoyalArtPack(raw){
+ if(!raw||raw.format!=='pinetree-royal-art-v1'||!raw.scenes||typeof raw.scenes!=='object')return null;
+ const scenes={},keys=Object.keys(raw.scenes);if(keys.length!==24)return null;
+ let total=0;
+ for(const t of ['dawn','day','dusk','night'])for(const w of ['clear','cloud','mist','rain','snow','storm']){
+  const key=t+'/'+w,v=raw.scenes[key];
+  if(typeof v!=='string'||v.length>900000||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)||!v.startsWith('data:image/webp;base64,UklGR'))return null;
+  total+=v.length;if(total>8000000)return null;scenes[key]=v;
+ }
+ return {format:'pinetree-royal-art-v1',name:typeof raw.name==='string'?raw.name.slice(0,100):'Royal Forest Artwork',scenes};
+}
+function ptRoyalArtSelect(pack,scene){return pack?.scenes?.[scene.time+'/'+scene.weather]||null;}
 function ptRoyalInstall(){
  if(document.getElementById('ptRoyalSettings'))return;
  const key='pinetree-royal-forest-v1',cacheKey='pinetree-royal-forest-cache-v1',root=document.body,dialog=$('themeDialog')?.querySelector('.dialog-inner');
  if(!dialog)return;
- let settings,cache=null,request=null,attempt=0,timer=null,suspended=false,cityRequest=null,sceneKey='',lastSound=null,wasActive=false;
+ let settings,cache=null,request=null,attempt=0,timer=null,suspended=false,cityRequest=null,sceneKey='',lastSound=null,wasActive=false,artPack=null,artRevision=0,artEpoch=0,artStarted=false,artMessage='SVG 離線備援';
  try{settings=ptRoyalSettings(JSON.parse(localStorage.getItem(key)||'null'));}catch(_){settings=ptRoyalSettings(null);}
  const cityKey=()=>settings.city.lat+','+settings.city.lon;
  function loadCache(){cache=null;try{const x=JSON.parse(localStorage.getItem(cacheKey)||'null');if(x?.key===cityKey()&&['clear','cloud','mist','rain','snow','storm'].includes(x.data?.kind))cache=x.data;}catch(_){}}
@@ -59,6 +71,22 @@ function ptRoyalInstall(){
  const el=(tag,cls='',txt='')=>{const x=document.createElement(tag);x.className=cls;x.textContent=txt;return x;};
  const box=el('section','sync-guide pt-royal-settings');box.id='ptRoyalSettings';box.append(el('strong','','👑 四時幻境 · 智慧氣候'));
  const status=el('p','dialog-note'),city=el('p','dialog-note'),note=el('p','dialog-note','自動模式使用城市天氣；離線改用時間與季節。僅傳送約略城市座標，不使用 GPS。混音僅在前景播放時啟用，音量沿用音效控制。');box.append(status,city,note);
+ const artStatus=el('p','dialog-note'),artFile=el('input','field'),artClear=el('button','btn btn-quiet','移除本機素材包'),artLabel=el('label','pt-royal-field','寫實背景素材包（JSON）');artFile.type='file';artFile.accept='.json,application/json';artFile.setAttribute('aria-label','匯入四時幻境寫實背景素材包');artLabel.append(artFile);artClear.type='button';box.append(artLabel,artStatus,artClear);
+ const artCacheName='pinetree-royal-art-v1-'+encodeURIComponent(new URL('./',document.baseURI).pathname),artURL=new URL('./themes/royal-forest/art-pack.local.json',document.baseURI).href,bundledURL=new URL('./themes/royal-forest/art-pack.json',document.baseURI).href;
+ async function readArt(response){if(!response?.ok)return null;const txt=await response.text();if(txt.length>8100000)return null;return ptRoyalArtPack(JSON.parse(txt));}
+ function applyArt(pack,message){artPack=pack;artMessage=message;artRevision++;sceneKey='';schedule();}
+ async function loadArt(){if(artStarted)return;artStarted=true;const epoch=++artEpoch;
+  try{if('caches' in window){const c=await caches.open(artCacheName),local=await readArt(await c.match(artURL));if(epoch!==artEpoch)return;if(local){applyArt(local,'本機寫實素材 · 24 場景');return;}}}catch(_){}
+  try{const pack=await readArt(await fetch(bundledURL,{credentials:'same-origin'}));if(epoch!==artEpoch)return;if(pack)applyArt(pack,'內建寫實素材 · 24 場景');}catch(_){}
+ }
+ artFile.addEventListener('change',async()=>{const file=artFile.files?.[0];artFile.value='';if(!file||!active())return;const epoch=++artEpoch;artStarted=true;
+  try{if(file.size>8100000)throw Error('檔案過大');const pack=ptRoyalArtPack(JSON.parse(await file.text()));if(!pack)throw Error('素材格式不正確');
+   for(const v of Object.values(pack.scenes)){if(epoch!==artEpoch)return;const im=new Image();im.src=v;await im.decode();if(im.naturalWidth<1||im.naturalHeight<1)throw Error('無效圖像');}
+   if(epoch!==artEpoch)return;let persisted=false;try{if('caches' in window){const c=await caches.open(artCacheName);if(epoch!==artEpoch)return;await c.put(artURL,new Response(JSON.stringify(pack),{headers:{'Content-Type':'application/json'}}));persisted=true;}}catch(_){}
+   if(epoch===artEpoch)applyArt(pack,persisted?'本機寫實素材 · 24 場景（已儲存）':'本次工作階段寫實素材 · 24 場景（儲存不可用）');
+  }catch(e){if(epoch===artEpoch){artMessage='匯入失敗，原背景保留：'+e.message;artStatus.textContent=artMessage;}}
+ });
+ artClear.addEventListener('click',async()=>{const epoch=++artEpoch;try{if('caches' in window){const c=await caches.open(artCacheName);await c.delete(artURL);}}catch(_){}if(epoch!==artEpoch)return;artStarted=false;applyArt(null,'SVG 離線備援');});
  const controls={};
  function field(k,label,options){const row=el('label','pt-royal-field',label),x=el('select','field');x.setAttribute('aria-label',label);for(const [v,t] of options){const o=el('option','',t);o.value=v;x.append(o);}x.value=String(settings[k]);x.addEventListener('change',()=>{settings[k]=k==='transition'?Number(x.value):x.value;changed();});row.append(x);box.append(row);controls[k]=x;}
  field('mode','場景模式',[['auto','智慧自動'],['manual','手動控制']]);
@@ -74,12 +102,12 @@ function ptRoyalInstall(){
  apply.addEventListener('click',()=>{const c=cities[Number(results.value)];if(!c)return;stop();settings.city=c;attempt=0;loadCache();results.hidden=apply.hidden=true;changed();});
  refresh.addEventListener('click',()=>{attempt=0;fetchClimate(true);});
  const hosts=[document.querySelector('.reader'),document.querySelector('#immersiveMode .im-background')].filter(Boolean).map(host=>{const layer=el('div','pt-royal-layer');layer.setAttribute('aria-hidden','true');const imgs=[el('img','pt-royal-scene'),el('img','pt-royal-scene')];for(const img of imgs){img.alt='';img.draggable=false;layer.append(img);}const fx=el('div','pt-royal-effects');for(let i=0;i<7;i++){const fly=el('i','pt-royal-fly');fly.style.setProperty('--x',(12+i*12)+'%');fly.style.setProperty('--y',(42+(i*13)%45)+'%');fly.style.setProperty('--delay',(-i*2.7)+'s');fx.append(fly);}const precipitation=el('div','pt-royal-precipitation');for(let i=0;i<12;i++){const drop=el('i','pt-royal-drop');drop.style.setProperty('--x',((i*31+7)%100)+'%');drop.style.setProperty('--delay',(-i*.63)+'s');precipitation.append(drop);}fx.append(precipitation);const animal=el('img','pt-royal-animal');animal.src='./themes/forest-reading/assets/squirrel-running.webp';animal.alt='';fx.append(animal);layer.append(fx);host.prepend(layer);return {layer,imgs,index:0,generation:0};});
- function setScene(h,uri,instant){const next=1-h.index,img=h.imgs[next],generation=++h.generation;let loaded=false;img.onload=()=>{if(loaded||generation!==h.generation||!active())return;loaded=true;h.layer.dataset.ready='true';img.style.transitionDuration=instant?'0s':'';h.imgs[h.index].style.transitionDuration=instant?'0s':'';img.classList.add('pt-royal-current');h.imgs[h.index].classList.remove('pt-royal-current');h.index=next;};img.onerror=()=>{if(generation===h.generation)sceneKey='';};img.src=uri;if(img.complete&&img.naturalWidth)img.onload();}
- function sync(){const on=active();box.hidden=!on;const now=new Date(),sel=ptRoyalPick(settings,cache,now.getTime()/1000,now.getHours(),now.getMonth()+1);for(const k of ['time','weather','season'])controls[k].disabled=settings.mode==='auto';refresh.disabled=settings.mode!=='auto';city.textContent='天氣城市：'+settings.city.name;status.textContent=({dawn:'晨曦',day:'日間',dusk:'黃昏',night:'月夜'})[sel.time]+' · '+({clear:'晴朗',cloud:'多雲',mist:'薄霧',rain:'細雨',snow:'飄雪',storm:'雷雨'})[sel.weather]+' · '+({spring:'春',summer:'夏',autumn:'秋',winter:'冬'})[sel.season]+' · '+sel.source;
+ function setScene(h,uri,instant,fallback){const next=1-h.index,img=h.imgs[next],generation=++h.generation;let loaded=false;img.onload=()=>{if(loaded||generation!==h.generation||!active())return;loaded=true;h.layer.dataset.ready='true';img.style.transitionDuration=instant?'0s':'';h.imgs[h.index].style.transitionDuration=instant?'0s':'';img.classList.add('pt-royal-current');h.imgs[h.index].classList.remove('pt-royal-current');h.index=next;};img.onerror=()=>{if(generation!==h.generation)return;if(fallback&&img.src!==fallback){img.onerror=null;img.src=fallback;}else sceneKey='';};img.src=uri;if(img.complete&&img.naturalWidth)img.onload();}
+ function sync(){const on=active();box.hidden=!on;artStatus.textContent=artMessage;if(on&&visible())loadArt();const now=new Date(),sel=ptRoyalPick(settings,cache,now.getTime()/1000,now.getHours(),now.getMonth()+1);for(const k of ['time','weather','season'])controls[k].disabled=settings.mode==='auto';refresh.disabled=settings.mode!=='auto';city.textContent='天氣城市：'+settings.city.name;status.textContent=({dawn:'晨曦',day:'日間',dusk:'黃昏',night:'月夜'})[sel.time]+' · '+({clear:'晴朗',cloud:'多雲',mist:'薄霧',rain:'細雨',snow:'飄雪',storm:'雷雨'})[sel.weather]+' · '+({spring:'春',summer:'夏',autumn:'秋',winter:'冬'})[sel.season]+' · '+sel.source;
   const motion=on&&ptRoyalMotion(settings,!visible(),reduce.matches,state.themeMotion),nextSound=on&&visible()&&settings.sound?ptRoyalSound(sel):null;
-  if(on){root.dataset.ptRoyalTime=sel.time;root.dataset.ptRoyalWeather=sel.weather;root.dataset.ptRoyalMotion=motion?'on':'off';root.dataset.ptRoyalEco=settings.eco?'on':'off';root.dataset.ptRoyalAnimal=settings.animal&&['clear','cloud','mist'].includes(sel.weather)&&sel.time!=='night'?'on':'off';root.dataset.ptRoyalFirefly=settings.firefly&&(sel.time==='night'||sel.time==='dusk')&&sel.weather!=='storm'&&sel.weather!=='rain'&&sel.weather!=='snow'?'on':'off';root.style.setProperty('--pt-royal-duration',settings.transition+'s');root.style.setProperty('--pt-royal-intensity',String(settings.motion/100));root.style.setProperty('--pt-royal-animal-duration',(70+(100-settings.motion)*.8+(settings.eco?35:0))+'s');
-   const id=[sel.time,sel.weather,sel.season].join('/');if(visible()&&(sceneKey!==id||!wasActive)){const uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ptRoyalScene(sel.time,sel.weather,sel.season));for(const h of hosts)setScene(h,uri,!wasActive||reduce.matches||!state.themeMotion);sceneKey=id;}
-  }else if(wasActive){for(const k of ['ptRoyalTime','ptRoyalWeather','ptRoyalMotion','ptRoyalEco','ptRoyalAnimal','ptRoyalFirefly'])delete root.dataset[k];for(const k of ['--pt-royal-duration','--pt-royal-intensity','--pt-royal-animal-duration'])root.style.removeProperty(k);sceneKey='';}
+  if(on){root.dataset.ptRoyalTime=sel.time;root.dataset.ptRoyalWeather=sel.weather;root.dataset.ptRoyalSeason=sel.season;root.dataset.ptRoyalArt=artPack?'photo':'vector';root.dataset.ptRoyalMotion=motion?'on':'off';root.dataset.ptRoyalEco=settings.eco?'on':'off';root.dataset.ptRoyalAnimal=settings.animal&&['clear','cloud','mist'].includes(sel.weather)&&sel.time!=='night'?'on':'off';root.dataset.ptRoyalFirefly=settings.firefly&&(sel.time==='night'||sel.time==='dusk')&&sel.weather!=='storm'&&sel.weather!=='rain'&&sel.weather!=='snow'?'on':'off';root.style.setProperty('--pt-royal-duration',settings.transition+'s');root.style.setProperty('--pt-royal-intensity',String(settings.motion/100));root.style.setProperty('--pt-royal-animal-duration',(70+(100-settings.motion)*.8+(settings.eco?35:0))+'s');
+   const id=[sel.time,sel.weather,sel.season,artRevision].join('/');if(visible()&&(sceneKey!==id||!wasActive)){const vector='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ptRoyalScene(sel.time,sel.weather,sel.season)),photo=ptRoyalArtSelect(artPack,sel);for(const h of hosts)setScene(h,photo||vector,!wasActive||reduce.matches||!state.themeMotion,photo?vector:null);sceneKey=id;}
+  }else if(wasActive){for(const k of ['ptRoyalTime','ptRoyalWeather','ptRoyalSeason','ptRoyalArt','ptRoyalMotion','ptRoyalEco','ptRoyalAnimal','ptRoyalFirefly'])delete root.dataset[k];for(const k of ['--pt-royal-duration','--pt-royal-intensity','--pt-royal-animal-duration'])root.style.removeProperty(k);sceneKey='';}
   if(nextSound!==lastSound){lastSound=nextSound;if(nextSound)root.dataset.ptRoyalSound=nextSound;else delete root.dataset.ptRoyalSound;try{ptMixStop('四時幻境環境音變更');if(visible())ptMixStart();}catch(_){}}
   wasActive=on;
  }
