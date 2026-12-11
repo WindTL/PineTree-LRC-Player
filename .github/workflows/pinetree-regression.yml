@@ -59,4 +59,5 @@ jobs:
         run: node --check silent-hold.js && node tests/silent-hold-regression.js
 
       - name: Check Royal Forest climate and theme isolation
+        if: always()
         run: node --check themes/royal-forest/climate.js && node tests/royal-forest-regression.cjs
