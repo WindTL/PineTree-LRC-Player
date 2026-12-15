@@ -15,3 +15,20 @@ assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('data-
 const manifest=JSON.parse(fs.readFileSync('version.json','utf8'));
 for(const [p,h] of Object.entries(manifest.files))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),h,p);
 console.log('PASS Living Forest statistics, fade, controls, animation guards and complete release hashes');
+
+/* Royal Signature: guard actual raster paths and the scoped transport cascade. */
+const royalCSS=fs.readFileSync('themes/royal-forest/r61-adapter.css','utf8');
+const royalUI=fs.readFileSync('themes/royal-forest/immersion.js','utf8');
+const royalTransport="body[data-ui-theme=\"royal-forest\"] :is(.transport,#immersiveMode .im-transport)";
+assert(royalCSS.includes(royalTransport+' '+":is(#prevBtn,#backBtn,#playBtn,#aheadBtn,#nextBtn,#imPrev,#imBack,#imPlay,#imAhead,#imNext)"+'{border:0!important;border-radius:0!important;background:transparent var(--rfs-current)'));
+assert(royalCSS.includes(royalTransport+' '+":is(#playBtn,#imPlay)"+'{width:clamp(74px,6vw,106px)!important'));
+assert(royalCSS.includes(royalTransport+' '+":is(#playBtn,#imPlay)"+'{width:clamp(64px,19vw,80px)!important'));
+for(const n of ['prev','back','play','pause','ahead','next','crest','settings','library','compass','cloud','more','chapters','landscape','climate','crown','light','sound','eco','theme-card','speed-reference']){
+ const p='themes/royal-forest/signature-assets/'+n+'.webp';assert(manifest.files[p],p);const b=fs.readFileSync(p);assert.equal(b.toString('ascii',0,4),'RIFF',p);assert.equal(b.toString('ascii',8,12),'WEBP',p);
+ if(!['theme-card','speed-reference'].includes(n))assert(royalCSS.includes('--rfs-'+n+':url("./signature-assets/'+n+'.webp")'),n);
+}
+assert(royalCSS.includes(':is(#playBtn,#imPlay)[data-playing="true"]{--rfs-current:var(--rfs-pause)}'));
+assert(royalUI.includes('body.dataset.rfsComfort=cfg.light'));assert(royalUI.includes('delete body.dataset.rfsComfort'));
+for(const mode of ['original','reading','night','eco'])assert(royalCSS.includes('[data-rfs-comfort="'+mode+'"]'),mode);
+assert(html.includes("getComputedStyle(imPlay).backgroundImage.includes('/themes/royal-forest/signature-assets/'+(imPlay.dataset.playing==='true'?'pause':'play')+'.webp')"),'royal health must check current raster play state');
+console.log('PASS Royal Signature raster assets, scoped transport cascade, comfort modes and current play-state health guard');
