@@ -125,8 +125,9 @@ test('Playback mode UI, persistence and chapter-end handler are installed',()=>{
   assert(app.includes("localStorage.setItem('pinetree-play-mode-v1',mode.id)"));
   assert(app.includes('setPlayMode(state.playMode,{persist:false})'));
   assert(app.includes("audio.addEventListener('ended',handleTrackEnded);"));
-  assert(app.includes("state.playMode==='repeat-one'"));
-  assert(app.includes("state.playMode==='repeat-all'"));
+  assert(app.includes("if(mode==='repeat-one')return {track:completed,restart:true};"));
+  assert(app.includes("if(i>=0&&mode==='repeat-all'&&list.length)return {track:list[0],restart:true};"));
+  assert(app.includes('const target=ptNextTarget(completed);'),'ended must use real target resolver');
   assert(app.includes("if(state.sleepEndChapter){stopSleepTimer("),'sleep priority missing');
 });
 console.log(`\n${tests.length} targeted regression checks passed.`);

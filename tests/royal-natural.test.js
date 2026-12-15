@@ -1,0 +1,8 @@
+'use strict';const A=require('node:assert/strict'),N=require('../themes/royal-forest/natural.js');let n=0;function test(name,f){f();console.log('PASS '+name);n++}
+test('feather polygon excludes all edges and corners',()=>{for(let i=0;i<=100;i++){let t=i/100;for(const p of [[0,t],[1,t],[t,0],[t,1]])A.equal(N.maskAlpha(...p),0)}A.equal(N.maskAlpha(.5,.5),1);A(N.maskAlpha(.08,.5)<1);A.equal(N.polygon.length,8)});
+test('mask alpha finite bounded and symmetric',()=>{for(let x=0;x<=50;x++)for(let y=0;y<=50;y++){let a=N.maskAlpha(x/50,y/50);A(a>=0&&a<=1);A(Math.abs(a-N.maskAlpha(1-x/50,y/50))<1e-9)}});
+test('bright neutral water favored over foliage and dark rock',()=>{A(N.waterAlpha(220,230,235)>.8);A(N.waterAlpha(55,135,37)<.1);A.equal(N.waterAlpha(40,40,40),0);A(N.waterAlpha(180,180,180)>N.waterAlpha(110,110,110))});
+test('deterministic independent particles',()=>{A.deepEqual(N.particle(42,2),N.particle(42,2));A.notDeepEqual(N.particle(42,2),N.particle(42,3));const p=Array.from({length:80},(_,i)=>N.particle(42,i));A.equal(new Set(p.map(x=>x.speed)).size,80);A(p.every(x=>x.life>=5&&x.life<=13&&x.depth>=.35&&x.depth<=1))});
+test('phase safe for negative and long clocks',()=>{for(const t of [-1,0,12,1e6]){const p=N.phase(t,.55,.3);A(p>=0&&p<1)}});
+test('texture allocations bounded across all three profiles and portrait',()=>{for(const q of ['eco','balanced','ultra'])for(const [iw,ih] of [[1672,941],[941,1672]]){const b=N.budget(q);const [w,h]=N.textureSize([0,0,.9,.9],iw,ih,b.texture);A(Math.max(w,h)<=b.texture);A(Math.abs(w/h-iw/ih)<.03)}A(N.budget('eco').texture<N.budget('balanced').texture);A(N.budget('balanced').texture<N.budget('ultra').texture)});
+console.log('PASS '+n+' natural unit tests');

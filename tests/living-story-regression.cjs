@@ -83,7 +83,7 @@ assert.doesNotMatch(world,/max-height:38%|min\(54vw,420px\)/);
 console.log('PASS Living World 4.7.1: enlarged sprites, bounds, in-flow stage, hide and focus guards');
 
 assert.match(world,/function setAmbient\(value\)\{settings\.ambient=!!value;save\(\);sync\(\);\}/);
-assert.match(world,/inner\.append\(head,ambientLabel,controls,bookInfo,stage/);
+assert.match(world,/inner\.append\(head,ambientLabel,controls,climateStatus,bookInfo,stage/);
 assert.match(world,/\.pt-world-controls\{display:flex!important/);
 assert.match(world,/\.pt-world-dialog \.dialog-inner\{display:flex!important/);
 assert.match(world,/ambientToggle\.addEventListener\('click',\(\)=>setAmbient\(!settings\.ambient\)\)/);
