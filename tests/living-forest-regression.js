@@ -32,3 +32,12 @@ assert(royalUI.includes('body.dataset.rfsComfort=cfg.light'));assert(royalUI.inc
 for(const mode of ['original','reading','night','eco'])assert(royalCSS.includes('[data-rfs-comfort="'+mode+'"]'),mode);
 assert(html.includes("getComputedStyle(imPlay).backgroundImage.includes('/themes/royal-forest/signature-assets/'+(imPlay.dataset.playing==='true'?'pause':'play')+'.webp')"),'royal health must check current raster play state');
 console.log('PASS Royal Signature raster assets, scoped transport cascade, comfort modes and current play-state health guard');
+
+/* Royal compact chooser and progress sprite regression. */
+{
+ const royalHotfixCss = require("node:fs").readFileSync("themes/royal-forest/r61-adapter.css","utf8");
+ const royalHotfixAssert = require("node:assert/strict");
+ royalHotfixAssert.ok(royalHotfixCss.includes('.theme-preset.rf-preset::after{content:none!important;display:none!important}'));
+ royalHotfixAssert.ok(!royalHotfixCss.includes('background:url("./signature-assets/theme-card.webp")'));
+ for(const token of ['#seekScene .squirrel-chase','#imProgressScene .im-squirrel','var(--seek-progress,0%)','var(--im-percent,0%)','../forest-reading/assets/squirrel-run-4.webp','rfsSquirrelSteps 1.8s step-end infinite','pointer-events:none!important','[data-page-visible="false"]','[data-pt-eco="on"]','prefers-reduced-motion:reduce']) royalHotfixAssert.ok(royalHotfixCss.includes(token),token);
+}
