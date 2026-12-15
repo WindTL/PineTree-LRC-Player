@@ -1,0 +1,2827 @@
+{
+  "schema": 2,
+  "scenes": [
+    {
+      "id": "RF-001",
+      "name": "冬日晨曦",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "dawn",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-001-D.png",
+        "M": "RF-001-M.png"
+      },
+      "visual_note": "晨光、雪山、木屋一致；暖光較亮。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-001-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 668180,
+            "sha256": "a1f504997bcf28952691ca2fa652aab302eacd7a19f7e30f6661cde2879893c9",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.316,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-001-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 184076,
+            "sha256": "ed1f9be9c8e262d3c796e0c4c56a5ba13265b0e3d1ba631fa2dc6357014e19ae",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 31.493,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-001-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 686326,
+            "sha256": "32105100bddcfa828bc5898667c2c6e40936852f18a527f92dda95a626db57a4",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.399,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-001-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 188754,
+            "sha256": "c2cb46a018a08495389ac7bbdc79d5838607638d74480731a5114e2126b60025",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.925,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-001-M",
+        "D": "RF-001-D"
+      }
+    },
+    {
+      "id": "RF-002",
+      "name": "冬日晴空",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "day",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-002-D.png",
+        "M": "RF-002-M.png"
+      },
+      "visual_note": "晴空、雪景；高彩度藍天與反光。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-002-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 677460,
+            "sha256": "94ab9f242f8cf37d0de574f2dae8f89a9b994b4a2322e8339e8891b23cd88dd3",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.49,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-002-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 194168,
+            "sha256": "e7eaf5654e40bade002105f34f0871a17df58a3ad448db1154226bae930f27ed",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.234,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-002-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 698356,
+            "sha256": "12253a63ee3c2184c27a06fb2111be01fa51c8f49fa2d6e6d126c0c6ec9472a1",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.292,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-002-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 197048,
+            "sha256": "f12a9a898ec6572516f858a41640a62112f3ca4ed1aa68983b6d62631e65bfff",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.602,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-002-M",
+        "D": "RF-002-D"
+      }
+    },
+    {
+      "id": "RF-003",
+      "name": "冬日暮光",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "twilight",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-003-D.png",
+        "M": "RF-003-M.png"
+      },
+      "visual_note": "暮色清晰；紫橙飽和，閱讀建議柔光。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-003-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 613892,
+            "sha256": "d4df3fde497174bc0b62aa8c4dacb7d3ea2c991ff18a8420dc0f42cfe5dcaf4e",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.833,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-003-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 181426,
+            "sha256": "2daad31702aa16508e77c821a049f70845d2d7d8910adcd9fc6c854e6fe3a53b",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.303,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-003-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 674086,
+            "sha256": "acf151a59c2e7420a76b0494e02b3bcdfed1c5f0b0d51ab48e0f0968e36bdd2e",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.792,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-003-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 191110,
+            "sha256": "bdd19d43892d28c05269aa23d9c686d517cd0de710cf637d2e33d0f83411d04a",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.042,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-003-M",
+        "D": "RF-003-D"
+      }
+    },
+    {
+      "id": "RF-004",
+      "name": "冬夜飄雪",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "night",
+      "weather": "snow",
+      "exclusive": null,
+      "files": {
+        "D": "RF-004-D.png",
+        "M": "RF-004-M.png"
+      },
+      "visual_note": "月夜雪景；已有星點與雪點，動畫減量。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-004-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 716128,
+            "sha256": "72c8c8b9791f2650444327b57d9620469f7d5d691502b999f75446f41f118f37",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.103,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-004-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 209766,
+            "sha256": "fc4cf7ecf50a932195979f61b995121a43f23a25d3c1beeda0addfdad508c3d9",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.098,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-004-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 786506,
+            "sha256": "d449614d0f0927ae94a3d1d08c6e70d94ef181ba99361c3fe06f0b349561ba90",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.473,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-004-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 227988,
+            "sha256": "3e4601fde533bcf20f42f705d09103d2c0ae0a450cd547f54130f507cd5c11e3",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.868,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-004-M",
+        "D": "RF-004-D"
+      }
+    },
+    {
+      "id": "RF-005",
+      "name": "冬日陰天",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "day",
+      "weather": "overcast",
+      "exclusive": null,
+      "files": {
+        "D": "RF-005-D.png",
+        "M": "RF-005-M.png"
+      },
+      "visual_note": "灰雲與積雪；適合閱讀。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-005-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 581160,
+            "sha256": "580acacb81e748c114cf3cf57197e9c36d56572b6f50afb0f4897d961d9392bb",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.125,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-005-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 162572,
+            "sha256": "ea8c76ed0b775fe10083f5dc9f098092d237371f7a920adcc2165f8a383a5965",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 31.752,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-005-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 665276,
+            "sha256": "2726e9f2ea20da087d620a1703bac954306238d9784986c219825ada24b177cd",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.863,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-005-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 180524,
+            "sha256": "590019ffda8abdd128c96d58abe97f1d3bbd3756f55dede6312f8bd46cba69b9",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.448,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-005-M",
+        "D": "RF-005-D"
+      }
+    },
+    {
+      "id": "RF-006",
+      "name": "冬日霧境",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "day",
+      "weather": "fog",
+      "exclusive": null,
+      "files": {
+        "D": "RF-006-D.png",
+        "M": "RF-006-M.png"
+      },
+      "visual_note": "霧帶與柔化遠山；適合閱讀。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-006-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 409730,
+            "sha256": "49fa77887d26d68ddbfc1c8514e0bbb94df33768ef425cd68536df3822f2d72e",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 38.26,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-006-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 107230,
+            "sha256": "dda33b2007e4968da047d11fe45a805fb60d2e8476698b9009cc49ae96e99593",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 33.554,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-006-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 423586,
+            "sha256": "2283d1a7c93a7ddfb3a255c9c352b37ee920ce62bdcd1c079be1996d1119cae1",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 38.566,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-006-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 112756,
+            "sha256": "c0511d7ee49cb7c6986058ad474b05e5c108a5801ffbe49a904bea10b8062b62",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 33.474,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-006-M",
+        "D": "RF-006-D"
+      }
+    },
+    {
+      "id": "RF-007",
+      "name": "冬日暴雪",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "day",
+      "weather": "heavy_snow",
+      "exclusive": null,
+      "files": {
+        "D": "RF-007-D.png",
+        "M": "RF-007-M.png"
+      },
+      "visual_note": "可見風雪斜線；已有雪粒，不宜重疊太多。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-007-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 698294,
+            "sha256": "7b0dcb64f5bc72953f4e2db097439afffadf9c84f098d01b45f067d57a093d45",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.753,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-007-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 192038,
+            "sha256": "144c4372e57595f01bb0bdd73618a403cdedeba62959bff99b5eb21cef4065a7",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.603,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-007-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 770414,
+            "sha256": "c33bd1c852312492a00046fb0d92d352bb8c2f7389c3798bde584ae67fb30c72",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.006,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-007-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 214490,
+            "sha256": "2a6fee7b4e59d09825567eecdedc9c52f7d5f461b024fa2c44e35d5d439d72fb",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.606,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-007-M",
+        "D": "RF-007-D"
+      }
+    },
+    {
+      "id": "RF-008",
+      "name": "極光之夜",
+      "season": "winter",
+      "art_season": "winter",
+      "time": "night",
+      "weather": "aurora",
+      "exclusive": "manual_aurora",
+      "files": {
+        "D": "RF-008-D.png",
+        "M": "RF-008-M.png"
+      },
+      "visual_note": "極光與湖面倒影；色彩仍鮮明；V3 身份需核對。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-008-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 647804,
+            "sha256": "c8700d7ac5c8b89cafbfda12f3d1bf7aa3f479365ce061a752d7f78f040e86ac",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.946,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-008-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 184312,
+            "sha256": "b249e105a8d96bfb36381076133ef2344acebedd974aa4706a90264954172462",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.044,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-008-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 675064,
+            "sha256": "145b6e73d2067a1b0562846019555a4026d567a7ddc3f789ca5805a4255495f7",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.456,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-008-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 187088,
+            "sha256": "b2bc72ba7dc35b1a626f5edd1a906bd09c4bea39e5dd5a09b1ff2c2c0e3e9b8a",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.564,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-008-M",
+        "D": "RF-008-D"
+      }
+    },
+    {
+      "id": "RF-009",
+      "name": "春日晨曦",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "dawn",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-009-D.png",
+        "M": "RF-009-M.png"
+      },
+      "visual_note": "春季初醒，花草少於後續場景；晨光。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-009-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 610624,
+            "sha256": "1ca39244c5d4b133693cdd4ced92f44832cd1d432b4205f7d7088eadfaefca6d",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.226,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-009-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 164268,
+            "sha256": "85f2db52a341c49563ac553f092c26e71a96ab8a7129e0dcb3d97692df1765c6",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 31.057,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-009-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 632082,
+            "sha256": "33c4f5356eddd3f20a370b3a562bfe357e6b7975caa9beb90167ddcc063aad5e",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.684,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-009-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 164814,
+            "sha256": "7c979d3585c308df53d600e070553de89eb2f3eb3f8097f0c18bd11af6eafa29",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.274,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-009-M",
+        "D": "RF-009-D"
+      }
+    },
+    {
+      "id": "RF-010",
+      "name": "春日晴空",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "day",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-010-D.png",
+        "M": "RF-010-M.png"
+      },
+      "visual_note": "繁花晴日；M 提燈較暗、D 偏亮，地貌大致一致。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-010-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 683608,
+            "sha256": "cbabe452c253350c1a09171e1f4b857b85fbd64ce2c4b61322b50bfb9c9b46e9",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.115,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-010-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 176224,
+            "sha256": "33525d5baa2cb528749c66b0e97833e6afa35f4913a12ee52e0b573733a83813",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.477,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-010-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 701114,
+            "sha256": "05f07cd37cf9563603492cf70a06acc220bab3a3097836fe3fc33c2b30cc23c8",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.4,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-010-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 197124,
+            "sha256": "f8e86cbfc4904a6fc93c66aeb314cb9cd4d8d1ecb265e3eb3bf87b765cb87fae",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.734,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-010-M",
+        "D": "RF-010-D"
+      }
+    },
+    {
+      "id": "RF-011",
+      "name": "春日暮光",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "twilight",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-011-D.png",
+        "M": "RF-011-M.png"
+      },
+      "visual_note": "春花與橙紫暮光；已有煙。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-011-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 656674,
+            "sha256": "55e70aa01ee0301726e8c99cffd73a0398691c37449188966d820f9fa90477e1",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.276,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-011-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 181296,
+            "sha256": "6f3bdbeb122ad09f3ae3b7c1e78ed31a939b96deb62e9978d8b0269bbc3f6e33",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.746,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-011-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 692234,
+            "sha256": "6ee696e4a15e30c0fa5a9f9a4cc8e51a1f7db0d219a1d2f6052a1baa06cd3b15",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.677,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-011-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 191070,
+            "sha256": "82a9471fba547d21540c657965f47be88f5b82ed1da524b93053280a4feae918",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.55,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-011-M",
+        "D": "RF-011-D"
+      }
+    },
+    {
+      "id": "RF-012",
+      "name": "春夜月華",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "night",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-012-D.png",
+        "M": "RF-012-M.png"
+      },
+      "visual_note": "月華、春花、暖燈；已有煙。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-012-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 639588,
+            "sha256": "4922386be5d9a892f1060d31cc510380b7982ec1329377315b6d3f5f09c73347",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.136,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-012-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 185006,
+            "sha256": "b4b6ebce77bc1db2ec6378d042a65a57dc16cdde082105fa10fcb6e05cbee205",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.414,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-012-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 691018,
+            "sha256": "4b45b7bf4c6b295d621a91c5ebc69f21567f8d71bc5d490308ee98942c1022bc",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.297,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-012-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 196014,
+            "sha256": "b0963608654652b6647e8876782f7906853baf0d69aa1906f6c063854fd049b2",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.87,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-012-M",
+        "D": "RF-012-D"
+      }
+    },
+    {
+      "id": "RF-013",
+      "name": "春日陰天",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "day",
+      "weather": "overcast",
+      "exclusive": null,
+      "files": {
+        "D": "RF-013-D.png",
+        "M": "RF-013-M.png"
+      },
+      "visual_note": "陰天、春花；與 014/015 構圖相近。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-013-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 652224,
+            "sha256": "1d9e8b2dc0252ba9609f762d226313cd01486d85da9cd3e2d45bd30a21f9cb8b",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.011,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-013-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 189844,
+            "sha256": "3bcd6174be01307485ed790e94792775c1a32237bb965a8dac23f0aa0a293b30",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.117,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-013-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 665832,
+            "sha256": "9acf3fa6f0f1dc9aae445c8b5c1f6de6524cedf95cb70c24ec9ee7e38576f1bc",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.025,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-013-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 187168,
+            "sha256": "171fa59cb9034333aac794a792a6407e7dc5b88a75586d27b32c8720bfea64ba",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.438,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-013-M",
+        "D": "RF-013-D"
+      }
+    },
+    {
+      "id": "RF-014",
+      "name": "春日霧境",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "day",
+      "weather": "fog",
+      "exclusive": null,
+      "files": {
+        "D": "RF-014-D.png",
+        "M": "RF-014-M.png"
+      },
+      "visual_note": "霧帶較明顯；與 013/015 構圖相近。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-014-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1671,
+            "bytes": 545744,
+            "sha256": "6cebd3f12c89717d214a4c193981f46c89c2e6aeabfb19951c8392f5e8c0e570",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.77,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6289644
+          },
+          "eco": {
+            "path": "eco/RF-014-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 158074,
+            "sha256": "733a9931f7454757246525ce2b652c22e490b82863652c2810b0dd2bd1da46b2",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.449,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-014-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 551352,
+            "sha256": "a670ead06f6ae047cedb5adbac8186a8090ef9120186fa20c8abe0d43d8dde18",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.045,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-014-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 156668,
+            "sha256": "00236d73ccb986a8ad9193470f32d920b589fabef8e415edfb4c69ca50746d04",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.169,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-014-M",
+        "D": "RF-014-D"
+      }
+    },
+    {
+      "id": "RF-015",
+      "name": "春雨秘境",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "day",
+      "weather": "rain",
+      "exclusive": null,
+      "files": {
+        "D": "RF-015-D.png",
+        "M": "RF-015-M.png"
+      },
+      "visual_note": "雨幕可見；與 014 相近，雨層減量。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-015-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1670,
+            "bytes": 615370,
+            "sha256": "0cbb56aaeec0131844462b19cac6a952ff85b38ba39fe271baaedaf3702160bc",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.019,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6285880
+          },
+          "eco": {
+            "path": "eco/RF-015-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 179946,
+            "sha256": "d76f3a1aa37a1c92baf4043295a137bce1d6e38e95633d088091b5e69ac17f45",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.069,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-015-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 638412,
+            "sha256": "24441cbd3501c1706fb6c3797613ca443b43e41288bd1beff898b9310a4d9f20",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.349,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-015-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 182878,
+            "sha256": "4478a27633e8113841b4aad35b435256eb0921b45e939a6ba7d752f1f46c9701",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.413,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-015-M",
+        "D": "RF-015-D"
+      }
+    },
+    {
+      "id": "RF-016",
+      "name": "春夜聽雨",
+      "season": "spring",
+      "art_season": "spring",
+      "time": "night",
+      "weather": "rain",
+      "exclusive": null,
+      "files": {
+        "D": "RF-016-D.png",
+        "M": "RF-016-M.png"
+      },
+      "visual_note": "深夜雨幕；已有雨絲，M 較暗。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-016-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 571402,
+            "sha256": "9d8a844b80abf5c3bdb91bd212bbff06f603b53457f5a9548187f881c9eaf91b",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.488,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-016-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 143628,
+            "sha256": "8fc6384aff10bf2328c5b1f0277835d5ad2533355e6851488c19634c6b1f2ee9",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.611,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-016-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 566596,
+            "sha256": "650232690853027cf9650f7fa7a08468102b3ba25b02b23c30a29879aadb5254",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.07,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-016-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 153782,
+            "sha256": "baa9742b309ba30edbd603366323bd535776014c34c3b0696f4db63c5db5a76a",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 31.149,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-016-M",
+        "D": "RF-016-D"
+      }
+    },
+    {
+      "id": "RF-017",
+      "name": "夏日晨曦",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "dawn",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-017-D.png",
+        "M": "RF-017-M.png"
+      },
+      "visual_note": "晨光、蕨類、瀑布；M/D 前景差異。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-017-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 606726,
+            "sha256": "d2d9f3b97baeca2be212b1cee05f667476882acbe2185084e029f736272419e6",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.941,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-017-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 157406,
+            "sha256": "626a4362ee75efe923afb60a5258ed47724b81199317ae7b276eb5869b38412c",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.243,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-017-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 724950,
+            "sha256": "4850ee767a773875343d194aeeb67e42c2aa2986edefdecf28a0a0738f08d452",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.839,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-017-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 202560,
+            "sha256": "07c7e3c2cb05357a5183fbaead0eec2398b014890c98db1c52e5e199b0db3c2b",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.065,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-017-M",
+        "D": "RF-017-D"
+      }
+    },
+    {
+      "id": "RF-018",
+      "name": "夏日晴空",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "day",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-018-D.png",
+        "M": "RF-018-M.png"
+      },
+      "visual_note": "晴空深綠；M 前景有溪水且燈亮，D 燈暗；有小型飛蟲疑似。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-018-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 740178,
+            "sha256": "c8fce878013c7340ca0d32003375d42bbd8b4154f8cdbaa55ac6aa7a0ff7d530",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.213,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-018-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 214158,
+            "sha256": "b1b7c237c3f30e55e78714acc8ecd88a8e9a06f7b3a41fc965d9b446319e3284",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.969,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-018-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 761686,
+            "sha256": "302aeeb13eb85c921453ca7dab582a70ed0e9a672d74ede55ff1b5a5f00d17a8",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.832,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-018-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 221924,
+            "sha256": "28459c09d4d5c6e472fba0cb1ec1e38667b996a128ee9b4e76f5cbf9d1033752",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.688,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-018-M",
+        "D": "RF-018-D"
+      }
+    },
+    {
+      "id": "RF-019",
+      "name": "夏日暮光",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "twilight",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-019-D.png",
+        "M": "RF-019-M.png"
+      },
+      "visual_note": "暮光與暖燈；高彩度綠色。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-019-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 636368,
+            "sha256": "df0319278051932a655ee9f1b1e2e2944c660de8cdb438307b9083d24924788c",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.133,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-019-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 189976,
+            "sha256": "214b4187730ae181b93620f0b0417acd9749788b00258629dfee1575bf292fb8",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.133,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-019-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 701642,
+            "sha256": "ad80d21d6a27c2dfe4625268cf6b74682b67e75a6b25b19f8b6b5515ae9bf73c",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.945,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-019-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 206322,
+            "sha256": "29e668642c747fa71a9b0ec38428a70750faa78986e8c7b03b3fe10ab6e3ca36",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.96,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-019-M",
+        "D": "RF-019-D"
+      }
+    },
+    {
+      "id": "RF-020",
+      "name": "夏夜星河",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "night",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-020-D.png",
+        "M": "RF-020-M.png"
+      },
+      "visual_note": "夏夜星帶；M 比 D 暗且前景有溪水，疑似飛蟲。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-020-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 618180,
+            "sha256": "26decc7141cf8eeadb0089c1f2a1b8ef86e02e1c050998f20323b35450a2c492",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.155,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-020-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 155032,
+            "sha256": "35b2948b0b23fad0e338d923213a32e0f02a52defbe41fd656c0197e3e87ef6d",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.819,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-020-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 664236,
+            "sha256": "db150e17ff597ef31aee796b43a82c5089296f31f317ed2a96eae440bd4eb0e4",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.725,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-020-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 187464,
+            "sha256": "c3714dc3b9fdcd42200d18b303e410258f6a993d5157a38a1d18686a4742f235",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.836,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-020-M",
+        "D": "RF-020-D"
+      }
+    },
+    {
+      "id": "RF-021",
+      "name": "夏日陰天",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "day",
+      "weather": "overcast",
+      "exclusive": null,
+      "files": {
+        "D": "RF-021-D.png",
+        "M": "RF-021-M.png"
+      },
+      "visual_note": "陰天；M/D 有固定松鼠、疑似蝴蝶及花；禁同區動物動畫。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": true,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-021-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1671,
+            "bytes": 714284,
+            "sha256": "32651b2bf95940b830023260817a4753bfce83a03c930542558236c8d80ef6b7",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.107,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6289644
+          },
+          "eco": {
+            "path": "eco/RF-021-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 195126,
+            "sha256": "d4787d7ed8cd9a01a50dea22b49dd60d07187ace2917f57ee29ed14f06468668",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.135,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-021-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 659266,
+            "sha256": "7504ff2c7a86658417d61b1f11b92be061e8f644794a5095bfbbcfd44592a7a7",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.774,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-021-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 184304,
+            "sha256": "e60656a477be38b44619a57a00000026c291b129abb883a969b9d87e2a54128d",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.707,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-021-M",
+        "D": "RF-021-D"
+      }
+    },
+    {
+      "id": "RF-022",
+      "name": "夏日霧境",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "day",
+      "weather": "fog",
+      "exclusive": null,
+      "files": {
+        "D": "RF-022-D.png",
+        "M": "RF-022-M.png"
+      },
+      "visual_note": "陰霧、蕨類；M 湖面霧較淡，與 021 接近；石頭觀感待確認。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-022-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1671,
+            "bytes": 685434,
+            "sha256": "8b98737a80638a23e980fed87b9bf23a773637f1c1509b166984c80a5aa6c3a4",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.226,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6289644
+          },
+          "eco": {
+            "path": "eco/RF-022-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 179876,
+            "sha256": "c228a95f75a635cc63400b6db902f411c80564216e368b6420a15759c5424580",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.563,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-022-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 579288,
+            "sha256": "23f2b7344ac5ffd7515e3684ec8dd4ff222bc7609efbd09499aa1b2f06be590e",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.867,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-022-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 162026,
+            "sha256": "d4b1140c51b143b8434431cba78b85ff8952cc1835b13232cfa94797f2902b9c",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.58,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-022-M",
+        "D": "RF-022-D"
+      }
+    },
+    {
+      "id": "RF-023",
+      "name": "夏日雷雨",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "day",
+      "weather": "thunderstorm",
+      "exclusive": null,
+      "files": {
+        "D": "RF-023-D.png",
+        "M": "RF-023-M.png"
+      },
+      "visual_note": "原畫已有閃電與雨絲；禁新增閃光。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-023-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1670,
+            "bytes": 599292,
+            "sha256": "653e1aab05db93f676238879452f90221b09e20dbbad81bb468f90a91d0a45a2",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.576,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6285880
+          },
+          "eco": {
+            "path": "eco/RF-023-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 165006,
+            "sha256": "65f441bdcf644951bb6a1219cb59950d5343b91bbe9ffa2c8230a2302444fc07",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.207,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-023-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 610598,
+            "sha256": "6b738becf47a915ec994476dbd57430afde276cd86548462b3df46b2dc980f0d",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.173,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-023-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 162858,
+            "sha256": "be42282cb59c086617f6cfd5043ba2048bbfb2e6d7f3fdb7426aaaf39ab74be7",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.259,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-023-M",
+        "D": "RF-023-D"
+      }
+    },
+    {
+      "id": "RF-024",
+      "name": "夏夜聽雨",
+      "season": "summer",
+      "art_season": "summer",
+      "time": "night",
+      "weather": "rain",
+      "exclusive": null,
+      "files": {
+        "D": "RF-024-D.png",
+        "M": "RF-024-M.png"
+      },
+      "visual_note": "深夜雨絲；M 前景溪水且較暗。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-024-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 525384,
+            "sha256": "1981be58126ad85c54aed59c1df568cb68db4259280e2ff602a3cc3823cd8b64",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.855,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-024-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 123674,
+            "sha256": "d75cc4e633f4344d8cbc4c00100df3b7f29eef3f330e5c25a1bda5c32bf120ab",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 32.888,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-024-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 563698,
+            "sha256": "a52963b19a8d1c4f64aa5612c25315d30cdc438ad91bddfbc389cb58fd94041f",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.458,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-024-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 142064,
+            "sha256": "b6bad310c7fc827a0629d3d61074fcf00c1db9d116e2a194fa8804b0762a7751",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 31.437,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-024-M",
+        "D": "RF-024-D"
+      }
+    },
+    {
+      "id": "RF-025",
+      "name": "秋日晨曦",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "dawn",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-025-D.png",
+        "M": "RF-025-M.png"
+      },
+      "visual_note": "秋日暖晨光；M 比 D 暗。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-025-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 633528,
+            "sha256": "cc313844a5bae5850d04e82e56faf14937195e309ab4fda6039306c6270b4e37",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.835,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-025-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 179264,
+            "sha256": "8780f07988b7fd1d4ba6b64fde791a58cbe1495814afc7e56306b4bfb5ec45f1",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.545,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-025-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 698742,
+            "sha256": "91c9ed05ab6991e67b076cdcb557d061883d4cb893b0c694f41e8a8cb9c24fca",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.164,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-025-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 194404,
+            "sha256": "81dbae56e55a2a9eb55a15b2e5bffe4737ab016f690cecb555afdb17a319b932",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.155,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-025-M",
+        "D": "RF-025-D"
+      }
+    },
+    {
+      "id": "RF-026",
+      "name": "秋日晴空",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "day",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-026-D.png",
+        "M": "RF-026-M.png"
+      },
+      "visual_note": "秋日晴空、高彩度楓葉；M V2 身份未確認。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-026-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 706892,
+            "sha256": "8681f4dbc32b37814902cba21598a2e162b7d9d54f199acc8a2d1f1bf12a7781",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.981,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-026-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 207198,
+            "sha256": "0d02feba2936d4c0997016063c9d637db79d35448faf679aaad5fe2582db6767",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.14,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-026-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 703890,
+            "sha256": "b983b7c11b0bae2773b03430951fe04c9f41e535762bd82dfbbf77526dd0a9e4",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.064,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-026-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 199892,
+            "sha256": "1624e656101e0674b55a7063ccc89c7763fd0ade5f1ef2981e2d6034431c55e6",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.097,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-026-M",
+        "D": "RF-026-D"
+      }
+    },
+    {
+      "id": "RF-027",
+      "name": "秋日暮光",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "twilight",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-027-D.png",
+        "M": "RF-027-M.png"
+      },
+      "visual_note": "秋日暮光；橙紅反光較強。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-027-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1671,
+            "bytes": 675758,
+            "sha256": "bd115b672d4966501499d024909c7dc15ff6023ead9eb70d6a0a607a0397d031",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.111,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6289644
+          },
+          "eco": {
+            "path": "eco/RF-027-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 190844,
+            "sha256": "66355dd5e7be55373f31a1d75f297465b5d533ec22b66bd2e2b1b9aea35acd22",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.772,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-027-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 672114,
+            "sha256": "10208e83048c24b88e011f5ffcda7979350ac1329b2b1fe6534420304f6ce639",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.987,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-027-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 193918,
+            "sha256": "7fe30e9372e9d2a6c790725d1d40b24f57f32228968611debfd6132e098b4978",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.903,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-027-M",
+        "D": "RF-027-D"
+      }
+    },
+    {
+      "id": "RF-028",
+      "name": "秋夜月華",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "night",
+      "weather": "clear",
+      "exclusive": null,
+      "files": {
+        "D": "RF-028-D.png",
+        "M": "RF-028-M.png"
+      },
+      "visual_note": "月夜、秋葉；M 比 D 暗且有前景溪水。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-028-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 547470,
+            "sha256": "50cf410dc24267950f8b71a24300e2f8f39b4503a00344470433757b69e7cc24",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.486,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-028-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 139578,
+            "sha256": "89b6c79a99f26df1f2a911b0c4b2d8f17777b9998236cf5fbaa26af89a5bd51c",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.575,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-028-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 622110,
+            "sha256": "85786c94dc163b7736d1e610ab5eb946ecdb075f6d53dffc45e6c7049689a3dc",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.272,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-028-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 174822,
+            "sha256": "359f6792873d1756e8708e9b4aecc8b3de3e8c3556b389ee403f18953a8a269b",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.972,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-028-M",
+        "D": "RF-028-D"
+      }
+    },
+    {
+      "id": "RF-029",
+      "name": "秋日陰天",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "day",
+      "weather": "overcast",
+      "exclusive": null,
+      "files": {
+        "D": "RF-029-D.png",
+        "M": "RF-029-M.png"
+      },
+      "visual_note": "秋日灰雲、提燈暗；與 030/031 相近。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-029-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1671,
+            "bytes": 699296,
+            "sha256": "47d0096de1d1c78c6b6574cbaabb41dbe8528562ff9b9d11cd6325a01ad785ef",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.285,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6289644
+          },
+          "eco": {
+            "path": "eco/RF-029-M.webp",
+            "format": "WEBP",
+            "width": 541,
+            "height": 960,
+            "bytes": 194300,
+            "sha256": "70edf7a42ed41a860e9d83acf0eed1f74b7f8f699cf4695fbf98c0dacc841ecf",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.395,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2077440
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-029-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 671022,
+            "sha256": "015dff8107f53dc51ed379820e5ec719341f9dd11d9556058f454fbee233a566",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 34.456,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-029-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 181508,
+            "sha256": "c86cc7737f1ff6b1f38c7503aaf5748fe708f87036453364f9c72bb18fa4e892",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.434,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-029-M",
+        "D": "RF-029-D"
+      }
+    },
+    {
+      "id": "RF-030",
+      "name": "秋日霧境",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "day",
+      "weather": "fog",
+      "exclusive": null,
+      "files": {
+        "D": "RF-030-D.png",
+        "M": "RF-030-M.png"
+      },
+      "visual_note": "秋霧與霧帶；M 濃霧 V2 身份需核對。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": false
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-030-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 543250,
+            "sha256": "52517eec3db984cbcb7b96f33056f881dc7b8a65c4bd6df0f511d78b45b1757b",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.495,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-030-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 153720,
+            "sha256": "e4974c6f7d19cce7f2502d591578ed7b4dedbcc2b0c90f81070ddf871a471203",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.139,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-030-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 508290,
+            "sha256": "950a7a28826e6ff70fef27703b6f1d8fb2c0a78a8850f7399db476666226d00c",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.025,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-030-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 135252,
+            "sha256": "1fc5c8964bec2e8be60dfa6fc3f865cd9003eddac4014de77a0da0f11cb794aa",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.652,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-030-M",
+        "D": "RF-030-D"
+      }
+    },
+    {
+      "id": "RF-031",
+      "name": "秋雨秘境",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "day",
+      "weather": "rain",
+      "exclusive": null,
+      "files": {
+        "D": "RF-031-D.png",
+        "M": "RF-031-M.png"
+      },
+      "visual_note": "秋雨；已有雨絲與落葉。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-031-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 633494,
+            "sha256": "a90c0de369a2ce46795aa9a04c2fe192b73a3e612a1f3ac63904f23725079fdf",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.843,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-031-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 163350,
+            "sha256": "c2c14e10d6cfc4d6df4467ee4f3dadf255a3be1523eff7ec029cba2fd6ac6a8a",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 29.344,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-031-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 596964,
+            "sha256": "59dd12ae72a3196ffa73b744217ff0e49a29e7dbbcafd74c2ee05644dff0f192",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 36.076,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-031-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 153756,
+            "sha256": "3625374a89ff72a83ab90a846775428a4010501106268865750d3bdddf5d703d",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.737,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-031-M",
+        "D": "RF-031-D"
+      }
+    },
+    {
+      "id": "RF-032",
+      "name": "秋夜聽雨",
+      "season": "autumn",
+      "art_season": "autumn",
+      "time": "night",
+      "weather": "rain",
+      "exclusive": null,
+      "files": {
+        "D": "RF-032-D.png",
+        "M": "RF-032-M.png"
+      },
+      "visual_note": "秋夜雨幕；M 比 D 亮，紅葉較鮮明；已有雨絲。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-032-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 676812,
+            "sha256": "2fb2f38a570d22977032f65a0f37a64decedb32b197f43e999852110422d1434",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 31.728,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-032-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 173112,
+            "sha256": "0083437e984082cb07f6644f051ae1a276fd701537d1a79b0a72f1536efd57b1",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 27.814,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-032-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 597376,
+            "sha256": "5a6179d5b820ec3b069f6139a89182bf328433fcb2b35026aaafe83074cff846",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 35.594,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-032-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 150168,
+            "sha256": "506bf7cd2c0b886aaa0ef6148bad87ea839667a15ce00071d41dc8cf1789da7c",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 30.63,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-032-M",
+        "D": "RF-032-D"
+      }
+    },
+    {
+      "id": "RF-033",
+      "name": "夢幻星河",
+      "season": "exclusive",
+      "art_season": "autumn",
+      "time": "night",
+      "weather": "clear",
+      "exclusive": "artistic_milky_way",
+      "files": {
+        "D": "RF-033-D.png",
+        "M": "RF-033-M.png"
+      },
+      "visual_note": "秋葉、夢幻星河與紫色倒影；M 視覺符合秋季 V2，版本身份未證。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-033-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 706380,
+            "sha256": "6b88369919a9f7b0e726ed86090afbd51f2a999ae31e0b7f57330df161d31f86",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.992,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-033-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 200370,
+            "sha256": "f0af4e1f3a5dfcf5419592300e7b2f7fb34dc959ec076e21812201a99da36d44",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.417,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-033-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 711246,
+            "sha256": "b5deec3b378b93f9b63bb457eb6deec7448c22c1a3989879d216e1812d0e2e04",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 33.117,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-033-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 199140,
+            "sha256": "0b40c110bda8158b6d392ac15ae16b6218ed5538312779c9ba149de16a3d32e4",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.551,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-033-M",
+        "D": "RF-033-D"
+      }
+    },
+    {
+      "id": "RF-034",
+      "name": "雨後彩虹",
+      "season": "exclusive",
+      "art_season": "summer",
+      "time": "day",
+      "weather": "clear",
+      "exclusive": "artistic_rainbow",
+      "files": {
+        "D": "RF-034-D.png",
+        "M": "RF-034-M.png"
+      },
+      "visual_note": "綠林、彩虹；D 有彩虹水面倒影、M 不明顯；M 指定原畫身份需核對。",
+      "effect_constraints": {
+        "anchors_required": true,
+        "disable_dynamic_animals": false,
+        "disable_lightning_flash": true,
+        "baked_weather": true
+      },
+      "release_status": "frozen_zip_baseline_for_local_R2",
+      "derivatives": {
+        "M": {
+          "optimized": {
+            "path": "optimized/RF-034-M.webp",
+            "format": "WEBP",
+            "width": 941,
+            "height": 1672,
+            "bytes": 695380,
+            "sha256": "e4906f9fc85f84c691ac15811251b4d8b07625af013db6d5e111d5720c8ac946",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.898,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-034-M.webp",
+            "format": "WEBP",
+            "width": 540,
+            "height": 960,
+            "bytes": 195908,
+            "sha256": "586200e250c0fb18095c869e7819980217437cc7d235ef84441a793b2144abbd",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.603,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        },
+        "D": {
+          "optimized": {
+            "path": "optimized/RF-034-D.webp",
+            "format": "WEBP",
+            "width": 1672,
+            "height": 941,
+            "bytes": 681358,
+            "sha256": "f11917c04838654483de538e5d2b80a5c086dd9d37e5589b125cb50896238d76",
+            "quality": 92,
+            "method": 6,
+            "psnr_db_same_resolution": 32.739,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 6293408
+          },
+          "eco": {
+            "path": "eco/RF-034-D.webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 540,
+            "bytes": 186540,
+            "sha256": "31dbba66e31b4a5fea9aae8fbc78b3461286fb6ab61472a7f193fb0b070d995b",
+            "quality": 82,
+            "method": 6,
+            "psnr_db_same_resolution": 28.359,
+            "decoded_verified": true,
+            "rgba_decode_bytes": 2073600
+          }
+        }
+      },
+      "active_assets": {
+        "M": "RF-034-M",
+        "D": "RF-034-D"
+      }
+    }
+  ]
+}

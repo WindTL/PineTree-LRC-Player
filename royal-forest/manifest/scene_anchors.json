@@ -1,0 +1,4692 @@
+{
+  "schema": 1,
+  "baseline": "Master v1.0",
+  "coordinateSystem": "normalized original image; rectangle x,y,width,height; point x,y",
+  "records": {
+    "RF-001-D": {
+      "assetId": "RF-001-D",
+      "status": "draft",
+      "sourceHash": "32105100bddcfa828bc5898667c2c6e40936852f18a527f92dda95a626db57a4",
+      "ecoHash": "c2cb46a018a08495389ac7bbdc79d5838607638d74480731a5114e2126b60025",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-001",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.14,
+        0.6489
+      ],
+      "cabinAnchor": [
+        0.8125,
+        0.5333
+      ],
+      "windowAnchors": [
+        [
+          0.785,
+          0.5378
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8625,
+        0.4356
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.425,
+        0.6756,
+        0.17,
+        0.1778
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-001-M": {
+      "assetId": "RF-001-M",
+      "status": "draft",
+      "sourceHash": "a1f504997bcf28952691ca2fa652aab302eacd7a19f7e30f6661cde2879893c9",
+      "ecoHash": "ed1f9be9c8e262d3c796e0c4c56a5ba13265b0e3d1ba631fa2dc6357014e19ae",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-001",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.2043,
+        0.6528
+      ],
+      "cabinAnchor": [
+        0.813,
+        0.4963
+      ],
+      "windowAnchors": [
+        [
+          0.7652,
+          0.4939
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8783,
+        0.445
+      ],
+      "waterfallRegion": [
+        0.376,
+        0.488,
+        0.065,
+        0.054
+      ],
+      "waterRegion": [
+        0.4739,
+        0.5746,
+        0.2261,
+        0.1149
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter exception: visible small two-tier waterfall confirmed in full-resolution crop. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-002-D": {
+      "assetId": "RF-002-D",
+      "status": "draft",
+      "sourceHash": "12253a63ee3c2184c27a06fb2111be01fa51c8f49fa2d6e6d126c0c6ec9472a1",
+      "ecoHash": "f12a9a898ec6572516f858a41640a62112f3ca4ed1aa68983b6d62631e65bfff",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-002",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1375,
+        0.6489
+      ],
+      "cabinAnchor": [
+        0.8175,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.79,
+          0.5378
+        ]
+      ],
+      "chimneyAnchor": [
+        0.87,
+        0.4356
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.41,
+        0.6667,
+        0.175,
+        0.2133
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-002-M": {
+      "assetId": "RF-002-M",
+      "status": "draft",
+      "sourceHash": "94ab9f242f8cf37d0de574f2dae8f89a9b994b4a2322e8339e8891b23cd88dd3",
+      "ecoHash": "e7eaf5654e40bade002105f34f0871a17df58a3ad448db1154226bae930f27ed",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-002",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1783,
+        0.6381
+      ],
+      "cabinAnchor": [
+        0.8,
+        0.4841
+      ],
+      "windowAnchors": [
+        [
+          0.7435,
+          0.4841
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8696,
+        0.4328
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3739,
+        0.5477,
+        0.213,
+        0.1222
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-003-D": {
+      "assetId": "RF-003-D",
+      "status": "draft",
+      "sourceHash": "acf151a59c2e7420a76b0494e02b3bcdfed1c5f0b0d51ab48e0f0968e36bdd2e",
+      "ecoHash": "bdd19d43892d28c05269aa23d9c686d517cd0de710cf637d2e33d0f83411d04a",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-003",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.115,
+        0.7067
+      ],
+      "cabinAnchor": [
+        0.83,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.7875,
+          0.5244
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8775,
+        0.4222
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.4225,
+        0.68,
+        0.1475,
+        0.2
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-003-M": {
+      "assetId": "RF-003-M",
+      "status": "draft",
+      "sourceHash": "d4df3fde497174bc0b62aa8c4dacb7d3ea2c991ff18a8420dc0f42cfe5dcaf4e",
+      "ecoHash": "2daad31702aa16508e77c821a049f70845d2d7d8910adcd9fc6c854e6fe3a53b",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-003",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1304,
+        0.6919
+      ],
+      "cabinAnchor": [
+        0.8043,
+        0.4988
+      ],
+      "windowAnchors": [
+        [
+          0.7435,
+          0.4988
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8739,
+        0.4377
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3696,
+        0.5721,
+        0.2522,
+        0.1565
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-004-D": {
+      "assetId": "RF-004-D",
+      "status": "draft",
+      "sourceHash": "d449614d0f0927ae94a3d1d08c6e70d94ef181ba99361c3fe06f0b349561ba90",
+      "ecoHash": "3e4601fde533bcf20f42f705d09103d2c0ae0a450cd547f54130f507cd5c11e3",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-004",
+      "weather": "snow",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1125,
+        0.7067
+      ],
+      "cabinAnchor": [
+        0.84,
+        0.5244
+      ],
+      "windowAnchors": [
+        [
+          0.795,
+          0.5244
+        ]
+      ],
+      "chimneyAnchor": [
+        0.895,
+        0.4178
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.42,
+        0.6844,
+        0.1425,
+        0.1911
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-004-M": {
+      "assetId": "RF-004-M",
+      "status": "draft",
+      "sourceHash": "72c8c8b9791f2650444327b57d9620469f7d5d691502b999f75446f41f118f37",
+      "ecoHash": "fc4cf7ecf50a932195979f61b995121a43f23a25d3c1beeda0addfdad508c3d9",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-004",
+      "weather": "snow",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1304,
+        0.6968
+      ],
+      "cabinAnchor": [
+        0.8,
+        0.5037
+      ],
+      "windowAnchors": [
+        [
+          0.7304,
+          0.5012
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8696,
+        0.4377
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3696,
+        0.6015,
+        0.2261,
+        0.1369
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-005-D": {
+      "assetId": "RF-005-D",
+      "status": "draft",
+      "sourceHash": "2726e9f2ea20da087d620a1703bac954306238d9784986c219825ada24b177cd",
+      "ecoHash": "590019ffda8abdd128c96d58abe97f1d3bbd3756f55dede6312f8bd46cba69b9",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-005",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.14,
+        0.7022
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5244
+      ],
+      "windowAnchors": [
+        [
+          0.7875,
+          0.5289
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8775,
+        0.4133
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.395,
+        0.6889,
+        0.165,
+        0.2
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-005-M": {
+      "assetId": "RF-005-M",
+      "status": "draft",
+      "sourceHash": "580acacb81e748c114cf3cf57197e9c36d56572b6f50afb0f4897d961d9392bb",
+      "ecoHash": "ea8c76ed0b775fe10083f5dc9f098092d237371f7a920adcc2165f8a383a5965",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-005",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.7115
+      ],
+      "cabinAnchor": [
+        0.7957,
+        0.4963
+      ],
+      "windowAnchors": [
+        [
+          0.7174,
+          0.5061
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8522,
+        0.4303
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.4217,
+        0.5966,
+        0.2087,
+        0.1663
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-006-D": {
+      "assetId": "RF-006-D",
+      "status": "draft",
+      "sourceHash": "2283d1a7c93a7ddfb3a255c9c352b37ee920ce62bdcd1c079be1996d1119cae1",
+      "ecoHash": "c0511d7ee49cb7c6986058ad474b05e5c108a5801ffbe49a904bea10b8062b62",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-006",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.14,
+        0.6933
+      ],
+      "cabinAnchor": [
+        0.7675,
+        0.5244
+      ],
+      "windowAnchors": [
+        [
+          0.7275,
+          0.5244
+        ]
+      ],
+      "chimneyAnchor": [
+        0.7875,
+        0.4311
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.41,
+        0.6933,
+        0.16,
+        0.2178
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-006-M": {
+      "assetId": "RF-006-M",
+      "status": "draft",
+      "sourceHash": "49fa77887d26d68ddbfc1c8514e0bbb94df33768ef425cd68536df3822f2d72e",
+      "ecoHash": "dda33b2007e4968da047d11fe45a805fb60d2e8476698b9009cc49ae96e99593",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-006",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1348,
+        0.7066
+      ],
+      "cabinAnchor": [
+        0.8,
+        0.4963
+      ],
+      "windowAnchors": [
+        [
+          0.7261,
+          0.5012
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8435,
+        0.4303
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3913,
+        0.6064,
+        0.2174,
+        0.1614
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-007-D": {
+      "assetId": "RF-007-D",
+      "status": "draft",
+      "sourceHash": "c33bd1c852312492a00046fb0d92d352bb8c2f7389c3798bde584ae67fb30c72",
+      "ecoHash": "2a6fee7b4e59d09825567eecdedc9c52f7d5f461b024fa2c44e35d5d439d72fb",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-007",
+      "weather": "heavy_snow",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1075,
+        0.7111
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.7875,
+          0.5244
+        ]
+      ],
+      "chimneyAnchor": [
+        0.875,
+        0.3956
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.41,
+        0.6844,
+        0.1525,
+        0.1822
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-007-M": {
+      "assetId": "RF-007-M",
+      "status": "draft",
+      "sourceHash": "7b0dcb64f5bc72953f4e2db097439afffadf9c84f098d01b45f067d57a093d45",
+      "ecoHash": "144c4372e57595f01bb0bdd73618a403cdedeba62959bff99b5eb21cef4065a7",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-007",
+      "weather": "heavy_snow",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.7139
+      ],
+      "cabinAnchor": [
+        0.8087,
+        0.489
+      ],
+      "windowAnchors": [
+        [
+          0.7261,
+          0.5012
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8348,
+        0.4328
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3826,
+        0.6064,
+        0.2174,
+        0.1663
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-008-D": {
+      "assetId": "RF-008-D",
+      "status": "draft",
+      "sourceHash": "145b6e73d2067a1b0562846019555a4026d567a7ddc3f789ca5805a4255495f7",
+      "ecoHash": "b2bc72ba7dc35b1a626f5edd1a906bd09c4bea39e5dd5a09b1ff2c2c0e3e9b8a",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-008",
+      "weather": "aurora",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1275,
+        0.6711
+      ],
+      "cabinAnchor": [
+        0.8225,
+        0.5244
+      ],
+      "windowAnchors": [
+        [
+          0.7875,
+          0.5156
+        ]
+      ],
+      "chimneyAnchor": [
+        0.865,
+        0.3956
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.415,
+        0.6844,
+        0.135,
+        0.1956
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-008-M": {
+      "assetId": "RF-008-M",
+      "status": "draft",
+      "sourceHash": "c8700d7ac5c8b89cafbfda12f3d1bf7aa3f479365ce061a752d7f78f040e86ac",
+      "ecoHash": "b249e105a8d96bfb36381076133ef2344acebedd974aa4706a90264954172462",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-008",
+      "weather": "aurora",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1348,
+        0.7164
+      ],
+      "cabinAnchor": [
+        0.8087,
+        0.4914
+      ],
+      "windowAnchors": [
+        [
+          0.7391,
+          0.5012
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8783,
+        0.4303
+      ],
+      "waterfallRegion": null,
+      "waterRegion": [
+        0.3696,
+        0.6064,
+        0.2391,
+        0.1687
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Winter: no clearly visible waterfall; disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-009-D": {
+      "assetId": "RF-009-D",
+      "status": "draft",
+      "sourceHash": "33c4f5356eddd3f20a370b3a562bfe357e6b7975caa9beb90167ddcc063aad5e",
+      "ecoHash": "7c979d3585c308df53d600e070553de89eb2f3eb3f8097f0c18bd11af6eafa29",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-009",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1375,
+        0.64
+      ],
+      "cabinAnchor": [
+        0.8275,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.785,
+          0.5378
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8675,
+        0.4222
+      ],
+      "waterfallRegion": [
+        0.37,
+        0.5111,
+        0.03,
+        0.0844
+      ],
+      "waterRegion": [
+        0.4475,
+        0.6489,
+        0.145,
+        0.2133
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-009-M": {
+      "assetId": "RF-009-M",
+      "status": "draft",
+      "sourceHash": "1ca39244c5d4b133693cdd4ced92f44832cd1d432b4205f7d7088eadfaefca6d",
+      "ecoHash": "85f2db52a341c49563ac553f092c26e71a96ab8a7129e0dcb3d97692df1765c6",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-009",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.2,
+        0.6528
+      ],
+      "cabinAnchor": [
+        0.813,
+        0.4963
+      ],
+      "windowAnchors": [
+        [
+          0.7609,
+          0.4914
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8739,
+        0.4474
+      ],
+      "waterfallRegion": [
+        0.387,
+        0.4914,
+        0.0565,
+        0.044
+      ],
+      "waterRegion": [
+        0.5,
+        0.5672,
+        0.2,
+        0.1222
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-010-D": {
+      "assetId": "RF-010-D",
+      "status": "draft",
+      "sourceHash": "05f07cd37cf9563603492cf70a06acc220bab3a3097836fe3fc33c2b30cc23c8",
+      "ecoHash": "f8e86cbfc4904a6fc93c66aeb314cb9cd4d8d1ecb265e3eb3bf87b765cb87fae",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-010",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0825,
+        0.6622
+      ],
+      "cabinAnchor": [
+        0.86,
+        0.48
+      ],
+      "windowAnchors": [
+        [
+          0.8275,
+          0.4889
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3378
+      ],
+      "waterfallRegion": [
+        0.3675,
+        0.4711,
+        0.0375,
+        0.1022
+      ],
+      "waterRegion": [
+        0.4475,
+        0.6311,
+        0.165,
+        0.1956
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-010-M": {
+      "assetId": "RF-010-M",
+      "status": "draft",
+      "sourceHash": "cbabe452c253350c1a09171e1f4b857b85fbd64ce2c4b61322b50bfb9c9b46e9",
+      "ecoHash": "33525d5baa2cb528749c66b0e97833e6afa35f4913a12ee52e0b573733a83813",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-010",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": false,
+      "lanternAnchor": [
+        0.1565,
+        0.7066
+      ],
+      "cabinAnchor": [
+        0.8652,
+        0.445
+      ],
+      "windowAnchors": [],
+      "chimneyAnchor": [
+        0.9478,
+        0.3741
+      ],
+      "waterfallRegion": [
+        0.2391,
+        0.423,
+        0.0696,
+        0.0758
+      ],
+      "waterRegion": [
+        0.4,
+        0.5355,
+        0.2261,
+        0.1443
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain. Window glow withheld where unlit or uncertain."
+    },
+    "RF-011-D": {
+      "assetId": "RF-011-D",
+      "status": "draft",
+      "sourceHash": "6ee696e4a15e30c0fa5a9f9a4cc8e51a1f7db0d219a1d2f6052a1baa06cd3b15",
+      "ecoHash": "82a9471fba547d21540c657965f47be88f5b82ed1da524b93053280a4feae918",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-011",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.09,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4889
+      ],
+      "windowAnchors": [
+        [
+          0.8325,
+          0.4889
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8925,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4578,
+        0.0525,
+        0.1156
+      ],
+      "waterRegion": [
+        0.4525,
+        0.6222,
+        0.1525,
+        0.1733
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-011-M": {
+      "assetId": "RF-011-M",
+      "status": "draft",
+      "sourceHash": "55e70aa01ee0301726e8c99cffd73a0398691c37449188966d820f9fa90477e1",
+      "ecoHash": "6f3bdbeb122ad09f3ae3b7c1e78ed31a939b96deb62e9978d8b0269bbc3f6e33",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-011",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1435,
+        0.6626
+      ],
+      "cabinAnchor": [
+        0.8304,
+        0.4352
+      ],
+      "windowAnchors": [
+        [
+          0.8043,
+          0.4352
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9174,
+        0.3399
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4254,
+        0.0696,
+        0.0685
+      ],
+      "waterRegion": [
+        0.4174,
+        0.5257,
+        0.213,
+        0.1614
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-012-D": {
+      "assetId": "RF-012-D",
+      "status": "draft",
+      "sourceHash": "4b45b7bf4c6b295d621a91c5ebc69f21567f8d71bc5d490308ee98942c1022bc",
+      "ecoHash": "b0963608654652b6647e8876782f7906853baf0d69aa1906f6c063854fd049b2",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-012",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6756
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4844
+      ],
+      "windowAnchors": [
+        [
+          0.8325,
+          0.4844
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3156
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4622,
+        0.05,
+        0.1111
+      ],
+      "waterRegion": [
+        0.445,
+        0.6222,
+        0.1625,
+        0.2089
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-012-M": {
+      "assetId": "RF-012-M",
+      "status": "draft",
+      "sourceHash": "4922386be5d9a892f1060d31cc510380b7982ec1329377315b6d3f5f09c73347",
+      "ecoHash": "b4b6ebce77bc1db2ec6378d042a65a57dc16cdde082105fa10fcb6e05cbee205",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-012",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1304,
+        0.6601
+      ],
+      "cabinAnchor": [
+        0.8174,
+        0.4352
+      ],
+      "windowAnchors": [
+        [
+          0.7826,
+          0.4352
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3399
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4279,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.413,
+        0.5257,
+        0.2217,
+        0.154
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-013-D": {
+      "assetId": "RF-013-D",
+      "status": "draft",
+      "sourceHash": "9acf3fa6f0f1dc9aae445c8b5c1f6de6524cedf95cb70c24ec9ee7e38576f1bc",
+      "ecoHash": "171fa59cb9034333aac794a792a6407e7dc5b88a75586d27b32c8720bfea64ba",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-013",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6578
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4844
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.4844
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8925,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.36,
+        0.4578,
+        0.0525,
+        0.1156
+      ],
+      "waterRegion": [
+        0.45,
+        0.6356,
+        0.1525,
+        0.1956
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-013-M": {
+      "assetId": "RF-013-M",
+      "status": "draft",
+      "sourceHash": "1d9e8b2dc0252ba9609f762d226313cd01486d85da9cd3e2d45bd30a21f9cb8b",
+      "ecoHash": "3bcd6174be01307485ed790e94792775c1a32237bb965a8dac23f0aa0a293b30",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-013",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1435,
+        0.6577
+      ],
+      "cabinAnchor": [
+        0.8739,
+        0.4328
+      ],
+      "windowAnchors": [
+        [
+          0.8478,
+          0.4352
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3374
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4303,
+        0.0696,
+        0.0636
+      ],
+      "waterRegion": [
+        0.413,
+        0.5355,
+        0.213,
+        0.1418
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-014-D": {
+      "assetId": "RF-014-D",
+      "status": "draft",
+      "sourceHash": "a670ead06f6ae047cedb5adbac8186a8090ef9120186fa20c8abe0d43d8dde18",
+      "ecoHash": "00236d73ccb986a8ad9193470f32d920b589fabef8e415edfb4c69ca50746d04",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-014",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4889
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.4889
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3156
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4578,
+        0.05,
+        0.12
+      ],
+      "waterRegion": [
+        0.4475,
+        0.6578,
+        0.1575,
+        0.1778
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-014-M": {
+      "assetId": "RF-014-M",
+      "status": "draft",
+      "sourceHash": "6cebd3f12c89717d214a4c193981f46c89c2e6aeabfb19951c8392f5e8c0e570",
+      "ecoHash": "733a9931f7454757246525ce2b652c22e490b82863652c2810b0dd2bd1da46b2",
+      "size": [
+        941,
+        1671
+      ],
+      "scene": "RF-014",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1435,
+        0.6601
+      ],
+      "cabinAnchor": [
+        0.8739,
+        0.4303
+      ],
+      "windowAnchors": [
+        [
+          0.8478,
+          0.4377
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3374
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4279,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.413,
+        0.5379,
+        0.213,
+        0.1491
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-015-D": {
+      "assetId": "RF-015-D",
+      "status": "draft",
+      "sourceHash": "24441cbd3501c1706fb6c3797613ca443b43e41288bd1beff898b9310a4d9f20",
+      "ecoHash": "4478a27633e8113841b4aad35b435256eb0921b45e939a6ba7d752f1f46c9701",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-015",
+      "weather": "rain",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.085,
+        0.6622
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4844
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.4933
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8925,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.36,
+        0.4578,
+        0.0525,
+        0.1111
+      ],
+      "waterRegion": [
+        0.45,
+        0.64,
+        0.1475,
+        0.1911
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-015-M": {
+      "assetId": "RF-015-M",
+      "status": "draft",
+      "sourceHash": "0cbb56aaeec0131844462b19cac6a952ff85b38ba39fe271baaedaf3702160bc",
+      "ecoHash": "d76f3a1aa37a1c92baf4043295a137bce1d6e38e95633d088091b5e69ac17f45",
+      "size": [
+        941,
+        1670
+      ],
+      "scene": "RF-015",
+      "weather": "rain",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6626
+      ],
+      "cabinAnchor": [
+        0.8696,
+        0.4303
+      ],
+      "windowAnchors": [
+        [
+          0.8478,
+          0.4352
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3374
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4279,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.413,
+        0.5403,
+        0.213,
+        0.154
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-016-D": {
+      "assetId": "RF-016-D",
+      "status": "draft",
+      "sourceHash": "650232690853027cf9650f7fa7a08468102b3ba25b02b23c30a29879aadb5254",
+      "ecoHash": "baa9742b309ba30edbd603366323bd535776014c34c3b0696f4db63c5db5a76a",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-016",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6578
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4844
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.4889
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3156
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4578,
+        0.05,
+        0.1111
+      ],
+      "waterRegion": [
+        0.45,
+        0.64,
+        0.155,
+        0.2044
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-016-M": {
+      "assetId": "RF-016-M",
+      "status": "draft",
+      "sourceHash": "9d8a844b80abf5c3bdb91bd212bbff06f603b53457f5a9548187f881c9eaf91b",
+      "ecoHash": "8fc6384aff10bf2328c5b1f0277835d5ad2533355e6851488c19634c6b1f2ee9",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-016",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1348,
+        0.665
+      ],
+      "cabinAnchor": [
+        0.8696,
+        0.4328
+      ],
+      "windowAnchors": [
+        [
+          0.8435,
+          0.4352
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3374
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4279,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.413,
+        0.5403,
+        0.2217,
+        0.1589
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-017-D": {
+      "assetId": "RF-017-D",
+      "status": "draft",
+      "sourceHash": "4850ee767a773875343d194aeeb67e42c2aa2986edefdecf28a0a0738f08d452",
+      "ecoHash": "07c7e3c2cb05357a5183fbaead0eec2398b014890c98db1c52e5e199b0db3c2b",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-017",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.09,
+        0.6578
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4933
+      ],
+      "windowAnchors": [
+        [
+          0.8275,
+          0.4978
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8875,
+        0.3244
+      ],
+      "waterfallRegion": [
+        0.3575,
+        0.4622,
+        0.0525,
+        0.12
+      ],
+      "waterRegion": [
+        0.4525,
+        0.64,
+        0.15,
+        0.1778
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [
+        [
+          [
+            0.17,
+            0.91
+          ],
+          [
+            0.2,
+            0.91
+          ],
+          [
+            0.23,
+            0.915
+          ]
+        ],
+        [
+          [
+            0.16,
+            0.8
+          ],
+          [
+            0.2,
+            0.79
+          ],
+          [
+            0.26,
+            0.81
+          ]
+        ]
+      ],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. R4.3 draft: route 1 ground squirrel; route 2 butterfly. User review required."
+    },
+    "RF-017-M": {
+      "assetId": "RF-017-M",
+      "status": "draft",
+      "sourceHash": "d2d9f3b97baeca2be212b1cee05f667476882acbe2185084e029f736272419e6",
+      "ecoHash": "626a4362ee75efe923afb60a5258ed47724b81199317ae7b276eb5869b38412c",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-017",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1478,
+        0.687
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4303
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.4254
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9565,
+        0.3447
+      ],
+      "waterfallRegion": [
+        0.3957,
+        0.379,
+        0.0783,
+        0.0782
+      ],
+      "waterRegion": [
+        0.487,
+        0.5086,
+        0.2348,
+        0.1443
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [
+        [
+          [
+            0.12,
+            0.9
+          ],
+          [
+            0.18,
+            0.91
+          ],
+          [
+            0.24,
+            0.92
+          ]
+        ],
+        [
+          [
+            0.12,
+            0.8
+          ],
+          [
+            0.18,
+            0.79
+          ],
+          [
+            0.23,
+            0.8
+          ]
+        ]
+      ],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. R4.3 draft: route 1 ground squirrel; route 2 butterfly. User review required."
+    },
+    "RF-018-D": {
+      "assetId": "RF-018-D",
+      "status": "draft",
+      "sourceHash": "302aeeb13eb85c921453ca7dab582a70ed0e9a672d74ede55ff1b5a5f00d17a8",
+      "ecoHash": "28459c09d4d5c6e472fba0cb1ec1e38667b996a128ee9b4e76f5cbf9d1033752",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-018",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": false,
+      "lanternAnchor": [
+        0.0875,
+        0.6533
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4933
+      ],
+      "windowAnchors": [],
+      "chimneyAnchor": [
+        0.8875,
+        0.3378
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4622,
+        0.05,
+        0.12
+      ],
+      "waterRegion": [
+        0.4475,
+        0.64,
+        0.155,
+        0.2044
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [
+        [
+          [
+            0.17,
+            0.91
+          ],
+          [
+            0.2,
+            0.92
+          ],
+          [
+            0.23,
+            0.915
+          ]
+        ],
+        [
+          [
+            0.16,
+            0.8
+          ],
+          [
+            0.2,
+            0.79
+          ],
+          [
+            0.26,
+            0.81
+          ]
+        ]
+      ],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain. Window glow withheld where unlit or uncertain. R4.3 draft: route 1 ground squirrel; route 2 butterfly. User review required."
+    },
+    "RF-018-M": {
+      "assetId": "RF-018-M",
+      "status": "draft",
+      "sourceHash": "c8fce878013c7340ca0d32003375d42bbd8b4154f8cdbaa55ac6aa7a0ff7d530",
+      "ecoHash": "b1b7c237c3f30e55e78714acc8ecd88a8e9a06f7b3a41fc965d9b446319e3284",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-018",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1435,
+        0.6626
+      ],
+      "cabinAnchor": [
+        0.8435,
+        0.4254
+      ],
+      "windowAnchors": [
+        [
+          0.8174,
+          0.4303
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3301
+      ],
+      "waterfallRegion": [
+        0.287,
+        0.401,
+        0.0739,
+        0.0782
+      ],
+      "waterRegion": [
+        0.4,
+        0.5281,
+        0.187,
+        0.1247
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Foreground stream not included in waterfall zone. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-019-D": {
+      "assetId": "RF-019-D",
+      "status": "draft",
+      "sourceHash": "ad80d21d6a27c2dfe4625268cf6b74682b67e75a6b25b19f8b6b5515ae9bf73c",
+      "ecoHash": "29e668642c747fa71a9b0ec38428a70750faa78986e8c7b03b3fe10ab6e3ca36",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-019",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4978
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.36,
+        0.4622,
+        0.0525,
+        0.1111
+      ],
+      "waterRegion": [
+        0.45,
+        0.64,
+        0.15,
+        0.1422
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-019-M": {
+      "assetId": "RF-019-M",
+      "status": "draft",
+      "sourceHash": "df0319278051932a655ee9f1b1e2e2944c660de8cdb438307b9083d24924788c",
+      "ecoHash": "214b4187730ae181b93620f0b0417acd9749788b00258629dfee1575bf292fb8",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-019",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6626
+      ],
+      "cabinAnchor": [
+        0.8435,
+        0.4279
+      ],
+      "windowAnchors": [
+        [
+          0.8174,
+          0.4303
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3325
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4156,
+        0.0652,
+        0.0758
+      ],
+      "waterRegion": [
+        0.4,
+        0.5281,
+        0.2304,
+        0.1491
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-020-D": {
+      "assetId": "RF-020-D",
+      "status": "draft",
+      "sourceHash": "db150e17ff597ef31aee796b43a82c5089296f31f317ed2a96eae440bd4eb0e4",
+      "ecoHash": "c3714dc3b9fdcd42200d18b303e410258f6a993d5157a38a1d18686a4742f235",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-020",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.085,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4978
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.4978
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4622,
+        0.05,
+        0.1156
+      ],
+      "waterRegion": [
+        0.445,
+        0.6444,
+        0.1575,
+        0.2
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-020-M": {
+      "assetId": "RF-020-M",
+      "status": "draft",
+      "sourceHash": "26decc7141cf8eeadb0089c1f2a1b8ef86e02e1c050998f20323b35450a2c492",
+      "ecoHash": "35b2948b0b23fad0e338d923213a32e0f02a52defbe41fd656c0197e3e87ef6d",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-020",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6944
+      ],
+      "cabinAnchor": [
+        0.8522,
+        0.4499
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.4572
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9391,
+        0.3496
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4401,
+        0.0696,
+        0.0709
+      ],
+      "waterRegion": [
+        0.4217,
+        0.5526,
+        0.2,
+        0.1491
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Foreground stream not included in waterfall zone. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-021-D": {
+      "assetId": "RF-021-D",
+      "status": "draft",
+      "sourceHash": "7504ff2c7a86658417d61b1f11b92be061e8f644794a5095bfbbcfd44592a7a7",
+      "ecoHash": "e60656a477be38b44619a57a00000026c291b129abb883a969b9d87e2a54128d",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-021",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": true,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1175,
+        0.6489
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5244
+      ],
+      "windowAnchors": [
+        [
+          0.795,
+          0.5289
+        ]
+      ],
+      "chimneyAnchor": [
+        0.875,
+        0.3644
+      ],
+      "waterfallRegion": [
+        0.26,
+        0.4711,
+        0.055,
+        0.12
+      ],
+      "waterRegion": [
+        0.4425,
+        0.6756,
+        0.1325,
+        0.1644
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Fixed animal artwork; wildlife remains disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-021-M": {
+      "assetId": "RF-021-M",
+      "status": "draft",
+      "sourceHash": "32651b2bf95940b830023260817a4753bfce83a03c930542558236c8d80ef6b7",
+      "ecoHash": "d4787d7ed8cd9a01a50dea22b49dd60d07187ace2917f57ee29ed14f06468668",
+      "size": [
+        941,
+        1671
+      ],
+      "scene": "RF-021",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": true,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6699
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4597
+      ],
+      "windowAnchors": [
+        [
+          0.8391,
+          0.467
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9174,
+        0.379
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4425,
+        0.0696,
+        0.0733
+      ],
+      "waterRegion": [
+        0.4304,
+        0.555,
+        0.2,
+        0.1394
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Fixed animal artwork; wildlife remains disabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-022-D": {
+      "assetId": "RF-022-D",
+      "status": "draft",
+      "sourceHash": "23f2b7344ac5ffd7515e3684ec8dd4ff222bc7609efbd09499aa1b2f06be590e",
+      "ecoHash": "d4b1140c51b143b8434431cba78b85ff8952cc1835b13232cfa94797f2902b9c",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-022",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6711
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4933
+      ],
+      "windowAnchors": [
+        [
+          0.8275,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8875,
+        0.3289
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4578,
+        0.05,
+        0.12
+      ],
+      "waterRegion": [
+        0.4475,
+        0.6444,
+        0.155,
+        0.2
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-022-M": {
+      "assetId": "RF-022-M",
+      "status": "draft",
+      "sourceHash": "8b98737a80638a23e980fed87b9bf23a773637f1c1509b166984c80a5aa6c3a4",
+      "ecoHash": "c228a95f75a635cc63400b6db902f411c80564216e368b6420a15759c5424580",
+      "size": [
+        941,
+        1671
+      ],
+      "scene": "RF-022",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8652,
+        0.4597
+      ],
+      "windowAnchors": [
+        [
+          0.8391,
+          0.467
+        ]
+      ],
+      "chimneyAnchor": [
+        0.913,
+        0.379
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4401,
+        0.0739,
+        0.0758
+      ],
+      "waterRegion": [
+        0.4304,
+        0.555,
+        0.2,
+        0.1467
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-023-D": {
+      "assetId": "RF-023-D",
+      "status": "draft",
+      "sourceHash": "6b738becf47a915ec994476dbd57430afde276cd86548462b3df46b2dc980f0d",
+      "ecoHash": "be42282cb59c086617f6cfd5043ba2048bbfb2e6d7f3fdb7426aaaf39ab74be7",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-023",
+      "weather": "thunderstorm",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6711
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4978
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4622,
+        0.0525,
+        0.1111
+      ],
+      "waterRegion": [
+        0.45,
+        0.6489,
+        0.15,
+        0.1956
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-023-M": {
+      "assetId": "RF-023-M",
+      "status": "draft",
+      "sourceHash": "653e1aab05db93f676238879452f90221b09e20dbbad81bb468f90a91d0a45a2",
+      "ecoHash": "65f441bdcf644951bb6a1219cb59950d5343b91bbe9ffa2c8230a2302444fc07",
+      "size": [
+        941,
+        1670
+      ],
+      "scene": "RF-023",
+      "weather": "thunderstorm",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8652,
+        0.4597
+      ],
+      "windowAnchors": [
+        [
+          0.8391,
+          0.4694
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3765
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.445,
+        0.0696,
+        0.0733
+      ],
+      "waterRegion": [
+        0.4217,
+        0.555,
+        0.2043,
+        0.1491
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-024-D": {
+      "assetId": "RF-024-D",
+      "status": "draft",
+      "sourceHash": "a52963b19a8d1c4f64aa5612c25315d30cdc438ad91bddfbc389cb58fd94041f",
+      "ecoHash": "b6bad310c7fc827a0629d3d61074fcf00c1db9d116e2a194fa8804b0762a7751",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-024",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.0875,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4978
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3156
+      ],
+      "waterfallRegion": [
+        0.3625,
+        0.4622,
+        0.05,
+        0.1111
+      ],
+      "waterRegion": [
+        0.4475,
+        0.6489,
+        0.1575,
+        0.2
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-024-M": {
+      "assetId": "RF-024-M",
+      "status": "draft",
+      "sourceHash": "1981be58126ad85c54aed59c1df568cb68db4259280e2ff602a3cc3823cd8b64",
+      "ecoHash": "d75cc4e633f4344d8cbc4c00100df3b7f29eef3f330e5c25a1bda5c32bf120ab",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-024",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6968
+      ],
+      "cabinAnchor": [
+        0.8652,
+        0.4645
+      ],
+      "windowAnchors": [
+        [
+          0.8435,
+          0.4694
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3814
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.445,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.413,
+        0.555,
+        0.2174,
+        0.1589
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Foreground stream not included in waterfall zone. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-025-D": {
+      "assetId": "RF-025-D",
+      "status": "draft",
+      "sourceHash": "91c9ed05ab6991e67b076cdcb557d061883d4cb893b0c694f41e8a8cb9c24fca",
+      "ecoHash": "81dbae56e55a2a9eb55a15b2e5bffe4737ab016f690cecb555afdb17a319b932",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-025",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.085,
+        0.6533
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4933
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8875,
+        0.3244
+      ],
+      "waterfallRegion": [
+        0.36,
+        0.4622,
+        0.0525,
+        0.12
+      ],
+      "waterRegion": [
+        0.45,
+        0.6533,
+        0.1525,
+        0.1733
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-025-M": {
+      "assetId": "RF-025-M",
+      "status": "draft",
+      "sourceHash": "cc313844a5bae5850d04e82e56faf14937195e309ab4fda6039306c6270b4e37",
+      "ecoHash": "8780f07988b7fd1d4ba6b64fde791a58cbe1495814afc7e56306b4bfb5ec45f1",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-025",
+      "weather": "clear",
+      "time": "dawn",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8565,
+        0.4572
+      ],
+      "windowAnchors": [
+        [
+          0.8261,
+          0.4621
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9261,
+        0.3594
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4425,
+        0.0696,
+        0.0709
+      ],
+      "waterRegion": [
+        0.413,
+        0.5501,
+        0.2174,
+        0.132
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-026-D": {
+      "assetId": "RF-026-D",
+      "status": "draft",
+      "sourceHash": "b983b7c11b0bae2773b03430951fe04c9f41e535762bd82dfbbf77526dd0a9e4",
+      "ecoHash": "1624e656101e0674b55a7063ccc89c7763fd0ade5f1ef2981e2d6034431c55e6",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-026",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.125,
+        0.6533
+      ],
+      "cabinAnchor": [
+        0.8575,
+        0.5422
+      ],
+      "windowAnchors": [
+        [
+          0.825,
+          0.5422
+        ]
+      ],
+      "chimneyAnchor": [
+        0.87,
+        0.35
+      ],
+      "waterfallRegion": [
+        0.275,
+        0.4711,
+        0.045,
+        0.12
+      ],
+      "waterRegion": [
+        0.3975,
+        0.6533,
+        0.1775,
+        0.1822
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-026-M": {
+      "assetId": "RF-026-M",
+      "status": "draft",
+      "sourceHash": "8681f4dbc32b37814902cba21598a2e162b7d9d54f199acc8a2d1f1bf12a7781",
+      "ecoHash": "0d02feba2936d4c0997016063c9d637db79d35448faf679aaad5fe2582db6767",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-026",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4572
+      ],
+      "windowAnchors": [
+        [
+          0.8261,
+          0.4621
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9261,
+        0.3594
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4401,
+        0.0739,
+        0.0758
+      ],
+      "waterRegion": [
+        0.413,
+        0.5526,
+        0.213,
+        0.132
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-027-D": {
+      "assetId": "RF-027-D",
+      "status": "draft",
+      "sourceHash": "10208e83048c24b88e011f5ffcda7979350ac1329b2b1fe6534420304f6ce639",
+      "ecoHash": "7fe30e9372e9d2a6c790725d1d40b24f57f32228968611debfd6132e098b4978",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-027",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.085,
+        0.6622
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4933
+      ],
+      "windowAnchors": [
+        [
+          0.8275,
+          0.4933
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8875,
+        0.3111
+      ],
+      "waterfallRegion": [
+        0.36,
+        0.4622,
+        0.05,
+        0.1111
+      ],
+      "waterRegion": [
+        0.45,
+        0.6444,
+        0.15,
+        0.1644
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-027-M": {
+      "assetId": "RF-027-M",
+      "status": "draft",
+      "sourceHash": "bd115b672d4966501499d024909c7dc15ff6023ead9eb70d6a0a607a0397d031",
+      "ecoHash": "66355dd5e7be55373f31a1d75f297465b5d533ec22b66bd2e2b1b9aea35acd22",
+      "size": [
+        941,
+        1671
+      ],
+      "scene": "RF-027",
+      "weather": "clear",
+      "time": "twilight",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4572
+      ],
+      "windowAnchors": [
+        [
+          0.8261,
+          0.4621
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9261,
+        0.3594
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4425,
+        0.0696,
+        0.0709
+      ],
+      "waterRegion": [
+        0.413,
+        0.5501,
+        0.213,
+        0.1369
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-028-D": {
+      "assetId": "RF-028-D",
+      "status": "draft",
+      "sourceHash": "85786c94dc163b7736d1e610ab5eb946ecdb075f6d53dffc45e6c7049689a3dc",
+      "ecoHash": "359f6792873d1756e8708e9b4aecc8b3de3e8c3556b389ee403f18953a8a269b",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-028",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.085,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8625,
+        0.4978
+      ],
+      "windowAnchors": [
+        [
+          0.83,
+          0.5022
+        ]
+      ],
+      "chimneyAnchor": [
+        0.89,
+        0.3156
+      ],
+      "waterfallRegion": [
+        0.365,
+        0.4622,
+        0.045,
+        0.1111
+      ],
+      "waterRegion": [
+        0.445,
+        0.6356,
+        0.1575,
+        0.2089
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-028-M": {
+      "assetId": "RF-028-M",
+      "status": "draft",
+      "sourceHash": "50cf410dc24267950f8b71a24300e2f8f39b4503a00344470433757b69e7cc24",
+      "ecoHash": "89b6c79a99f26df1f2a911b0c4b2d8f17777b9998236cf5fbaa26af89a5bd51c",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-028",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.7017
+      ],
+      "cabinAnchor": [
+        0.8652,
+        0.467
+      ],
+      "windowAnchors": [
+        [
+          0.8348,
+          0.4694
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3667
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4401,
+        0.0696,
+        0.0685
+      ],
+      "waterRegion": [
+        0.413,
+        0.5526,
+        0.2217,
+        0.132
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Foreground stream not included in waterfall zone. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-029-D": {
+      "assetId": "RF-029-D",
+      "status": "draft",
+      "sourceHash": "015dff8107f53dc51ed379820e5ec719341f9dd11d9556058f454fbee233a566",
+      "ecoHash": "c86cc7737f1ff6b1f38c7503aaf5748fe708f87036453364f9c72bb18fa4e892",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-029",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": false,
+      "lanternAnchor": [
+        0.12,
+        0.6489
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5333
+      ],
+      "windowAnchors": [],
+      "chimneyAnchor": [
+        0.88,
+        0.3689
+      ],
+      "waterfallRegion": [
+        0.27,
+        0.4711,
+        0.045,
+        0.12
+      ],
+      "waterRegion": [
+        0.4125,
+        0.6578,
+        0.16,
+        0.1822
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain. Window glow withheld where unlit or uncertain."
+    },
+    "RF-029-M": {
+      "assetId": "RF-029-M",
+      "status": "draft",
+      "sourceHash": "47d0096de1d1c78c6b6574cbaabb41dbe8528562ff9b9d11cd6325a01ad785ef",
+      "ecoHash": "70edf7a42ed41a860e9d83acf0eed1f74b7f8f699cf4695fbf98c0dacc841ecf",
+      "size": [
+        941,
+        1671
+      ],
+      "scene": "RF-029",
+      "weather": "overcast",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": false,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4597
+      ],
+      "windowAnchors": [],
+      "chimneyAnchor": [
+        0.9304,
+        0.3667
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.445,
+        0.0696,
+        0.0733
+      ],
+      "waterRegion": [
+        0.4261,
+        0.5648,
+        0.2043,
+        0.1394
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain. Window glow withheld where unlit or uncertain."
+    },
+    "RF-030-D": {
+      "assetId": "RF-030-D",
+      "status": "draft",
+      "sourceHash": "950a7a28826e6ff70fef27703b6f1d8fb2c0a78a8850f7399db476666226d00c",
+      "ecoHash": "1fc5c8964bec2e8be60dfa6fc3f865cd9003eddac4014de77a0da0f11cb794aa",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-030",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.125,
+        0.6533
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.805,
+          0.5289
+        ]
+      ],
+      "chimneyAnchor": [
+        0.885,
+        0.3689
+      ],
+      "waterfallRegion": [
+        0.275,
+        0.4667,
+        0.0475,
+        0.1244
+      ],
+      "waterRegion": [
+        0.4125,
+        0.6756,
+        0.1575,
+        0.1867
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-030-M": {
+      "assetId": "RF-030-M",
+      "status": "draft",
+      "sourceHash": "52517eec3db984cbcb7b96f33056f881dc7b8a65c4bd6df0f511d78b45b1757b",
+      "ecoHash": "e4974c6f7d19cce7f2502d591578ed7b4dedbcc2b0c90f81070ddf871a471203",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-030",
+      "weather": "fog",
+      "time": "day",
+      "bakedWeather": false,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4597
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.4694
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9261,
+        0.3692
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4474,
+        0.0696,
+        0.066
+      ],
+      "waterRegion": [
+        0.4217,
+        0.5623,
+        0.2043,
+        0.1467
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-031-D": {
+      "assetId": "RF-031-D",
+      "status": "draft",
+      "sourceHash": "59dd12ae72a3196ffa73b744217ff0e49a29e7dbbcafd74c2ee05644dff0f192",
+      "ecoHash": "3625374a89ff72a83ab90a846775428a4010501106268865750d3bdddf5d703d",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-031",
+      "weather": "rain",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1225,
+        0.6622
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.8,
+          0.5333
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8775,
+        0.3689
+      ],
+      "waterfallRegion": [
+        0.27,
+        0.4667,
+        0.045,
+        0.1244
+      ],
+      "waterRegion": [
+        0.415,
+        0.6533,
+        0.1625,
+        0.1778
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-031-M": {
+      "assetId": "RF-031-M",
+      "status": "draft",
+      "sourceHash": "a90c0de369a2ce46795aa9a04c2fe192b73a3e612a1f3ac63904f23725079fdf",
+      "ecoHash": "c2c14e10d6cfc4d6df4467ee4f3dadf255a3be1523eff7ec029cba2fd6ac6a8a",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-031",
+      "weather": "rain",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6724
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4621
+      ],
+      "windowAnchors": [
+        [
+          0.8261,
+          0.4719
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9304,
+        0.3692
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.4474,
+        0.0696,
+        0.0685
+      ],
+      "waterRegion": [
+        0.413,
+        0.5623,
+        0.213,
+        0.1467
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-032-D": {
+      "assetId": "RF-032-D",
+      "status": "draft",
+      "sourceHash": "5a6179d5b820ec3b069f6139a89182bf328433fcb2b35026aaafe83074cff846",
+      "ecoHash": "506bf7cd2c0b886aaa0ef6148bad87ea839667a15ce00071d41dc8cf1789da7c",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-032",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.12,
+        0.6667
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5333
+      ],
+      "windowAnchors": [
+        [
+          0.8,
+          0.5378
+        ]
+      ],
+      "chimneyAnchor": [
+        0.88,
+        0.36
+      ],
+      "waterfallRegion": [
+        0.2725,
+        0.4667,
+        0.0425,
+        0.12
+      ],
+      "waterRegion": [
+        0.4025,
+        0.6533,
+        0.1725,
+        0.2089
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-032-M": {
+      "assetId": "RF-032-M",
+      "status": "draft",
+      "sourceHash": "2fb2f38a570d22977032f65a0f37a64decedb32b197f43e999852110422d1434",
+      "ecoHash": "0083437e984082cb07f6644f051ae1a276fd701537d1a79b0a72f1536efd57b1",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-032",
+      "weather": "rain",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6675
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4621
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.4694
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9348,
+        0.3692
+      ],
+      "waterfallRegion": [
+        0.3,
+        0.445,
+        0.0696,
+        0.0733
+      ],
+      "waterRegion": [
+        0.413,
+        0.5599,
+        0.2174,
+        0.1491
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-033-D": {
+      "assetId": "RF-033-D",
+      "status": "draft",
+      "sourceHash": "b5deec3b378b93f9b63bb457eb6deec7448c22c1a3989879d216e1812d0e2e04",
+      "ecoHash": "0b40c110bda8158b6d392ac15ae16b6218ed5538312779c9ba149de16a3d32e4",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-033",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.12,
+        0.6578
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5289
+      ],
+      "windowAnchors": [
+        [
+          0.8,
+          0.5378
+        ]
+      ],
+      "chimneyAnchor": [
+        0.88,
+        0.3733
+      ],
+      "waterfallRegion": [
+        0.27,
+        0.4711,
+        0.045,
+        0.1244
+      ],
+      "waterRegion": [
+        0.4175,
+        0.6578,
+        0.155,
+        0.1956
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-033-M": {
+      "assetId": "RF-033-M",
+      "status": "draft",
+      "sourceHash": "6b88369919a9f7b0e726ed86090afbd51f2a999ae31e0b7f57330df161d31f86",
+      "ecoHash": "f0af4e1f3a5dfcf5419592300e7b2f7fb34dc959ec076e21812201a99da36d44",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-033",
+      "weather": "clear",
+      "time": "night",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": true,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6748
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.467
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.467
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9304,
+        0.3741
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4425,
+        0.0696,
+        0.0709
+      ],
+      "waterRegion": [
+        0.4174,
+        0.5526,
+        0.213,
+        0.1394
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts."
+    },
+    "RF-034-D": {
+      "assetId": "RF-034-D",
+      "status": "draft",
+      "sourceHash": "f11917c04838654483de538e5d2b80a5c086dd9d37e5589b125cb50896238d76",
+      "ecoHash": "31dbba66e31b4a5fea9aae8fbc78b3461286fb6ab61472a7f193fb0b070d995b",
+      "size": [
+        1672,
+        941
+      ],
+      "scene": "RF-034",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.125,
+        0.6578
+      ],
+      "cabinAnchor": [
+        0.8325,
+        0.5378
+      ],
+      "windowAnchors": [
+        [
+          0.805,
+          0.5422
+        ]
+      ],
+      "chimneyAnchor": [
+        0.8725,
+        0.3778
+      ],
+      "waterfallRegion": [
+        0.275,
+        0.4711,
+        0.045,
+        0.1156
+      ],
+      "waterRegion": [
+        0.4175,
+        0.6622,
+        0.165,
+        0.1778
+      ],
+      "skyRegion": [
+        0.3,
+        0.03,
+        0.48,
+        0.2
+      ],
+      "fogRegions": [
+        [
+          0.24,
+          0.33,
+          0.58,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    },
+    "RF-034-M": {
+      "assetId": "RF-034-M",
+      "status": "draft",
+      "sourceHash": "e4906f9fc85f84c691ac15811251b4d8b07625af013db6d5e111d5720c8ac946",
+      "ecoHash": "586200e250c0fb18095c869e7819980217437cc7d235ef84441a793b2144abbd",
+      "size": [
+        941,
+        1672
+      ],
+      "scene": "RF-034",
+      "weather": "clear",
+      "time": "day",
+      "bakedWeather": true,
+      "fixedAnimals": false,
+      "lanternLit": false,
+      "windowLit": true,
+      "lanternAnchor": [
+        0.1391,
+        0.6504
+      ],
+      "cabinAnchor": [
+        0.8609,
+        0.4645
+      ],
+      "windowAnchors": [
+        [
+          0.8304,
+          0.4719
+        ]
+      ],
+      "chimneyAnchor": [
+        0.9304,
+        0.3594
+      ],
+      "waterfallRegion": [
+        0.2957,
+        0.4425,
+        0.0739,
+        0.0733
+      ],
+      "waterRegion": [
+        0.4217,
+        0.5526,
+        0.2087,
+        0.1345
+      ],
+      "skyRegion": [
+        0.32,
+        0.03,
+        0.55,
+        0.22
+      ],
+      "fogRegions": [
+        [
+          0.3,
+          0.34,
+          0.56,
+          0.1
+        ]
+      ],
+      "animalPaths": [],
+      "subtitleSafeRegion": [
+        0.12,
+        0.35,
+        0.76,
+        0.38
+      ],
+      "notes": "R4.1 per-image visual calibration from matching R4 asset contact sheet; conservative rectangular water / waterfall zones, single representative window. User approval pending. Sky/fog retain R4 drafts; no wildlife path enabled. Primary marks visually estimated; inspect at full size before approving. Secondary sky/fog/subtitle are inherited drafts. Lantern glow withheld where unlit or uncertain."
+    }
+  },
+  "calibration": "R4.1 visual estimate; primary anchors independently reviewed; draft until user approval"
+}

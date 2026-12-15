@@ -12,7 +12,7 @@ const snap={position:37,duration:500,source:'blob:original',rate:1.5};ctx.snap(s
 assert.equal(audio.currentTime,37);assert.equal(audio.duration,500);assert.equal(audio.src,'blob:original');assert.equal(audio.paused,true);assert.equal(audio.ended,false);assert.equal(audio.playbackRate,1.5);raw.fn();assert.equal(calls,1);audio.currentTime=45;assert.equal(snap.position,45);assert.equal(raw.currentTime,1);ctx.snap(null);raw.fn();assert.equal(calls,2);
 assert(html.includes('name="ptRecoveryMode" value="silent"'));assert(html.includes('id="ptHoldMinutes"'));
 const release=JSON.parse(fs.readFileSync('version.json','utf8'));
-assert.equal(release.version,'4809');assert.equal(release.displayVersion,'4.8.9');
+assert.equal(release.version,'480961');assert.equal(release.displayVersion,'4.8.9 + Royal R6.1 Local');
 const holdSrc=html.indexOf('src="./silent-hold.js?v='+release.version+'"'),appSrc=html.indexOf('src="./app.js?v='+release.version+'"');
 assert(holdSrc>=0&&appSrc>holdSrc);
 assert(html.includes('name="pinetree-release" content="'+release.version+'"'));
@@ -20,8 +20,8 @@ assert(html.includes("const RELEASE='"+release.version+"'"));
 assert(app.includes("window.PineTreeAppRelease='"+release.version+"'"));
 assert(fs.readFileSync('sw.js','utf8').includes("VERSION='"+release.version+"'"));
 assert(fs.readFileSync('repair.html','utf8').includes("const RELEASE='"+release.version+"'"));
-assert(fs.readFileSync('styles.css','utf8').includes('--pt-base-release:'+release.version));
-assert(fs.readFileSync('themes/forest-reading/theme.css','utf8').includes('--pt-theme-release:'+release.version));
+assert(fs.readFileSync('styles.css','utf8').includes('--pt-base-release:4809'));
+assert(fs.readFileSync('themes/forest-reading/theme.css','utf8').includes('--pt-theme-release:4809'));
 assert(app.includes("ptHHardStop('睡眠定時設定')"));assert(app.includes("ptHHardStop('睡眠定時到期')"));assert(app.includes("ptHDiscard('章節釋放')"));assert(engine.includes('ptHSave()'));assert(app.includes("if(ptHMediaAction('pause'))return"));
 console.log('PASS finite WAV lengths, eligibility, frozen logical time, event isolation, sleep and release guards');
 

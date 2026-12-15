@@ -1,0 +1,2 @@
+/* R6.1 only: keep legacy weather UI separate; no change to any other theme. */
+body[data-ui-theme="royal-forest"] .r61-legacy-weather{display:none!important}

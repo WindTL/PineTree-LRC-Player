@@ -1,0 +1,38 @@
+[
+  {
+    "name": "squirrel",
+    "source": "royal-forest/optimized/RF-021-M.webp",
+    "sourceSha256": "32651b2bf95940b830023260817a4753bfce83a03c930542558236c8d80ef6b7",
+    "crop": [
+      335,
+      1280,
+      440,
+      1395
+    ],
+    "method": "manual silhouette alpha mask, source RGB unchanged",
+    "sha256": "18bbccd41be33b35ee5e7b38c3aa13ce56d60a32774261f3c7d49998bf5e754e",
+    "size": [
+      94,
+      99
+    ],
+    "rights": "user-supplied project artwork; internal project reuse only; no third-party asset imported; original rights not independently verified"
+  },
+  {
+    "name": "butterfly",
+    "source": "royal-forest/optimized/RF-021-M.webp",
+    "sourceSha256": "32651b2bf95940b830023260817a4753bfce83a03c930542558236c8d80ef6b7",
+    "crop": [
+      175,
+      1350,
+      255,
+      1435
+    ],
+    "method": "manual silhouette alpha mask, source RGB unchanged",
+    "sha256": "10854b0924886f68b49c51a2239ff3dfc2450a9e5b2aed7174d6528099e87415",
+    "size": [
+      71,
+      63
+    ],
+    "rights": "user-supplied project artwork; internal project reuse only; no third-party asset imported; original rights not independently verified"
+  }
+]
