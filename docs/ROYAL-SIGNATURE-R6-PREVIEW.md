@@ -1,8 +1,8 @@
 # Royal Signature R6.0 visual preview
 
-This draft branch is scoped to Royal Forest. The existing climate scene manifest, 68 source artworks and optimized/Eco variants, playback handlers, media session, library storage and iCloud code are not changed. The 4.8.9 shell release identifier is bumped for verified PWA caching.
+Independent Royal-only visual branch. Existing climate scene manifest, 68 source artworks and optimized/Eco variants, playback handlers, media session, library storage and iCloud logic are unchanged. Shell release 480962 updates verified caching.
 
-- Wide desktop layout; mobile touch target sizing; gold/emerald controls and a compact speed panel.
-- Existing `riLight` select and presets drive the original/balanced/reading/night/eco background presentation. The filters are lightweight global CSS approximations, not selective HDR tone mapping. Existing smart subtitle sampling remains active.
-- Embedded SVG emblems are provisional vector interpretations, not the approved raster masters. Full raster art integration and visual/device regression remain outstanding.
-- No merge or Pages publication before review. Verify normal and immersive modes, mobile layout, theme switching, playback state, auto-next, lockscreen/headset, iCloud, and offline update.
+- Wide desktop layout, mobile touch targets, luminous approved Royal raster medallions (RF-ICON-001–004), live compact speed control inspired by RF-ICON-005 and RF-ICON-006 theme-card preview.
+- Twenty-one WebP derivatives: 19 medallions plus theme-card and speed-reference. The latter is a visual reference, not a static substitute for working speed controls. Transparent boundaries are automatically isolated; some details require visual QA.
+- Existing riLight select/presets drive original, balanced, reading, night and eco. CSS brightness/saturation/contrast plus scene overlay approximate the approved mockups; selective per-scene HDR tone mapping is not implemented. Existing smart subtitle sampling stays active.
+- No merge or Pages publish before review. Verify desktop/iPhone normal and immersive layout, other themes, lockscreen, auto-next, headset, iCloud, offline cache refresh. No claim of completed browser or device regression.

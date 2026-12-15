@@ -86,3 +86,32 @@ body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:clamp(64px,19vw,8
 body[data-ui-theme="royal-forest"] :is(.speed-settings,.im-speed){max-width:100%!important;min-width:0!important}
 }
 @media(prefers-reduced-motion:reduce){body[data-ui-theme="royal-forest"] .rf-background .rf-living-canvas{display:none!important}}
+
+/* RF-ICON-001–004 selected raster artwork. RF-ICON-005 live speed control; RF-ICON-006 theme card. */
+body[data-ui-theme="royal-forest"],.theme-preset.rf-preset{
+--rfs-ahead:url("./signature-assets/ahead.webp");
+--rfs-back:url("./signature-assets/back.webp");
+--rfs-chapters:url("./signature-assets/chapters.webp");
+--rfs-climate:url("./signature-assets/climate.webp");
+--rfs-cloud:url("./signature-assets/cloud.webp");
+--rfs-compass:url("./signature-assets/compass.webp");
+--rfs-crest:url("./signature-assets/crest.webp");
+--rfs-crown:url("./signature-assets/crown.webp");
+--rfs-eco:url("./signature-assets/eco.webp");
+--rfs-landscape:url("./signature-assets/landscape.webp");
+--rfs-library:url("./signature-assets/library.webp");
+--rfs-light:url("./signature-assets/light.webp");
+--rfs-more:url("./signature-assets/more.webp");
+--rfs-next:url("./signature-assets/next.webp");
+--rfs-pause:url("./signature-assets/pause.webp");
+--rfs-play:url("./signature-assets/play.webp");
+--rfs-prev:url("./signature-assets/prev.webp");
+--rfs-settings:url("./signature-assets/settings.webp");
+--rfs-sound:url("./signature-assets/sound.webp");
+}
+.theme-preset.rf-preset{position:relative;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:7px}
+.theme-preset.rf-preset::after{content:"";display:block;flex:0 0 100%;width:100%;aspect-ratio:3/2;background:url("./signature-assets/theme-card.webp") center/contain no-repeat;border-radius:8px;pointer-events:none}
+body[data-ui-theme="royal-forest"] :is(.speed-settings,.im-speed) label::before{content:""!important;display:inline-block!important;flex:0 0 27px;width:27px;height:27px;background:var(--rfs-crown) center/contain no-repeat!important;position:static!important}
+body[data-ui-theme="royal-forest"] .im-speed-icon{display:none!important}
+body[data-ui-theme="royal-forest"] :is(.speed-settings,.im-speed) :is(input[type="range"])::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#b0f4ac,#25984a 45%,#0a4027 80%);border:2px solid #e1bd64}
+body[data-ui-theme="royal-forest"] :is(.speed-settings,.im-speed) :is(input[type="range"])::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#b0f4ac,#25984a 45%,#0a4027 80%);border:2px solid #e1bd64}
