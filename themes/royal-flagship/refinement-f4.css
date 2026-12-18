@@ -1,0 +1,121 @@
+/* RC F4: presentation only, Royal theme scoped. No transport handlers. */
+body[data-ui-theme="royal-forest"]{--f4-gold:#e9ce96;--f4-text:#f5f1df;--f4-muted:#c8d4c7;--f4-edge:#cdb47b54;--f4-surface:#0a211ae8;color:var(--f4-text)}
+body[data-ui-theme="royal-forest"] :is(.app-shell,.im-screen){max-width:none!important;width:100%;box-sizing:border-box;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));}
+body[data-ui-theme="royal-forest"] .topbar{background:#071b15c9!important;border:1px solid var(--f4-edge)!important;border-radius:16px;box-shadow:none!important;padding:10px 16px;gap:10px}
+body[data-ui-theme="royal-forest"] .layout{max-width:none!important;grid-template-columns:clamp(240px,20vw,350px) minmax(0,1fr);gap:18px}
+body[data-ui-theme="royal-forest"] :is(#readerPanel,#libraryPanel){min-width:0;background:#091e17b8!important;border:1px solid var(--f4-edge)!important;border-radius:20px!important;box-shadow:none!important}
+body[data-ui-theme="royal-forest"] #readerPanel{background:linear-gradient(180deg,#081c16bb,#081c1655 52%,#081c16c9)!important}
+body[data-ui-theme="royal-forest"] :is(#lyricsWindow,.im-lyrics){background:#061a14b8!important;border:1px solid #dfc58c26!important;border-radius:16px!important;box-shadow:none!important;color:var(--f4-text);text-shadow:0 2px 5px #000}
+body[data-ui-theme="royal-forest"] :is(.player-bottom,.im-transport-card){background:#0b251bd9!important;border:1px solid var(--f4-edge)!important;box-shadow:none!important;border-radius:18px!important;backdrop-filter:none!important;}
+body[data-ui-theme="royal-forest"] :is(.im-transport-card,.im-lyrics)::before,body[data-ui-theme="royal-forest"] :is(.im-transport-card,.im-lyrics)::after{display:none!important}
+body[data-ui-theme="royal-forest"] :is(.playbar,.im-transport-card){gap:12px;align-items:center;}
+body[data-ui-theme="royal-forest"] :is(.transport,.im-transport){display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,22px);min-width:0}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#backBtn#backBtn,#aheadBtn#aheadBtn,#imPrev#imPrev,#imNext#imNext,#imBack#imBack,#imAhead#imAhead){background-color:transparent!important;background-image:var(--rf-icon)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;border:0!important;border-radius:12px!important;box-shadow:none!important;opacity:1!important;filter:none!important;min-width:44px;min-height:44px;transform:none!important;}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] #backBtn{--rf-icon:url('./icons/back.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] #aheadBtn{--rf-icon:url('./icons/ahead.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#backBtn,#aheadBtn)>*{opacity:0!important}
+body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:82px!important;height:82px!important;flex:0 0 82px!important}
+body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:52px!important;height:52px!important;flex:0 0 52px!important}
+body[data-ui-theme="royal-forest"] :is(button,input,select,a):focus-visible{outline:2px solid #f8dda0!important;outline-offset:3px}
+body[data-ui-theme="royal-forest"] :is(.time-line,.im-progress-labels){font-variant-numeric:tabular-nums;color:var(--f4-text);font-weight:650}
+body[data-ui-theme="royal-forest"] :is(#seekBar,#imSeek){accent-color:var(--f4-gold);min-height:24px;touch-action:pan-y}
+body[data-ui-theme="royal-forest"] :is(.speed-settings,.im-speed){min-width:0;background:#0a241a!important;border:1px solid var(--f4-edge)!important;border-radius:12px!important;box-shadow:none!important;padding:8px 12px!important}
+body[data-ui-theme="royal-forest"] :is(#speedRange,#imSpeed){accent-color:var(--f4-gold)}
+body[data-ui-theme="royal-forest"] .im-screen{padding-block:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom));}
+body[data-ui-theme="royal-forest"] .im-main{width:100%;gap:10px;min-width:0;}
+body[data-ui-theme="royal-forest"] .im-audio{width:min(1280px,100%);margin-inline:auto;min-width:0}
+body[data-ui-theme="royal-forest"] .im-lyrics{max-width:min(1440px,100%)!important;min-height:170px;flex:1}
+body[data-ui-theme="royal-forest"] .im-heading h1{font-size:clamp(28px,3vw,56px);letter-spacing:.12em;text-shadow:0 2px 10px #000}
+body[data-ui-theme="royal-forest"] :is(.top-action,.im-glass,.tiny-action,.mobile-tab){min-height:44px;box-sizing:border-box}
+body[data-ui-theme="royal-forest"] #themeDialog{width:min(650px,100%);max-width:100%;background:#0b211a!important;color:var(--f4-text);border-color:var(--f4-edge);}
+body[data-ui-theme="royal-forest"] #rg-settings{border:0!important;background:none!important;box-shadow:none!important;padding:8px 0!important;gap:12px}
+body[data-ui-theme="royal-forest"] #rg-settings .rg-section{border:1px solid #cdb47b35;border-radius:12px;padding:12px;background:#112c23;min-width:0}
+body[data-ui-theme="royal-forest"] #rg-settings #rf-flagship{background:none;border:0;padding:0;display:grid;gap:10px}
+body[data-ui-theme="royal-forest"] #rg-settings :is(button,select){min-height:44px}
+body[data-ui-theme="royal-forest"] #rg-settings .rg-field{min-height:38px;gap:8px}
+body[data-ui-theme="royal-forest"] #rg-settings .rg-field select{max-width:60%;min-width:0}
+body[data-ui-theme="royal-forest"] #rg-settings .rg-card{box-shadow:none!important;border-radius:12px}
+body[data-ui-theme="royal-forest"] .f4-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;min-width:0}
+.f4-quick,.f4-index,.f4-status{display:none}
+body[data-ui-theme="royal-forest"] .f4-quick button,body[data-ui-theme="royal-forest"] .f4-index button{border:1px solid #cdb47b55;border-radius:10px;background:#132e24;color:#f1dbab;font:inherit;font-size:12px;min-height:44px;padding:6px 10px;cursor:pointer}
+body[data-ui-theme="royal-forest"] .f4-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body[data-ui-theme="royal-forest"] .f4-status{display:block;color:var(--f4-muted);font-size:12px;line-height:1.6}
+body[data-ui-theme="royal-forest"] #themeDialog .dialog-head{position:sticky;top:0;z-index:5;background:#0b211a;padding-block:10px}
+body[data-ui-theme="royal-forest"] #themeDialog .dialog-inner{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:720px){
+body[data-ui-theme="royal-forest"] :is(.app-shell,.im-screen){padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+body[data-ui-theme="royal-forest"] .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+body[data-ui-theme="royal-forest"] .topbar{padding:6px 8px;gap:6px}
+body[data-ui-theme="royal-forest"] .header-actions{flex-wrap:wrap;gap:4px}
+body[data-ui-theme="royal-forest"] .im-transport-card{padding:8px!important}
+body[data-ui-theme="royal-forest"] :is(.transport,.im-transport){gap:8px}
+body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:68px!important;height:68px!important;flex-basis:68px!important}
+body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
+body[data-ui-theme="royal-forest"] .im-lyrics{min-height:150px}
+body[data-ui-theme="royal-forest"] .f4-quick{gap:4px;margin:4px 0}
+body[data-ui-theme="royal-forest"] .f4-quick button{font-size:11px;padding:4px 7px;min-height:44px}
+body[data-ui-theme="royal-forest"] #themeDialog{width:100%;max-height:100dvh}
+}
+@media(max-height:500px) and (orientation:landscape){body[data-ui-theme="royal-forest"] .im-main{overflow-y:auto}body[data-ui-theme="royal-forest"] .im-heading h1{font-size:25px}body[data-ui-theme="royal-forest"] .im-lyrics{min-height:130px}body[data-ui-theme="royal-forest"] .im-footer{flex-wrap:wrap}}
+/* Second pass: reserve reading space on compact portrait screens. Keep native controls and scroll access. */
+body[data-ui-theme="royal-forest"] .im-speed{background:#0a241a!important;border:1px solid var(--f4-edge)!important;box-shadow:none!important}
+body[data-ui-theme="royal-forest"] .im-lyrics .im-lyric.active{color:#fff4d6!important;text-shadow:0 2px 5px #000!important}
+body[data-ui-theme="royal-forest"] .f4-quick button:hover,body[data-ui-theme="royal-forest"] .f4-index button:hover{background:#234437}
+@media(max-width:720px){
+body[data-ui-theme="royal-forest"] .app-shell{height:100dvh;min-height:0;gap:6px;padding-bottom:max(6px,env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
+body[data-ui-theme="royal-forest"] #readerPanel{padding:8px!important;gap:0;overflow-y:auto}
+body[data-ui-theme="royal-forest"] .now-playing{min-height:0!important;margin-bottom:4px!important;padding-block:4px!important}
+body[data-ui-theme="royal-forest"] .now-playing-actions{gap:4px!important}
+body[data-ui-theme="royal-forest"] .lyrics-toolbar{padding-top:4px;margin-bottom:5px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;}
+body[data-ui-theme="royal-forest"] .lyrics-heading{flex:none}
+body[data-ui-theme="royal-forest"] .lyrics-tools{display:flex;flex:none;flex-wrap:nowrap;gap:3px}
+body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:130px;flex:1 0 130px;padding-inline:8px}
+body[data-ui-theme="royal-forest"] .player-bottom{padding:5px!important;}
+body[data-ui-theme="royal-forest"] .listen-extras{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:4px;padding:1px 0 4px;scrollbar-width:thin}
+body[data-ui-theme="royal-forest"] .listen-extras>*{flex:none}
+body[data-ui-theme="royal-forest"] .listen-extras>.tiny-action{min-height:36px;padding:3px 7px}
+body[data-ui-theme="royal-forest"] .playbar{padding:5px!important;gap:4px!important;min-height:0!important}
+body[data-ui-theme="royal-forest"] .speed-settings{padding:4px 8px!important;gap:2px!important}
+body[data-ui-theme="royal-forest"] .forest-speed-presets{gap:2px!important}
+body[data-ui-theme="royal-forest"] .sync-live-indicator{margin-block:3px!important;padding:3px 6px!important;font-size:10px!important}
+body[data-ui-theme="royal-forest"] .storage-hint{font-size:10px!important;margin:1px!important}
+body[data-ui-theme="royal-forest"] .header-actions :is(#quickResume,#cloudOpen,#themeOpen,#bookManagerOpen){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px!important;padding:4px!important;width:44px;min-width:44px;height:44px;font-size:10px}
+body[data-ui-theme="royal-forest"] .header-actions :is(#quickResume,#cloudOpen,#themeOpen,#bookManagerOpen)>span:not(.rf-f2-glyph){display:none!important}
+body[data-ui-theme="royal-forest"] .header-actions :is(#quickResume,#cloudOpen,#themeOpen,#bookManagerOpen)::after{display:block;font-size:10px;line-height:1.2;color:#f5e5ba;white-space:nowrap}
+body[data-ui-theme="royal-forest"] #quickResume::after{content:'續聽'}body[data-ui-theme="royal-forest"] #cloudOpen::after{content:'同步'}body[data-ui-theme="royal-forest"] #themeOpen::after{content:'外觀'}body[data-ui-theme="royal-forest"] #bookManagerOpen::after{content:'書庫'}
+body[data-ui-theme="royal-forest"] .im-heading h1{font-size:30px}
+body[data-ui-theme="royal-forest"] .im-footer{gap:4px!important}
+body[data-ui-theme="royal-forest"] .im-footer .im-glass{font-size:11px;padding:4px 8px!important}
+}
+@media(max-height:500px) and (orientation:landscape){body[data-ui-theme="royal-forest"] .app-shell{height:auto;min-height:100dvh}body[data-ui-theme="royal-forest"] #readerPanel{overflow-y:auto;min-height:520px}body[data-ui-theme="royal-forest"] .im-audio{width:100%}body[data-ui-theme="royal-forest"] .im-main{scroll-padding:8px} }
+/* Constrain the grid track after viewport rotation/resizing; do not let old lyric padding grow the shell. */
+body[data-ui-theme="royal-forest"] .layout{grid-template-rows:minmax(0,1fr)}
+body[data-ui-theme="royal-forest"] :is(#readerPanel,#libraryPanel){min-height:0}
+@media(min-width:721px) and (min-height:501px){body[data-ui-theme="royal-forest"] #lyricsWindow{flex:1 1 0;min-height:100px}body[data-ui-theme="royal-forest"] #readerPanel{overflow-y:auto}}
+@media(max-height:500px) and (orientation:landscape){
+body[data-ui-theme="royal-forest"] .im-screen{padding-block:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom));gap:4px}
+body[data-ui-theme="royal-forest"] .im-topbar{min-height:44px!important}
+body[data-ui-theme="royal-forest"] .im-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:4px 10px;overflow-y:auto}
+body[data-ui-theme="royal-forest"] .im-heading{grid-column:1/-1;padding:0!important;margin:0!important}
+body[data-ui-theme="royal-forest"] .im-heading :is(.im-eyebrow,h1,.im-eng){display:none!important}
+body[data-ui-theme="royal-forest"] .im-chapter{padding:2px!important;margin:0!important}
+body[data-ui-theme="royal-forest"] .im-chapter :is(p,h2){margin:0!important;font-size:13px!important;line-height:1.2}
+body[data-ui-theme="royal-forest"] .im-audio{grid-column:1;min-width:0;width:100%}
+body[data-ui-theme="royal-forest"] .im-lyrics{grid-column:2;align-self:stretch;min-height:130px;max-width:100%!important;padding:8px!important;overflow:auto;justify-content:center}
+body[data-ui-theme="royal-forest"] .im-transport-card{display:flex!important;flex-direction:column;gap:4px!important;padding:4px!important;min-height:0!important}
+body[data-ui-theme="royal-forest"] .im-transport{gap:6px!important}
+body[data-ui-theme="royal-forest"] #imPlay{width:52px!important;height:52px!important;flex-basis:52px!important}
+body[data-ui-theme="royal-forest"] :is(#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
+body[data-ui-theme="royal-forest"] .im-speed{width:100%;padding:3px 6px!important;gap:0!important}
+body[data-ui-theme="royal-forest"] .im-speed>label{font-size:11px!important}
+body[data-ui-theme="royal-forest"] .im-speed-presets{display:none}
+body[data-ui-theme="royal-forest"] .im-audio .f4-quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;margin:2px 0;gap:4px}
+body[data-ui-theme="royal-forest"] .im-audio .f4-quick button{flex:none;font-size:10px;padding:3px 5px}
+body[data-ui-theme="royal-forest"] .im-footer{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start;gap:4px!important}
+body[data-ui-theme="royal-forest"] .im-footer button{flex:none;min-height:44px;white-space:nowrap}
+}
+/* Internal spacers preserve centered first/last LRC lines without making a resized
+   flex item inherit the previous viewport's giant vertical padding. */
+body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line){padding-block:0!important;box-sizing:border-box}
+body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::before,body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::after{content:'';display:block;pointer-events:none;height:var(--lyrics-pad-start,24px)}
+body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::after{height:var(--lyrics-pad-end,24px)}

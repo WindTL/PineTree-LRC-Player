@@ -1,0 +1,1472 @@
+{
+  "schema": "royal-guardian-release-candidate-v1",
+  "status": "candidate",
+  "default_cycle_ms": 1800,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "versions": {
+    "A": "T4.3 HD",
+    "B": "T3",
+    "C": "T2",
+    "D": "T1"
+  },
+  "items": [
+    {
+      "code": "A-SP",
+      "name": "皇家四季神鹿",
+      "season": "春",
+      "version": "T4.3 HD",
+      "source_archive": "Royal-Guardian-A-T4.3-HD-Original-Proportion-Lock.zip",
+      "master": "RF-G-A-SP-V1-T4.3-HD-SPRITE16-MASTER.png",
+      "master_sha256": "b96ce0e34c4269b593a82b51c914299aa6236818c012063771d1b6b601e30725",
+      "master_match": true,
+      "production": "assets/RF-G-A-SP-V1-T4.3-HD-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "0046ecb535d94f429cb376d443809cfe47bb4c605b65b8677cbc5f8ed0dee0d9",
+      "production_bytes": 438766,
+      "web": "assets/RF-G-A-SP-V1-T4.3-HD-SPRITE16-WEB.webp",
+      "web_sha256": "c1cc738ce9f76d023c976f13edad15714cb993445182ebaa0ae6158eca954f25",
+      "web_bytes": 1659958,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 56,
+        "union": [
+          275,
+          56,
+          743,
+          582
+        ],
+        "seam": 4.7757,
+        "max_internal": 7.0706
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 14,
+        "union": [
+          67,
+          14,
+          185,
+          146
+        ],
+        "seam": 3.6049,
+        "max_internal": 5.9308
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 28,
+        "union": [
+          137,
+          28,
+          371,
+          291
+        ],
+        "seam": 4.3964,
+        "max_internal": 6.7692
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "A-SU",
+      "name": "皇家四季神鹿",
+      "season": "夏",
+      "version": "T4.3 HD",
+      "source_archive": "Royal-Guardian-A-T4.3-HD-Original-Proportion-Lock.zip",
+      "master": "RF-G-A-SU-V2-T4.3-HD-SPRITE16-MASTER.png",
+      "master_sha256": "6ba83e9cf0b5993dfa368e92b191b93d7eb7815f1f05cc830310b861ab02ef53",
+      "master_match": true,
+      "production": "assets/RF-G-A-SU-V2-T4.3-HD-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "7f236befb3146d061d3fabdb8edbd22cb62de1ccdb625b076fe1117549c6050f",
+      "production_bytes": 380302,
+      "web": "assets/RF-G-A-SU-V2-T4.3-HD-SPRITE16-WEB.webp",
+      "web_sha256": "bfa3cf84348e7622941e8765a4b6e15d9d0689d510125ea6b63205eb942268cb",
+      "web_bytes": 1395882,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 30,
+        "union": [
+          296,
+          30,
+          737,
+          592
+        ],
+        "seam": 5.7886,
+        "max_internal": 8.6238
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 7,
+        "union": [
+          74,
+          7,
+          184,
+          148
+        ],
+        "seam": 4.8814,
+        "max_internal": 7.6732
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 15,
+        "union": [
+          147,
+          15,
+          368,
+          296
+        ],
+        "seam": 5.5619,
+        "max_internal": 8.4315
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "A-AU",
+      "name": "皇家四季神鹿",
+      "season": "秋",
+      "version": "T4.3 HD",
+      "source_archive": "Royal-Guardian-A-T4.3-HD-Original-Proportion-Lock.zip",
+      "master": "RF-G-A-AU-V1-T4.3-HD-SPRITE16-MASTER.png",
+      "master_sha256": "f33f4115e0a62c04397396ab34ccc7168c5c3d60deeafac0b270217049fb33c7",
+      "master_match": true,
+      "production": "assets/RF-G-A-AU-V1-T4.3-HD-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "30e8f5ee8a0e2cbc43a1d6a80bcd126bb9c17a5e50e98ceb26949127266af725",
+      "production_bytes": 399608,
+      "web": "assets/RF-G-A-AU-V1-T4.3-HD-SPRITE16-WEB.webp",
+      "web_sha256": "8f90c770867b70ff51a9a1f9c44069bfbdf01b62ff654a56fef7e9183b1fc556",
+      "web_bytes": 1480846,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 46,
+        "union": [
+          279,
+          46,
+          719,
+          586
+        ],
+        "seam": 4.2957,
+        "max_internal": 7.096
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 11,
+        "union": [
+          69,
+          11,
+          179,
+          147
+        ],
+        "seam": 3.5549,
+        "max_internal": 6.4033
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 23,
+        "union": [
+          139,
+          23,
+          359,
+          293
+        ],
+        "seam": 4.0957,
+        "max_internal": 6.9645
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "A-WI",
+      "name": "皇家四季神鹿",
+      "season": "冬",
+      "version": "T4.3 HD",
+      "source_archive": "Royal-Guardian-A-T4.3-HD-Original-Proportion-Lock.zip",
+      "master": "RF-G-A-WI-V2-T4.3-HD-SPRITE16-MASTER.png",
+      "master_sha256": "13012fd726e69ca5869faf6651215df05f47e00e95ec96b5bb208365218fdc16",
+      "master_match": true,
+      "production": "assets/RF-G-A-WI-V2-T4.3-HD-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "8c0fa46f57bc47995677a4e6fc77b1c038159b9123f23206f11ffab803e1a78d",
+      "production_bytes": 350568,
+      "web": "assets/RF-G-A-WI-V2-T4.3-HD-SPRITE16-WEB.webp",
+      "web_sha256": "17f0fa2438db228410fbd25fe276fb77aa4d757d5b8291e415836b4974f8a4d1",
+      "web_bytes": 1254448,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 24,
+        "union": [
+          275,
+          24,
+          712,
+          559
+        ],
+        "seam": 4.922,
+        "max_internal": 7.4476
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 6,
+        "union": [
+          68,
+          6,
+          178,
+          140
+        ],
+        "seam": 4.0444,
+        "max_internal": 6.6265
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 12,
+        "union": [
+          137,
+          12,
+          355,
+          280
+        ],
+        "seam": 4.7065,
+        "max_internal": 7.2895
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "B-SP",
+      "name": "皇家翡翠星辰",
+      "season": "春",
+      "version": "T3",
+      "source_archive": "Royal-Guardian-B-T3-Four-Seasons.zip",
+      "master": "RF-G-B-SP-V1-T3-SPRITE16-MASTER.png",
+      "master_sha256": "c991dde62b3658c1748482289c5c7ba7a08c20d8a868389bcccbfafcc4963ea4",
+      "master_match": true,
+      "production": "assets/RF-G-B-SP-V1-T3-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "9c56208d7450b4c606fcda88f6dc816eb6d6cca531a24db7a7b42a60a5c91099",
+      "production_bytes": 463378,
+      "web": "assets/RF-G-B-SP-V1-T3-SPRITE16-WEB.webp",
+      "web_sha256": "114a6fe7289bc118d8c1ff3643bca74c156962ee217c5ba5bd009a989632e010",
+      "web_bytes": 1406310,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 46,
+        "union": [
+          247,
+          46,
+          782,
+          583
+        ],
+        "seam": 2.8212,
+        "max_internal": 3.1334
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 12,
+        "union": [
+          62,
+          12,
+          197,
+          146
+        ],
+        "seam": 1.9964,
+        "max_internal": 2.2932
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 24,
+        "union": [
+          124,
+          24,
+          393,
+          291
+        ],
+        "seam": 2.4436,
+        "max_internal": 2.7505
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "B-SU",
+      "name": "皇家翡翠星辰",
+      "season": "夏",
+      "version": "T3",
+      "source_archive": "Royal-Guardian-B-T3-Four-Seasons.zip",
+      "master": "RF-G-B-SU-V2-T3-SPRITE16-MASTER.png",
+      "master_sha256": "57ba46570b77d39ece5564df4e76187f6d2b0cf4660e7bb4246dae5bcdb4495f",
+      "master_match": true,
+      "production": "assets/RF-G-B-SU-V2-T3-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "02feac7e4fde3afebe782e5ef1a1c1cde35ef7fc29e1ea7f0fb05ba0a48ff4b7",
+      "production_bytes": 478910,
+      "web": "assets/RF-G-B-SU-V2-T3-SPRITE16-WEB.webp",
+      "web_sha256": "aa863d9a6424ce33ebac35c7c10a510e56da8382360914fe71cf886a44616e38",
+      "web_bytes": 1469270,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 44,
+        "union": [
+          244,
+          44,
+          778,
+          585
+        ],
+        "seam": 3.1029,
+        "max_internal": 3.2292
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 11,
+        "union": [
+          61,
+          11,
+          195,
+          147
+        ],
+        "seam": 1.9823,
+        "max_internal": 2.1364
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 22,
+        "union": [
+          122,
+          22,
+          389,
+          293
+        ],
+        "seam": 2.5648,
+        "max_internal": 2.6935
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "B-AU",
+      "name": "皇家翡翠星辰",
+      "season": "秋",
+      "version": "T3",
+      "source_archive": "Royal-Guardian-B-T3-Four-Seasons.zip",
+      "master": "RF-G-B-AU-V1-T3-SPRITE16-MASTER.png",
+      "master_sha256": "274abffe1ae2ffd0b5fd55a586da57b4e3a6e9570245fd37598ef4c4bfc5608d",
+      "master_match": true,
+      "production": "assets/RF-G-B-AU-V1-T3-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "942da87667afb8dc70592ed0340d040c5b73eb77790a5d5a49ee4e00ed31bc70",
+      "production_bytes": 417014,
+      "web": "assets/RF-G-B-AU-V1-T3-SPRITE16-WEB.webp",
+      "web_sha256": "16f76af7f600ae39b7d49a0c72eb7f51da4dfcbcccf3a65e01560893c336aac3",
+      "web_bytes": 1232024,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 53,
+        "union": [
+          239,
+          55,
+          781,
+          587
+        ],
+        "seam": 2.6855,
+        "max_internal": 2.8099
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 13,
+        "union": [
+          60,
+          14,
+          196,
+          147
+        ],
+        "seam": 1.8095,
+        "max_internal": 1.9332
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 26,
+        "union": [
+          120,
+          27,
+          391,
+          294
+        ],
+        "seam": 2.2478,
+        "max_internal": 2.3828
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "B-WI",
+      "name": "皇家翡翠星辰",
+      "season": "冬",
+      "version": "T3",
+      "source_archive": "Royal-Guardian-B-T3-Four-Seasons.zip",
+      "master": "RF-G-B-WI-V2-T3-SPRITE16-MASTER.png",
+      "master_sha256": "3b97bce34ce2ee4933bd0835a2098e885258a75cd93a750de39ba413e3499f18",
+      "master_match": true,
+      "production": "assets/RF-G-B-WI-V2-T3-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "dd2b4db4f7c777ad3157e1e3edf0bf91be790eac13186cbbd6d3b0f3f6ed8821",
+      "production_bytes": 542086,
+      "web": "assets/RF-G-B-WI-V2-T3-SPRITE16-WEB.webp",
+      "web_sha256": "df54fc143c81e5965ce5b80991196318878663679c691ae626ae3ce84a188073",
+      "web_bytes": 1867910,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 51,
+        "union": [
+          230,
+          51,
+          793,
+          579
+        ],
+        "seam": 5.5658,
+        "max_internal": 5.8993
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 13,
+        "union": [
+          58,
+          13,
+          198,
+          145
+        ],
+        "seam": 5.131,
+        "max_internal": 5.4557
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 26,
+        "union": [
+          115,
+          26,
+          397,
+          290
+        ],
+        "seam": 5.5656,
+        "max_internal": 5.9057
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "C-SP",
+      "name": "皇家金羽靈鳥",
+      "season": "春",
+      "version": "T2",
+      "source_archive": "Royal-Guardian-C-T2-Four-Seasons.zip",
+      "master": "RF-G-C-SP-V1-T2-SPRITE16-MASTER.png",
+      "master_sha256": "4cda54d21b8256f96d98385460acbf172c7255e2d22bbadf98cb9864bad639d6",
+      "master_match": true,
+      "production": "assets/RF-G-C-SP-V1-T2-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "06640c5982db3bf42f7bf6d181a002c67a45165650d3ced0156114494413507d",
+      "production_bytes": 317522,
+      "web": "assets/RF-G-C-SP-V1-T2-SPRITE16-WEB.webp",
+      "web_sha256": "fb1a444b52bae8968a49c39433972cd7c58a05f5b2cce0145ac1e68f9cc92139",
+      "web_bytes": 1089776,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 98,
+        "union": [
+          311,
+          151,
+          686,
+          542
+        ],
+        "seam": 3.546,
+        "max_internal": 3.6897
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 25,
+        "union": [
+          78,
+          38,
+          172,
+          135
+        ],
+        "seam": 3.0623,
+        "max_internal": 3.174
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 49,
+        "union": [
+          156,
+          75,
+          343,
+          271
+        ],
+        "seam": 3.3927,
+        "max_internal": 3.5314
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "C-SU",
+      "name": "皇家金羽靈鳥",
+      "season": "夏",
+      "version": "T2",
+      "source_archive": "Royal-Guardian-C-T2-Four-Seasons.zip",
+      "master": "RF-G-C-SU-V3-T2-SPRITE16-MASTER.png",
+      "master_sha256": "ebd9425fedc09f7bc241e736274d058e5cf386caf2c0d57b3e9389d05d6eb7cd",
+      "master_match": true,
+      "production": "assets/RF-G-C-SU-V3-T2-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "dd5672e312dc979de58af788f956824f47214b430a7e2f629e94c1afa3a0f38d",
+      "production_bytes": 384298,
+      "web": "assets/RF-G-C-SU-V3-T2-SPRITE16-WEB.webp",
+      "web_sha256": "7f14ebb38616b218458aac955d2d358ef7c7d4d79aac61e54913626d557295f8",
+      "web_bytes": 1321654,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 42,
+        "union": [
+          326,
+          42,
+          694,
+          593
+        ],
+        "seam": 4.2225,
+        "max_internal": 4.4098
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 10,
+        "union": [
+          82,
+          10,
+          174,
+          148
+        ],
+        "seam": 3.5462,
+        "max_internal": 3.7022
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 21,
+        "union": [
+          163,
+          21,
+          347,
+          296
+        ],
+        "seam": 3.975,
+        "max_internal": 4.1631
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "C-AU",
+      "name": "皇家金羽靈鳥",
+      "season": "秋",
+      "version": "T2",
+      "source_archive": "Royal-Guardian-C-T2-Four-Seasons.zip",
+      "master": "RF-G-C-AU-V1-T2-SPRITE16-MASTER.png",
+      "master_sha256": "5b3c2899092b57eb0ae86a5e8ac11ad9baac1ee302540dff15bc4d1b934d6fcd",
+      "master_match": true,
+      "production": "assets/RF-G-C-AU-V1-T2-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "9f669aa93055bdad8a3cc91f57d573cdcaf9ec342f8671fe2aafd15e3ed5dd5a",
+      "production_bytes": 328470,
+      "web": "assets/RF-G-C-AU-V1-T2-SPRITE16-WEB.webp",
+      "web_sha256": "32520dc272de5829328016975079bcbf9c6fa9fa1209ad602f48140c6f64de27",
+      "web_bytes": 1120682,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 46,
+        "union": [
+          316,
+          46,
+          710,
+          592
+        ],
+        "seam": 4.1807,
+        "max_internal": 4.3765
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 11,
+        "union": [
+          79,
+          11,
+          177,
+          148
+        ],
+        "seam": 3.6178,
+        "max_internal": 3.7926
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 23,
+        "union": [
+          158,
+          23,
+          355,
+          296
+        ],
+        "seam": 3.9946,
+        "max_internal": 4.1849
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "C-WI",
+      "name": "皇家金羽靈鳥",
+      "season": "冬",
+      "version": "T2",
+      "source_archive": "Royal-Guardian-C-T2-Four-Seasons.zip",
+      "master": "RF-G-C-WI-V1-T2-SPRITE16-MASTER.png",
+      "master_sha256": "7054c15a984186fc4c3f907ad4fad1e9e61856dfe515b7c77788ead5bd1dd8e2",
+      "master_match": true,
+      "production": "assets/RF-G-C-WI-V1-T2-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "d25084f1be67902811fe4b9bdf98660ac3cbd3209269898e419df2e4fa5c7e16",
+      "production_bytes": 291474,
+      "web": "assets/RF-G-C-WI-V1-T2-SPRITE16-WEB.webp",
+      "web_sha256": "33896275e741bb32cd0c6aba9a26cbe9af79613959d8093f33d1df81e78fdaf2",
+      "web_bytes": 1030174,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 87,
+        "union": [
+          325,
+          87,
+          669,
+          553
+        ],
+        "seam": 5.2373,
+        "max_internal": 5.4641
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 22,
+        "union": [
+          81,
+          22,
+          168,
+          138
+        ],
+        "seam": 4.5581,
+        "max_internal": 4.7319
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 43,
+        "union": [
+          162,
+          44,
+          335,
+          277
+        ],
+        "seam": 5.0392,
+        "max_internal": 5.2634
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "D-SP",
+      "name": "皇家魔法松果",
+      "season": "春",
+      "version": "T1",
+      "source_archive": "Royal-Guardian-D-T1-Four-Seasons.zip",
+      "master": "RF-G-D-SP-V1-T1-SPRITE16-MASTER.png",
+      "master_sha256": "cd36b29631d90bb808f290e10e7d5e4cc4e70e2c18354bac6438e0c5b718cbf1",
+      "master_match": true,
+      "production": "assets/RF-G-D-SP-V1-T1-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "5e42f1abcde39b11b83abf090d5dadece5c40ba8fea0d03729da27e27de8f8a8",
+      "production_bytes": 362112,
+      "web": "assets/RF-G-D-SP-V1-T1-SPRITE16-WEB.webp",
+      "web_sha256": "1115c1e9b8432157886975dfa88c03c106188e1c968d7a5cd04b6b333a7a1c0c",
+      "web_bytes": 1222334,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 42,
+        "union": [
+          306,
+          42,
+          715,
+          575
+        ],
+        "seam": 2.4226,
+        "max_internal": 2.7866
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 10,
+        "union": [
+          77,
+          10,
+          179,
+          144
+        ],
+        "seam": 1.8091,
+        "max_internal": 2.0931
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 21,
+        "union": [
+          153,
+          21,
+          358,
+          287
+        ],
+        "seam": 2.2248,
+        "max_internal": 2.5742
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "D-SU",
+      "name": "皇家魔法松果",
+      "season": "夏",
+      "version": "T1",
+      "source_archive": "Royal-Guardian-D-T1-Four-Seasons.zip",
+      "master": "RF-G-D-SU-V2-T1-SPRITE16-MASTER.png",
+      "master_sha256": "cd0d3954a1698c7618f4d98554b472b033e523aabcfc9beafdc09935807d7d18",
+      "master_match": true,
+      "production": "assets/RF-G-D-SU-V2-T1-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "e208f63a0f74668b38f49db4f4bea516fad5e58b17cf33b7be3c51dd35f91255",
+      "production_bytes": 430770,
+      "web": "assets/RF-G-D-SU-V2-T1-SPRITE16-WEB.webp",
+      "web_sha256": "615412827af63d6bc280b891e8cd570808454f7d02d35c5e88808ec3304245b8",
+      "web_bytes": 1487422,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 40,
+        "union": [
+          305,
+          40,
+          717,
+          569
+        ],
+        "seam": 2.9046,
+        "max_internal": 3.3582
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 10,
+        "union": [
+          76,
+          10,
+          179,
+          142
+        ],
+        "seam": 2.0112,
+        "max_internal": 2.3392
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 20,
+        "union": [
+          153,
+          20,
+          359,
+          284
+        ],
+        "seam": 2.6463,
+        "max_internal": 3.0731
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "D-AU",
+      "name": "皇家魔法松果",
+      "season": "秋",
+      "version": "T1",
+      "source_archive": "Royal-Guardian-D-T1-Four-Seasons.zip",
+      "master": "RF-G-D-AU-V2-T1-SPRITE16-MASTER.png",
+      "master_sha256": "e0988f3b9b6b3c9a55e2d5ab332c76c7b7187ce748ec047ad9e12c45d68c756d",
+      "master_match": true,
+      "production": "assets/RF-G-D-AU-V2-T1-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "36bc50759c1a5ddf22d52239f60b0abdb2b7d61fafbf0fbd4c4821bf15eacf1e",
+      "production_bytes": 396992,
+      "web": "assets/RF-G-D-AU-V2-T1-SPRITE16-WEB.webp",
+      "web_sha256": "63d4890411f6b0c919163a06cdca3d97fdedacabb475cc6c6917358c3c135291",
+      "web_bytes": 1339722,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 33,
+        "union": [
+          305,
+          33,
+          717,
+          563
+        ],
+        "seam": 2.7603,
+        "max_internal": 3.1674
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 8,
+        "union": [
+          76,
+          8,
+          179,
+          141
+        ],
+        "seam": 1.8618,
+        "max_internal": 2.1552
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 16,
+        "union": [
+          153,
+          16,
+          358,
+          282
+        ],
+        "seam": 2.4116,
+        "max_internal": 2.7894
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    },
+    {
+      "code": "D-WI",
+      "name": "皇家魔法松果",
+      "season": "冬",
+      "version": "T1",
+      "source_archive": "Royal-Guardian-D-T1-Four-Seasons.zip",
+      "master": "RF-G-D-WI-V2-T1-SPRITE16-MASTER.png",
+      "master_sha256": "3ea7cb1b1bfae9d8bb93d8446b9afb43073a13866407844ba3cb53eade8607ef",
+      "master_match": true,
+      "production": "assets/RF-G-D-WI-V2-T1-SPRITE16-PRODUCTION.webp",
+      "production_sha256": "d69a6d71a6557dfaa81dcbd2242d59b0f35fe8e9e1a85d8c8574b84b419bc6e4",
+      "production_bytes": 366670,
+      "web": "assets/RF-G-D-WI-V2-T1-SPRITE16-WEB.webp",
+      "web_sha256": "579f67eed1073b304f6abe5ab6937fa4d3ed904624041e3237aca2c62ef930b3",
+      "web_bytes": 1281612,
+      "master_metrics": {
+        "size": [
+          4096,
+          2560
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 40,
+        "union": [
+          317,
+          40,
+          715,
+          565
+        ],
+        "seam": 3.3192,
+        "max_internal": 3.7713
+      },
+      "production_metrics": {
+        "size": [
+          1024,
+          640
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 10,
+        "union": [
+          79,
+          10,
+          179,
+          142
+        ],
+        "seam": 2.2822,
+        "max_internal": 2.6235
+      },
+      "web_metrics": {
+        "size": [
+          2048,
+          1280
+        ],
+        "alpha": true,
+        "unique": 16,
+        "min_margin": 20,
+        "union": [
+          158,
+          20,
+          357,
+          283
+        ],
+        "seam": 3.0213,
+        "max_internal": 3.4545
+      },
+      "gif_frames": 16,
+      "gif_ms": 1800,
+      "gif_loop": 0,
+      "gif_durations": [
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120,
+        110,
+        110,
+        110,
+        120
+      ],
+      "flags": [],
+      "visual_status": "user-selected",
+      "release_status": "candidate"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+/* F2 Royal-only visual adapter. Existing handlers and aria labels retained. */
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#imPrev#imPrev,#imNext#imNext,#backBtn#backBtn,#aheadBtn#aheadBtn,#imBack#imBack,#imAhead#imAhead){background-image:var(--rf-icon)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;position:relative}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#imPrev#imPrev,#imNext#imNext,#backBtn#backBtn,#aheadBtn#aheadBtn,#imBack#imBack,#imAhead#imAhead)>*{opacity:0!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#imPrev#imPrev,#imNext#imNext,#backBtn#backBtn,#aheadBtn#aheadBtn,#imBack#imBack,#imAhead#imAhead):focus-visible{outline:2px solid #f7d995!important;outline-offset:3px}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] #backBtn{--rf-icon:url('./icons/back.svg')}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] #aheadBtn{--rf-icon:url('./icons/ahead.svg')}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#speedLabel,#imSpeedLabel){color:#f6df9e!important;border:1px solid #ad9559;border-radius:9px;padding:3px 8px;background:#102d25;font-variant-numeric:tabular-nums}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#speedRange,#imSpeed){accent-color:#e4c67d}
+.rf-f2-glyph,.rf-f2-raster-preview{display:none}
+#rf-f2-source::after{content:'R6 尚未匯入 · F1 SVG 備用美術';color:#e4cb91}
+#rf-f2-source{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#rf-f2-review{font-size:12px;color:#f2d99a;text-decoration:underline}

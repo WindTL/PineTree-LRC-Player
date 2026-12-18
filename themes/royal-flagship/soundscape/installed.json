@@ -1,0 +1,90 @@
+{
+  "rain": {
+    "duration": 44.0,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -32.94,
+    "seam_delta": 0.006622,
+    "sha256": "8d37a4d42430065b6f497f3e3560ba5e37b8fb308af8c34fe935feed9a8999f2",
+    "bytes": 2112044,
+    "source_sha1": "c90581d633dc5a8d4ec123c0341b8dc5aac60de4"
+  },
+  "thunder": {
+    "duration": 44.0,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -32.66,
+    "seam_delta": 0.000824,
+    "sha256": "c33572236d46c346c6009e597c56855679bc848bff54f4c53a7aa1b2977f9479",
+    "bytes": 2112044,
+    "source_sha1": "7487d5268221ee3dca7b5f339bbff75b9e40a66f"
+  },
+  "stream": {
+    "duration": 19.619,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -31.2,
+    "seam_delta": 0.005707,
+    "sha256": "6d23607ed63b800cc038f66ab1d75c2c8334c866960f709de13c744c45b30e93",
+    "bytes": 941750,
+    "source_sha1": "547b822b715fd83544fc0f156f719ed54967c761"
+  },
+  "waterfall": {
+    "duration": 28.664,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -23.02,
+    "seam_delta": 0.039795,
+    "sha256": "4211e2ebf1252343d7ae30f2b8be3186c46fddbe23b3637b91870978863ce861",
+    "bytes": 1375916,
+    "source_sha1": "a41e9813f53124634b77549bc013a7258da1a736"
+  },
+  "birds": {
+    "duration": 44.0,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -36.59,
+    "seam_delta": 0.003143,
+    "sha256": "a9c2920b4548617228da76d06822a32bbcd609e25e1df077e22f0a7a1ca5155d",
+    "bytes": 2112044,
+    "source_sha1": "53e7cac9a45f2d680f5ead2e4a42892c21a69ac0"
+  },
+  "insects": {
+    "duration": 9.453,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -8.38,
+    "rms_dbfs": -26.78,
+    "seam_delta": 0.001465,
+    "sha256": "466339e48518a627ec1525913cd7d3084743d21f5c02dac99cd4bed7b96e1bb1",
+    "bytes": 453804,
+    "source_sha1": "c1eece5ae6e6c525afe0a2acee6a5cbfa3532ddb"
+  },
+  "wind": {
+    "duration": 44.0,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -17.78,
+    "rms_dbfs": -20.92,
+    "seam_delta": 0.001251,
+    "sha256": "e9564e6279734694caaf8b699d5b4c83eae8fb415d07cc8bfb4b45463261bcd7",
+    "bytes": 2112044,
+    "source_sha1": "90958205859310a279d03cd0d77e4d467f4805d5"
+  },
+  "fire": {
+    "duration": 44.0,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -49.13,
+    "seam_delta": 0.0,
+    "sha256": "f653bb1d8cbe6b7a70d1f09624926a7611622447627f2d9672f2f39945c3cd9a",
+    "bytes": 2112044,
+    "source_sha1": "17eb9ec419bc0f02148bca8c27472bb696ece1e2"
+  }
+}

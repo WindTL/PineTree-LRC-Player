@@ -1,0 +1,22 @@
+/* RC E1: scoped to Royal Forest; no changes to forest-reading controls. */
+body[data-ui-theme="royal-forest"] .rc-backdrop:after{background:var(--rf-comfort-overlay,linear-gradient(180deg,#03171022,#02120d60 50%,#04130e9c));z-index:2}
+body[data-ui-theme="royal-forest"] .rc-layer{filter:var(--rf-comfort-filter,none)}
+body[data-ui-theme="royal-forest"] .rf-living{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
+.rf-living[hidden]{display:none!important}
+#rf-flagship .rf-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#rf-flagship .rf-modes button{text-align:left;padding:9px;display:grid;gap:3px}
+#rf-flagship .rf-modes strong{font-size:13px}#rf-flagship .rf-modes small{font-size:11px}
+#rf-flagship input[type=range]{max-width:48%;min-width:0;accent-color:#e0c185}
+#rf-flagship .rf-status{font-size:11px;color:#c5d5c7;overflow-wrap:anywhere}
+#rf-flagship .rf-sound-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#imPrev#imPrev,#imNext#imNext,#imBack#imBack,#imAhead#imAhead){background-image:var(--rf-icon)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;position:relative}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay,#prevBtn#prevBtn,#nextBtn#nextBtn,#imPrev#imPrev,#imNext#imNext,#imBack#imBack,#imAhead#imAhead)>*{opacity:0!important}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn,#imPlay){--rf-icon:url('./icons/play.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn,#imPlay)[data-playing="true"]{--rf-icon:url('./icons/pause.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#prevBtn,#imPrev){--rf-icon:url('./icons/previous.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#nextBtn,#imNext){--rf-icon:url('./icons/next.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] #imBack{--rf-icon:url('./icons/back.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] #imAhead{--rf-icon:url('./icons/ahead.svg')}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rg-preset i{background:#17352b url('./icons/seal.svg') center/contain no-repeat;color:transparent;border:0}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-royal-glyph{display:inline-block;width:19px;height:19px;vertical-align:middle;background:var(--rf-feature-icon) center/contain no-repeat;margin-inline-end:5px;flex:none}
+.rf-royal-glyph{display:none}

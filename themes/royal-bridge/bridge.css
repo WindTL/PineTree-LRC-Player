@@ -1,0 +1,38 @@
+/* Only the production Royal label and the Royal theme are affected. */
+body:not([data-ui-theme="royal-forest"]) .rf-copy{display:none!important}
+body[data-ui-theme="royal-forest"] .rf-copy{display:inline!important}
+body[data-ui-theme="royal-forest"] .forest-copy{display:none!important}
+/* F5.4c; Royal-only subtitle contrast, never dims text or controls. */
+body[data-ui-theme="royal-forest"] :is(#lyricsWindow,.im-lyrics){background:rgba(6,26,20,var(--f54c-subtitle-alpha,.72))!important}
+body[data-ui-theme="royal-forest"] #f54c-parity .f54c-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body[data-ui-theme="royal-forest"] #f54c-parity button{min-height:44px;color:#f5e5ba;background:#102c23;border:1px solid #a98a5560;border-radius:8px;white-space:normal}
+body[data-ui-theme="royal-forest"] #f54c-parity button[aria-pressed="true"]{border-color:#d4b478;background:#234437}
+body[data-ui-theme="royal-forest"] #f54c-parity label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+body[data-ui-theme="royal-forest"] #f54c-parity input[type="range"]{flex:1;min-width:80px}
+
+/* F5.6c: keep the Royal settings scrollport itself inside the usable viewport.
+   The drawer remains right-aligned on wide screens and a bottom sheet on mobile.
+   Zero insets preserve its original placement and dimensions. */
+body[data-ui-theme="royal-forest"] #themeDialog {
+  --rf-safe-top: env(safe-area-inset-top, 0px);
+  --rf-safe-right: env(safe-area-inset-right, 0px);
+  --rf-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rf-safe-left: env(safe-area-inset-left, 0px);
+  box-sizing: border-box;
+  right: var(--rf-safe-right);
+  bottom: var(--rf-safe-bottom);
+  top: var(--rf-safe-top);
+  max-width: calc(100% - var(--rf-safe-left) - var(--rf-safe-right));
+  max-height: calc(100vh - var(--rf-safe-top) - var(--rf-safe-bottom));
+  max-height: calc(100dvh - var(--rf-safe-top) - var(--rf-safe-bottom));
+  scroll-padding-block: 104px 12px;
+}
+@media (max-width: 850px) {
+  body[data-ui-theme="royal-forest"] #themeDialog {
+    top: auto;
+    left: var(--rf-safe-left);
+    width: calc(100% - var(--rf-safe-left) - var(--rf-safe-right));
+    max-height: min(90vh, calc(100vh - var(--rf-safe-top) - var(--rf-safe-bottom)));
+    max-height: min(90dvh, calc(100dvh - var(--rf-safe-top) - var(--rf-safe-bottom)));
+  }
+}

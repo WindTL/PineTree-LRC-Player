@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "source_repository": "WindTL/PineTree-LRC-Player",
+  "source_tree": "f4e3889cf9fc8d212744441924cee28e8e4806d4",
+  "source_directory": "themes/royal-forest/signature-assets",
+  "source_document": "docs/ROYAL-SIGNATURE-R6-PREVIEW.md",
+  "asset_status": "source metadata verified via read-only repository tree; bytes require local import",
+  "assets": [
+    {
+      "file": "ahead.webp",
+      "git_blob_sha1": "fb13b264565af0873fa5240053f623531d9b0392",
+      "bytes": 15604
+    },
+    {
+      "file": "back.webp",
+      "git_blob_sha1": "a28b877cf93d7a48e5a5a2c6b749587aa5a4dbcc",
+      "bytes": 15438
+    },
+    {
+      "file": "chapters.webp",
+      "git_blob_sha1": "682d8811eb26269d2482576ddbdcbe036293282b",
+      "bytes": 7772
+    },
+    {
+      "file": "climate.webp",
+      "git_blob_sha1": "3f091831ba25bc24fb350257096baf9aa59fb86d",
+      "bytes": 8664
+    },
+    {
+      "file": "cloud.webp",
+      "git_blob_sha1": "4ac181fd6d38f1e5ea20915a456af01406501a39",
+      "bytes": 8516
+    },
+    {
+      "file": "compass.webp",
+      "git_blob_sha1": "d0c61de5d4f9d8c97842edf28062161817e262c9",
+      "bytes": 9134
+    },
+    {
+      "file": "crest.webp",
+      "git_blob_sha1": "8bfa4d54c52f85258445e6275fda140e26570abb",
+      "bytes": 28806
+    },
+    {
+      "file": "crown.webp",
+      "git_blob_sha1": "a0b08397886579bc2aeb438214809cabcddcda54",
+      "bytes": 8754
+    },
+    {
+      "file": "eco.webp",
+      "git_blob_sha1": "0d1a53a259f545ecdf58377474117dc00493c54a",
+      "bytes": 7854
+    },
+    {
+      "file": "landscape.webp",
+      "git_blob_sha1": "a22daa0c179d576f912cc364b3ca643b6c0c8a3d",
+      "bytes": 8500
+    },
+    {
+      "file": "library.webp",
+      "git_blob_sha1": "4f303e549bb43bf37e894702b9b6693c0516805e",
+      "bytes": 8512
+    },
+    {
+      "file": "light.webp",
+      "git_blob_sha1": "16319dd91f39be22dcf0bbde20e55b9a7fbc5dcb",
+      "bytes": 8598
+    },
+    {
+      "file": "more.webp",
+      "git_blob_sha1": "4da4ab234a3599ffe09169a7d6b87acc2b289a60",
+      "bytes": 8338
+    },
+    {
+      "file": "next.webp",
+      "git_blob_sha1": "d33b0de57de0be08d6569943b53d4684843bebcc",
+      "bytes": 15032
+    },
+    {
+      "file": "pause.webp",
+      "git_blob_sha1": "6aeb1633a41a1208e817e86195ea144c58ca758f",
+      "bytes": 24496
+    },
+    {
+      "file": "play.webp",
+      "git_blob_sha1": "668b6fda8f7f28f0ea4f0eecdeb069f680e9d46f",
+      "bytes": 24780
+    },
+    {
+      "file": "prev.webp",
+      "git_blob_sha1": "b0f2aa0530e77b0cc20202e9083ac4eb1f1f15cd",
+      "bytes": 15166
+    },
+    {
+      "file": "settings.webp",
+      "git_blob_sha1": "8067b73cd7d05c0329b8286ac4a1f42dffae4a7b",
+      "bytes": 8726
+    },
+    {
+      "file": "sound.webp",
+      "git_blob_sha1": "31010b5b06c02542df4b52f994abdc76fad2cff1",
+      "bytes": 8550
+    },
+    {
+      "file": "speed-reference.webp",
+      "git_blob_sha1": "a5506faa38c0463cfb3b61946f4370a6af2d9207",
+      "bytes": 92180
+    },
+    {
+      "file": "theme-card.webp",
+      "git_blob_sha1": "254a7b0bbf5520e658fbcc8441b39864920b8c94",
+      "bytes": 140144
+    }
+  ]
+}
