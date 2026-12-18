@@ -1,0 +1,36 @@
+/* F2 verified R6 artwork overrides; local only. */
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay){--rf-icon:url("./signature-r6/play.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#playBtn#playBtn,#imPlay#imPlay)[data-playing="true"]{--rf-icon:url("./signature-r6/pause.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#prevBtn#prevBtn,#imPrev#imPrev){--rf-icon:url("./signature-r6/prev.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#nextBtn#nextBtn,#imNext#imNext){--rf-icon:url("./signature-r6/next.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#backBtn#backBtn,#imBack#imBack){--rf-icon:url("./signature-r6/back.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#aheadBtn#aheadBtn,#imAhead#imAhead){--rf-icon:url("./signature-r6/ahead.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rg-preset i{background-image:url('./signature-r6/crest.webp')!important;background-size:contain!important;background-color:transparent!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-royal-glyph{display:none!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-glyph{display:inline-block;width:23px;height:23px;vertical-align:middle;background:var(--rf-f2-icon) center/contain no-repeat;flex:none;margin-inline-end:5px}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-target>span[aria-hidden="true"]:not(.rf-f2-glyph){display:none!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-target>img[aria-hidden="true"]{display:none!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#themeOpen,#imTheme,#quickResume,#bookManagerOpen,#cloudOpen,#imCloud,#imChapters,#imExit,#mobileTabChapters,#immersiveEnter,#immersiveEnterSecondary,#mobileImmersiveEnter){gap:4px}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-raster-preview{display:block;width:100%;max-width:220px;aspect-ratio:2/1;margin:8px auto;background:url('./signature-r6/theme-card.webp') center/contain no-repeat}
+#rf-f2-source::after{content:'R6 · 21/21 來源雜湊已核驗（本地匯入）';color:#bce7c7}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="ahead"]{--rf-f2-icon:url("./signature-r6/ahead.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="back"]{--rf-f2-icon:url("./signature-r6/back.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="chapters"]{--rf-f2-icon:url("./signature-r6/chapters.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="climate"]{--rf-f2-icon:url("./signature-r6/climate.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="cloud"]{--rf-f2-icon:url("./signature-r6/cloud.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="compass"]{--rf-f2-icon:url("./signature-r6/compass.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="crest"]{--rf-f2-icon:url("./signature-r6/crest.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="crown"]{--rf-f2-icon:url("./signature-r6/crown.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="eco"]{--rf-f2-icon:url("./signature-r6/eco.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="landscape"]{--rf-f2-icon:url("./signature-r6/landscape.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="library"]{--rf-f2-icon:url("./signature-r6/library.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="light"]{--rf-f2-icon:url("./signature-r6/light.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="more"]{--rf-f2-icon:url("./signature-r6/more.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="next"]{--rf-f2-icon:url("./signature-r6/next.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="pause"]{--rf-f2-icon:url("./signature-r6/pause.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="play"]{--rf-f2-icon:url("./signature-r6/play.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="prev"]{--rf-f2-icon:url("./signature-r6/prev.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="settings"]{--rf-f2-icon:url("./signature-r6/settings.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="sound"]{--rf-f2-icon:url("./signature-r6/sound.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="speed-reference"]{--rf-f2-icon:url("./signature-r6/speed-reference.webp")}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] [data-rf-f2-glyph="theme-card"]{--rf-f2-icon:url("./signature-r6/theme-card.webp")}

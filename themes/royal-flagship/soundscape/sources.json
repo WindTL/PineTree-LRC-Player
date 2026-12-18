@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "source_metadata_verified_audio_not_downloaded",
+  "tracks": [
+    {
+      "id": "rain",
+      "label": "細雨",
+      "title": "Sound of light rainfall.ogg",
+      "author": "Mijesty",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_sha1": "c90581d633dc5a8d4ec123c0341b8dc5aac60de4",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Sound_of_light_rainfall.ogg&oldid=1096953228",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sound_of_light_rainfall.ogg",
+      "note": "尼日利亞雨聲"
+    },
+    {
+      "id": "thunder",
+      "label": "遠雷雨",
+      "title": "Rhumphries - rbh-thunder-storm.ogg",
+      "author": "RHumphries",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_sha1": "7487d5268221ee3dca7b5f339bbff75b9e40a66f",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Rhumphries_-_rbh-thunder-storm.ogg&oldid=1139134429",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Rhumphries_-_rbh-thunder-storm.ogg",
+      "note": "真實雷雨；降低增益，未驗證雷聲距離"
+    },
+    {
+      "id": "stream",
+      "label": "溪流",
+      "title": "Hemlock stream.ogg",
+      "author": "Dirtslayer",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_sha1": "547b822b715fd83544fc0f156f719ed54967c761",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Hemlock_stream.ogg&oldid=1065354310",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Hemlock_stream.ogg",
+      "note": "加拿大 Terrace, BC 溪流"
+    },
+    {
+      "id": "waterfall",
+      "label": "瀑布",
+      "title": "Water fall.ogg",
+      "author": "Benzband",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_sha1": "a41e9813f53124634b77549bc013a7258da1a736",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Water_fall.ogg&oldid=893719150",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Water_fall.ogg",
+      "note": "瀑布底部白水"
+    },
+    {
+      "id": "birds",
+      "label": "鳥鳴",
+      "title": "Birds chirping in a garden.ogg",
+      "author": "Akum20",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_sha1": "53e7cac9a45f2d680f5ead2e4a42892c21a69ac0",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Birds_chirping_in_a_garden.ogg&oldid=1087214085",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Birds_chirping_in_a_garden.ogg",
+      "note": "庭園鳥鳴，非加拿大森林錄音"
+    },
+    {
+      "id": "insects",
+      "label": "夜蟲",
+      "title": "Field cricket Gryllus pennsylvanicus.ogg",
+      "author": "Thatcher",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_sha1": "c1eece5ae6e6c525afe0a2acee6a5cbfa3532ddb",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Field_cricket_Gryllus_pennsylvanicus.ogg&oldid=1028625181",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/80/Field_cricket_Gryllus_pennsylvanicus.ogg",
+      "note": "美國東北部蟋蟀，室內錄音"
+    },
+    {
+      "id": "wind",
+      "label": "冬風",
+      "title": "Howling wind.ogg",
+      "author": "Tvabutzku1234",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_sha1": "90958205859310a279d03cd0d77e4d467f4805d5",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Howling_wind.ogg&oldid=1304325871",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg",
+      "note": "建築物中的風聲，非雪林現場"
+    },
+    {
+      "id": "fire",
+      "label": "壁爐",
+      "title": "Campfire sound ambience.ogg",
+      "author": "Glaneur de sons",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_sha1": "17eb9ec419bc0f02148bca8c27472bb696ece1e2",
+      "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Campfire_sound_ambience.ogg&oldid=846870625",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Campfire_sound_ambience.ogg",
+      "note": "營火錄音，壁爐替代候選"
+    }
+  ]
+}

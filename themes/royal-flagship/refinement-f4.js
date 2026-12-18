@@ -1,0 +1,9 @@
+/* Presentation-only shortcuts to existing controls; no audio, storage or animation mutations. */
+(()=>{'use strict';const $=id=>document.getElementById(id), panel=$('rg-settings');if(!panel)return;
+const items=[['01 守護靈','rg-guardian'],['02 四季','rg-season'],['03 動態與尺寸','rg-speed'],['04 智慧氣候','rc-climate'],['05 自然景觀','rf-living-on'],['06 舒適光影','rf-flagship'],['07 皇家圖標','rf-signature'],['08 皇家音效','rf-sound'],['09 極致省電','rg-eco'],['10 資產狀態','f4-assets']];
+const isRoyal=()=>document.body.dataset.uiTheme==='royal-forest';
+function jump(id,open=false){if(!isRoyal())return;if(open&&!$('themeDialog').open){$(document.body.classList.contains('immersive-active')?'imTheme':'themeOpen').click();}requestAnimationFrame(()=>{let el=$(id);if(!el)return;let target=el.hidden?el.closest('.rg-section'):el.closest('label,.rg-section')||el;target.scrollIntoView({block:'start',behavior:'instant'});});}
+function buttons(cls,entries,open){let bar=document.createElement('nav');bar.className=cls;bar.setAttribute('aria-label',open?'皇家快捷設定':'皇家控制中心導覽');for(const [name,id] of entries){let b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>jump(id,open));bar.append(b)}return bar;}
+let index=buttons('f4-index',items,false);panel.querySelector('.rg-head').after(index);let status=document.createElement('div');status.id='f4-assets';status.className='f4-status rg-section';status.textContent='RC F4 · Royal Signature High-Fidelity Flagship Edition | 68 張原畫 · 16 套鎖定動畫。正式圖標及錄音請以上方即時來源狀態為準。';panel.append(status);
+const quick=[['守護靈','rg-guardian'],['智慧氣候','rc-climate'],['舒適光影','rf-flagship'],['皇家音效','rf-sound'],['省電','rg-eco']];document.querySelector('.player-bottom').prepend(buttons('f4-quick',quick,true));document.querySelector('.im-audio').append(buttons('f4-quick',quick,true));
+})();
