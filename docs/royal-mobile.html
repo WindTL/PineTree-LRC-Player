@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四時幻境 · 手機版面預覽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191e;color:#edf3f7;font:14px system-ui;text-align:center}main{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:14px 0}iframe{display:block;max-width:100vw;border:none;border-radius:18px;pointer-events:none}h1{font-size:17px;margin:18px 0 8px}small{color:#bdcacc}label{display:block;margin:0 0 8px}select{color:inherit;background:#202f37;font:inherit;padding:5px;border-radius:7px;border:1px solid #4b606c}
+</style>
+<h1>四時幻境 · 手機版面預覽</h1>
+<label>畫面寬度 <select id="size"><option>320</option><option>375</option><option selected>390</option><option>430</option></select> px</label>
+<small>示例字幕與靜態控制列 · 不讀取書庫</small>
+<main></main>
+<script>
+(async()=>{
+  // Import the actual player markup and CSS without booting the player, its SW or storage.
+  const base=new URL('../',location.href);
+  const src=await (await fetch(new URL('index.html',base))).text();
+  const page=new DOMParser().parseFromString(src,'text/html');
+  const styles=Array.from(page.querySelectorAll('style,link[rel="stylesheet"]'),node=>node.outerHTML).join('');
+  const shell=page.querySelector('.app-shell');
+  const get=id=>shell.querySelector('#'+id);
+  shell.querySelector('.topbar').classList.add('pt-ui-header');
+  shell.querySelector('.topbar').insertAdjacentHTML('beforeend','<button class="pt-ui-toggle tiny-action">＋ 選單</button>');
+  shell.querySelector('.lyrics-toolbar').insertAdjacentHTML('beforeend','<button class="pt-ui-toggle tiny-action">＋ 字幕工具</button>');
+  shell.querySelector('.listen-extras').outerHTML='<div class="pt-ui-context-row"><button class="pt-ui-toggle tiny-action" id="ptUiToggle-context">＋ 快捷設定</button></div>';
+  shell.querySelector('.speed-settings').outerHTML='<div class="speed-settings pt-ui-speed-compact"><div class="pt-ui-speed-row"><button id="ptUiSpeedToggle">倍速 2.00× ▾</button><select id="ptUiPlayModeSelect"><option>整本循環</option></select></div></div>';
+  for(const el of shell.querySelectorAll('button,input'))el.disabled=false;
+  for(const [id,value] of Object.entries({currentBook:'冬日航線',currentTitle:'第249章　雪境（穿過群山的第一班列車）',lrcState:'· 423 行',elapsed:'19:04',playStatus:'續聽 19:04',duration:'22:41',syncLiveIndicator:'進度僅存本機 · 同步設定'}))get(id).textContent=value;
+  get('seekBar').setAttribute('value','840');
+  get('seekScene').classList.add('rg-active');
+  get('seekScene').style.setProperty('--rg-reserve','43px');
+  get('seekScene').insertAdjacentHTML('afterbegin',`<i style="position:absolute;top:3px;left:calc(84% - 16px);width:32px;height:37px;background:url(themes/royal-guardian/assets/RF-G-A-WI-V2-T4.3-HD-SPRITE16-PRODUCTION.webp) -18px -1px / 275px 172px no-repeat"></i>`);
+  const lines=['車窗上結了一層薄霜。','天色漸亮，遠山浮出了輪廓。','穿過最後一座隧道，列車慢慢減速。','一片明亮的湖水出現在松林盡頭。','岸邊有一盞燈，還沒有熄滅。','他收起地圖，走向車門。','雪落在站台上，沒有一絲聲響。'];
+  get('lyricsWindow').innerHTML=lines.map((s,i)=>'<div class="lyric-line '+(i===3?'active':'')+'">'+s+'</div>').join('');
+  shell.setAttribute('inert','');
+  const size=document.getElementById('size');
+  function render(){
+    document.querySelector('main').replaceChildren();
+    for(const [style,playing,label] of [['simple',false,'簡約 · 播放鍵'],['simple',true,'簡約 · 暫停鍵'],['classic',false,'皇家金框 · 播放鍵']]){
+      const section=document.createElement('section'),frame=document.createElement('iframe');
+      const title=document.createElement('label');title.textContent=label;
+      section.append(title,frame);document.querySelector('main').append(section);
+      frame.title=label;frame.width=size.value;frame.height=({320:568,375:710,390:780,430:860})[size.value];
+      frame.setAttribute('sandbox','allow-same-origin');
+      get('playBtn').dataset.playing=String(playing);
+      frame.onload=()=>{
+        const d=frame.contentDocument,active=d.querySelector('.lyric-line.active'),win=d.querySelector('#lyricsWindow');
+        if(!active)return;
+        win.style.scrollBehavior='auto';
+        win.scrollTop=active.offsetTop-(win.clientHeight-active.offsetHeight)/2;
+      };
+      frame.srcdoc='<!doctype html><html lang="zh-Hant" style="--font-size:16px"><head><base href="'+base.href+'">'+styles+'</head><body class="mobile-view-player pt-ui-hide-header pt-ui-hide-tools pt-ui-hide-context" data-ui-theme="royal-forest" data-rf-signature="on" data-rf-mobile-icons="'+style+'" style="background:center / cover url(themes/royal-climate/assets/RF-001-M.webp) fixed!important">'+shell.outerHTML+'</body></html>';
+    }
+  }
+  size.onchange=render;render();
+})().catch(()=>document.querySelector('main').textContent='無法載入播放器版面，請重新整理。');
+</script>
+</html>

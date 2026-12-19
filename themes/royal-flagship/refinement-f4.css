@@ -162,3 +162,124 @@ body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:clamp(150px,26vh,220
   body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
   body[data-ui-theme="royal-forest"] .playbar{padding:2px 0}
 }
+
+/* F7.5. The base skin draws a second glyph over the centre of the R6 bitmap.
+   Keep the shared buttons and their labels, with one visible icon per button. */
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button::before,
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button::after {
+  content:none!important;display:none!important
+}
+@media(max-width:850px){
+  body[data-ui-theme="royal-forest"] .app-shell {
+    --ink:#f4f6f3;--soft-ink:#c1cccd;--warm:#f4deae;
+    padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+    gap:0;background:linear-gradient(180deg,#07111be0,#07142186 31%,#08151b75 56%,#061319f7 91%);
+  }
+  body[data-ui-theme="royal-forest"] .app-shell :is(.topbar,.mobile-switch,#readerPanel,.player-bottom,.playbar,.speed-settings,.sync-live-indicator){
+    background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  }
+  body[data-ui-theme="royal-forest"] .app-shell .topbar.pt-ui-header{padding:0 2px;min-height:44px;gap:0}
+  body[data-ui-theme="royal-forest"] .app-shell .brand-mark{width:26px;height:26px;border-radius:7px;box-shadow:none}
+  body[data-ui-theme="royal-forest"] .app-shell .brand-copy strong{font:600 16px/1.3 system-ui;color:var(--ink);letter-spacing:.01em}
+  body[data-ui-theme="royal-forest"] .brand-copy small{display:none}
+  body[data-ui-theme="royal-forest"] .app-shell .mobile-switch{
+    padding:0;gap:0;flex-basis:45px;height:45px;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    border-bottom:1px solid #ffffff25!important
+  }
+  body[data-ui-theme="royal-forest"] .mobile-switch .mobile-tab{
+    font:500 13px/1.3 system-ui;color:var(--soft-ink)!important;border:0!important;border-radius:0!important;
+    background:none!important;box-shadow:none!important;padding:0;white-space:nowrap
+  }
+  body[data-ui-theme="royal-forest"] .mobile-switch .mobile-tab[aria-pressed="true"]{
+    color:var(--warm)!important;box-shadow:inset 0 -2px var(--warm)!important;font-weight:650
+  }
+  body[data-ui-theme="royal-forest"] .mobile-switch .mobile-tab>span[aria-hidden],
+  body[data-ui-theme="royal-forest"] #readerPanel :is(#libraryJumpBtn,#immersiveEnterSecondary,#storyArt:has(#currentCover[hidden]),.pulse-dot){display:none!important}
+  body[data-ui-theme="royal-forest"] .app-shell #readerPanel{padding:0!important;gap:0}
+  body[data-ui-theme="royal-forest"] #readerPanel .now-playing{padding:13px 1px 4px!important;gap:6px;margin:0!important;align-items:center}
+  body[data-ui-theme="royal-forest"] #readerPanel .now-kicker{color:var(--soft-ink);font-size:12px;font-weight:500}
+  body[data-ui-theme="royal-forest"] #readerPanel #currentTitle{font-size:clamp(17px,4.6vw,21px);line-height:1.42;letter-spacing:.015em;margin:4px 0 0;font-weight:650;color:var(--ink);text-wrap:pretty}
+  body[data-ui-theme="royal-forest"] #readerPanel #storyArt{width:38px;height:50px;border:0;box-shadow:none}
+  body[data-ui-theme="royal-forest"] #readerPanel #deleteBtn{
+    width:44px;height:44px;background:none!important;box-shadow:none!important;border:0!important;color:#dac5bf;font-size:17px
+  }
+  body[data-ui-theme="royal-forest"] #readerPanel .lyrics-toolbar{border:0;padding:0;margin:0;gap:4px}
+  body[data-ui-theme="royal-forest"] .lyrics-heading :is(strong,small){font-size:12px;font-weight:500;color:var(--soft-ink)}
+  body[data-ui-theme="royal-forest"] .app-shell .pt-ui-toggle{
+    min-height:44px!important;color:#dce7e8;background:none!important;box-shadow:none!important;border:0!important;
+    font:500 12px/1.2 system-ui;padding:0 4px!important;
+  }
+  body[data-ui-theme="royal-forest"] .app-shell .pt-ui-toggle[aria-expanded="true"]{color:var(--warm)}
+  body[data-ui-theme="royal-forest"] #readerPanel #lyricsWindow{
+    background:rgba(6,17,25,var(--f54c-subtitle-alpha,.56))!important;border:0!important;border-radius:14px!important;
+    padding-inline:10px;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);
+    -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)
+  }
+  body[data-ui-theme="royal-forest"] #lyricsWindow .lyric-line{padding-block:9px;color:#ced6db;text-shadow:0 1px 3px #0008}
+  body[data-ui-theme="royal-forest"] #lyricsWindow .lyric-line.active{
+    color:var(--warm)!important;font-weight:650;text-shadow:0 1px 4px #0008!important;background:transparent!important
+  }
+  body[data-ui-theme="royal-forest"] #readerPanel .player-bottom{padding:2px 2px 0!important}
+  body[data-ui-theme="royal-forest"] #readerPanel .time-line{color:var(--soft-ink);font:500 12px/1.2 system-ui;font-variant-numeric:tabular-nums}
+  body[data-ui-theme="royal-forest"] #readerPanel .playbar{padding:0!important;gap:4px!important}
+  body[data-ui-theme="royal-forest"] #readerPanel .speed-settings.pt-ui-speed-compact{padding:0!important;max-width:100%!important}
+  body[data-ui-theme="royal-forest"] #readerPanel :is(#ptUiSpeedToggle,#ptUiPlayModeSelect){
+    min-height:44px!important;font-size:13px!important;color:#d9e2e3;background:transparent!important;box-shadow:none!important;
+    border:0!important;padding:0 4px!important;
+  }
+  body[data-ui-theme="royal-forest"] #ptUiPlayModeSelect option{background:#142531}
+  body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator{margin:0!important;padding:4px!important;min-height:28px;font-size:11px!important}
+  body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator[data-state="local"]{color:#a9bdc4}
+  /* Abbreviate only the static iOS hint. Keep the full title, accessible name,
+     sync dialog and all live warnings, success and error messages intact. */
+  body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator[data-state="local"][title^="iPhone／不支援此 API"]{font-size:0!important}
+  body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator[data-state="local"][title^="iPhone／不支援此 API"]::after{
+    content:"進度僅存本機 · 同步設定";font:400 11px/1.3 system-ui
+  }
+  body[data-ui-theme="royal-forest"] #immersiveMode .im-transport-card{background:#07161cb8!important;border:0!important}
+  body[data-ui-theme="royal-forest"] #immersiveMode .im-speed{background:none!important;border:none!important}
+}
+
+/* Reuse the base player's play/pause masks. Both transports read data-playing
+   from the existing audio UI. Skip digits stay upright in either direction. */
+@media(max-width:850px){
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport){
+    display:flex!important;justify-content:space-evenly!important;align-items:center!important;
+    width:100%!important;gap:clamp(2px,1.8vw,12px)!important;max-width:420px;margin-inline:auto
+  }
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(#playBtn,#imPlay,#prevBtn,#imPrev,#nextBtn,#imNext,#backBtn,#imBack,#aheadBtn,#imAhead){
+    position:relative!important;display:grid!important;place-items:center!important;
+    width:var(--phone-size,44px)!important;height:var(--phone-size,44px)!important;flex:0 0 var(--phone-size,44px)!important;
+    background:var(--phone-bg,transparent)!important;color:var(--phone-fg,#f6f6ef)!important;
+    box-shadow:none!important;padding:0!important;border:none!important;border-radius:50%!important;
+    opacity:1!important;filter:none!important;transform:none!important;animation:none!important
+  }
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]>*{display:none!important}
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]::before{
+    content:""!important;display:block!important;position:absolute!important;inset:50% auto auto 50%!important;
+    width:var(--phone-symbol,23px)!important;height:var(--phone-symbol,23px)!important;
+    background:currentColor!important;transform:translate(-50%,-50%) var(--phone-flip,scaleX(1))!important;
+    -webkit-mask:var(--phone-mask,none) center/contain no-repeat!important;mask:var(--phone-mask,none) center/contain no-repeat!important;
+    clip-path:var(--phone-shape,none);pointer-events:none
+  }
+  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#playBtn,#imPlay){
+    --phone-size:58px;--phone-symbol:32px;--phone-mask:var(--pt-basic-play);--phone-fg:#10212a;--phone-bg:#f5e5c3
+  }
+  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#playBtn,#imPlay)[data-playing="true"]{--phone-mask:var(--pt-basic-pause)}
+  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#prevBtn,#imPrev,#nextBtn,#imNext){
+    --phone-shape:polygon(9% 10%,21% 10%,21% 48%,88% 6%,88% 94%,21% 52%,21% 90%,9% 90%)
+  }
+  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#nextBtn,#imNext,#aheadBtn,#imAhead){--phone-flip:scaleX(-1)}
+  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#backBtn,#imBack,#aheadBtn,#imAhead){
+    --phone-mask:var(--pt-basic-back);--phone-symbol:31px
+  }
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>:is(#backBtn,#imBack,#aheadBtn,#imAhead)>small{
+    position:absolute!important;display:block!important;inset:50% auto auto 50%!important;transform:translate(-50%,-46%)!important;
+    font:650 11px/1 system-ui!important;letter-spacing:-.04em!important;opacity:1!important;
+    color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;
+    padding:0!important;margin:0!important;min-width:0!important;pointer-events:none
+  }
+  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(:disabled,:active){
+    --phone-fg:#a1aeb2;--phone-bg:#ffffff0d
+  }
+}
