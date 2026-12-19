@@ -179,7 +179,7 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#readerPanel
     background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
   }
   body[data-ui-theme="royal-forest"] .app-shell .topbar.pt-ui-header{padding:0 2px;min-height:44px;gap:0}
-  body[data-ui-theme="royal-forest"] .app-shell .brand-mark{width:26px;height:26px;border-radius:7px;box-shadow:none}
+  body[data-ui-theme="royal-forest"] .app-shell .brand-mark{width:26px;height:26px;flex-basis:26px;border-radius:7px;box-shadow:none}
   body[data-ui-theme="royal-forest"] .app-shell .brand-copy strong{font:600 16px/1.3 system-ui;color:var(--ink);letter-spacing:.01em}
   body[data-ui-theme="royal-forest"] .brand-copy small{display:none}
   body[data-ui-theme="royal-forest"] .app-shell .mobile-switch{
@@ -271,10 +271,11 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#readerPanel
   }
   body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#nextBtn,#imNext,#aheadBtn,#imAhead){--phone-flip:scaleX(-1)}
   body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#backBtn,#imBack,#aheadBtn,#imAhead){
-    --phone-mask:var(--pt-basic-back);--phone-symbol:31px
+    /* The standard skip arc runs below its viewBox. Keep the circle inside the mobile mask. */
+    --phone-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-1%2064%2066%22%20fill%3D%22white%22%3E%3Cpath%20d%3D%22M32%202v6a27%2027%200%201%201-27%2027h5a22%2022%200%201%200%2022-22v6L20%2010.5z%22%2F%3E%3C%2Fsvg%3E");--phone-symbol:31px
   }
   html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>:is(#backBtn,#imBack,#aheadBtn,#imAhead)>small{
-    position:absolute!important;display:block!important;inset:50% auto auto 50%!important;transform:translate(-50%,-46%)!important;
+    position:absolute!important;display:block!important;inset:50% auto auto 50%!important;transform:translate(-50%,-39%)!important;
     font:650 11px/1 system-ui!important;letter-spacing:-.04em!important;opacity:1!important;
     color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;
     padding:0!important;margin:0!important;min-width:0!important;pointer-events:none
@@ -282,4 +283,13 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#readerPanel
   html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(:disabled,:active){
     --phone-fg:#a1aeb2;--phone-bg:#ffffff0d
   }
+}
+
+@media(max-width:850px) and (orientation:portrait) and (max-height:640px){
+  body[data-ui-theme="royal-forest"] #readerPanel .now-playing{padding-block:5px 0!important}
+  body[data-ui-theme="royal-forest"] #readerPanel #currentTitle{font-size:16px;line-height:1.3;margin-top:2px}
+  body[data-ui-theme="royal-forest"] #readerPanel #lyricsWindow{min-height:106px;flex:1 0 106px}
+  body[data-ui-theme="royal-forest"] #lyricsWindow .lyric-line{padding-block:5px}
+  body[data-ui-theme="royal-forest"] #readerPanel .playbar{gap:0!important}
+  body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator{min-height:26px}
 }

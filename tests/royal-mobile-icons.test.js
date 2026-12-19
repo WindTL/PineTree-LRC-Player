@@ -17,7 +17,7 @@ for(const ids of [['playBtn','imPlay'],['backBtn','imBack'],['aheadBtn','imAhead
 assert.match(css,/\[data-playing="true"\]\{--phone-mask:var\(--pt-basic-pause\)/);
 assert.match(css,/--phone-mask:var\(--pt-basic-play\)/);
 assert.match(css,/\.im-transport\)>button::after\s*\{\s*content:none!important;display:none!important/);
-assert.ok(css.indexOf('data-rf-mobile-icons="simple"')>css.lastIndexOf('@media(max-width:850px)'));
+assert.ok(css.indexOf('data-rf-mobile-icons="simple"')>css.indexOf('@media(max-width:850px)',css.indexOf('Reuse the base player')));
 for(const name of ['play','pause','back'])assert.ok(read('themes/base-controls/standard-v4400.css').includes('--pt-basic-'+name+': url('));
 new vm.Script(read('docs/royal-mobile.html').split('<script>')[1].split('</script>')[0]);
 console.log('PASS mobile icon preference, legacy defaults, theme cleanup and transport CSS contracts');
