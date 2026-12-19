@@ -6,7 +6,7 @@ const css=read('themes/royal-flagship/refinement-f4.css');
 const html=read('index.html');
 const ctx={document:{body:{dataset:{},style:{setProperty(){},removeProperty(){}}}},royal:()=>true};
 vm.runInNewContext(src.slice(src.indexOf('const defaults='),src.indexOf('let config;'))+'let config;\n'+src.slice(src.indexOf('function applyComfort'),src.indexOf('function setFields'))+'this.set=v=>{config=valid(v);applyComfort()}',ctx);
-for(const [input,style] of [[{},'simple'],[{mobileIcons:'bad'},'simple'],[{mobileIcons:'classic'},'classic'],[{signature:false},'simple']]){
+for(const [input,style] of [[{},'classic'],[{mobileIcons:'bad'},'classic'],[{mobileIcons:'simple'},'simple'],[{mobileIcons:'classic'},'classic'],[{signature:false},'classic']]){
  ctx.set(input);assert.equal(ctx.document.body.dataset.rfMobileIcons,style);assert.equal(ctx.document.body.dataset.rfSignature,input.signature===false?'off':'on');
 }
 ctx.royal=()=>false;ctx.set({});assert.deepEqual(ctx.document.body.dataset,{});
@@ -20,4 +20,4 @@ assert.match(css,/\.im-transport\)>button::after\s*\{\s*content:none!important;d
 assert.ok(css.indexOf('data-rf-mobile-icons="simple"')>css.indexOf('@media(max-width:850px)',css.indexOf('Reuse the base player')));
 for(const name of ['play','pause','back'])assert.ok(read('themes/base-controls/standard-v4400.css').includes('--pt-basic-'+name+': url('));
 new vm.Script(read('docs/royal-mobile.html').split('<script>')[1].split('</script>')[0]);
-console.log('PASS mobile icon preference, legacy defaults, theme cleanup and transport CSS contracts');
+console.log('PASS mobile icon preference, Royal reading defaults, theme cleanup and transport CSS contracts');
