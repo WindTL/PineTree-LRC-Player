@@ -1,13 +1,16 @@
-/* Royal Guardian Engine F7.13 — presentation only; never controls audio. */
+/* Royal Guardian Engine F7.14 — presentation only; never controls audio. */
 (()=>{
 'use strict';
 const KEY='pinetree-royal-guardian-local-v1', THEME='royal-forest';
-const defaults={enabled:true,guardian:'A',season:'auto',speed:'balanced',mobileHeight:64,desktopHeight:80,progressLayout:'compact',chronosMode:'clock',eco:false};
+const defaults={enabled:true,guardian:'A',season:'auto',speed:'balanced',mobileHeight:64,desktopHeight:80,progressLayout:'compact',chronosMode:'static',chronosModeRevision:1,eco:false};
 const cycles={slow:2400,balanced:1800,dynamic:1200},sizes=[32,48,64,80,96];
 const $=id=>document.getElementById(id),catalog=window.RoyalGuardianCatalog;
 const media=matchMedia('(prefers-reduced-motion: reduce)'), mobile=matchMedia('(max-width: 720px)');
-function validate(v={}){v=v&&typeof v==='object'?v:{};return {enabled:typeof v.enabled==='boolean'?v.enabled:defaults.enabled,guardian:['A','B','C','D'].includes(v.guardian)?v.guardian:'A',season:['auto','SP','SU','AU','WI'].includes(v.season)?v.season:'auto',speed:Object.prototype.hasOwnProperty.call(cycles,v.speed)?v.speed:'balanced',mobileHeight:sizes.includes(Number(v.mobileHeight))?Number(v.mobileHeight):64,desktopHeight:sizes.includes(Number(v.desktopHeight))?Number(v.desktopHeight):80,progressLayout:v.progressLayout==='full'?'full':'compact',chronosMode:['clock','ornamental','static'].includes(v.chronosMode)?v.chronosMode:(v.chronosSpin===false?'static':'clock'),eco:v.eco===true};}
-let config;try{config=validate(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(_){config=validate();}
+function validate(v={}){v=v&&typeof v==='object'?v:{};return {enabled:typeof v.enabled==='boolean'?v.enabled:defaults.enabled,guardian:['A','B','C','D'].includes(v.guardian)?v.guardian:'A',season:['auto','SP','SU','AU','WI'].includes(v.season)?v.season:'auto',speed:Object.prototype.hasOwnProperty.call(cycles,v.speed)?v.speed:'balanced',mobileHeight:sizes.includes(Number(v.mobileHeight))?Number(v.mobileHeight):64,desktopHeight:sizes.includes(Number(v.desktopHeight))?Number(v.desktopHeight):80,progressLayout:v.progressLayout==='full'?'full':'compact',chronosMode:['clock','ornamental','static'].includes(v.chronosMode)?v.chronosMode:defaults.chronosMode,chronosModeRevision:defaults.chronosModeRevision,eco:v.eco===true};}
+// F7.14: restore the exact F7.12 original art once on upgrade; keep every other
+// stored setting. Explicit mode selections made after this migration persist.
+function loadConfig(raw){const v=raw&&typeof raw==='object'?raw:{};return validate(v.chronosModeRevision===defaults.chronosModeRevision?v:{...v,chronosMode:defaults.chronosMode});}
+let config;try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');config=loadConfig(raw);if(raw?.chronosModeRevision!==defaults.chronosModeRevision){localStorage.setItem(KEY,JSON.stringify(config));}}catch(_){config=config||validate();}
 const mounts=[['seekScene','seekBar'],['imProgressScene','imSeek']].map(([sid,rid])=>{const scene=$(sid), range=$(rid),cv=document.createElement('canvas');cv.className='rg-canvas';cv.hidden=true;cv.setAttribute('aria-hidden','true');const dial=document.createElement('span');dial.className='rg-chronos-dial';dial.hidden=true;dial.setAttribute('aria-hidden','true');for(const cl of ['rg-chronos-hour','rg-chronos-minute','rg-chronos-hub']){const hand=document.createElement('i');hand.className=cl;dial.append(hand);}scene.append(cv,dial);return {scene,range,cv,dial,ctx:cv.getContext('2d'),frame:-1};});
 let active=null, pending=null, failed=null, token=0, raf=0, elapsed=0, last=null, shown=-1, drawCount=0, observer, resizeObserver, lastTheme=false, disposed=false, suspended=false, tickCount=0, renderCount=0;
 const audio=$('audio');
