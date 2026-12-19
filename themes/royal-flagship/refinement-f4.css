@@ -132,3 +132,33 @@ body[data-ui-theme="royal-forest"] .f4-quick-select{
 body[data-ui-theme="royal-forest"] .f4-quick-select option{color:#f1dbab;background:#132e24}
 body[data-ui-theme="royal-forest"] .f4-quick-select:focus-visible{outline:2px solid #f8dda0;outline-offset:2px}
 @media(max-width:720px){body[data-ui-theme="royal-forest"] .f4-quick-select{font-size:11px;padding:4px 7px}}
+
+/* F7.4 — reading-first transport. Keep the lyric viewport and the controls
+   separate in normal flow; never overlay the lyric text. */
+body[data-ui-theme="royal-forest"] .player-bottom{padding:4px 6px!important;min-width:0}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .app-shell .player-bottom{
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:0;align-items:center
+}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom> :not(.theme-particles){grid-column:1/-1}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom>.pt-ui-context-row{grid-column:1;grid-row:1;min-width:0}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom>.time-line{grid-column:2;grid-row:1;min-width:0;gap:6px}
+body[data-ui-theme="royal-forest"] .time-line>time{flex:none;white-space:nowrap}
+body[data-ui-theme="royal-forest"] .time-line>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+body[data-ui-theme="royal-forest"] #seekBar{display:block;margin:0;min-height:24px}
+body[data-ui-theme="royal-forest"] #imProgressScene{margin:2px 2px 5px}
+body[data-ui-theme="royal-forest"] #readerPanel{overflow-y:auto}
+body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:clamp(150px,26vh,220px);flex:1 1 0}
+@media(min-width:721px) and (pointer:fine){
+  body[data-ui-theme="royal-forest"] #ptUiToggle-context{min-height:32px;padding:4px 10px}
+  body[data-ui-theme="royal-forest"] .f4-quick-select{min-height:32px;padding:4px 8px}
+}
+@media(max-width:720px){
+  body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:clamp(140px,24vh,180px);flex:1 0 140px}
+  body[data-ui-theme="royal-forest"].pt-ui-hide-context .app-shell .player-bottom{column-gap:6px}
+  body[data-ui-theme="royal-forest"] #ptUiToggle-context{min-height:44px}
+}
+@media(max-height:700px) and (min-width:721px){
+  body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:68px!important;height:68px!important;flex-basis:68px!important}
+  body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
+  body[data-ui-theme="royal-forest"] .playbar{padding:2px 0}
+}
