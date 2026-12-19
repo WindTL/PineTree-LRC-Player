@@ -35,9 +35,9 @@ body[data-ui-theme="royal-forest"] #rg-settings :is(button,select){min-height:44
 body[data-ui-theme="royal-forest"] #rg-settings .rg-field{min-height:38px;gap:8px}
 body[data-ui-theme="royal-forest"] #rg-settings .rg-field select{max-width:60%;min-width:0}
 body[data-ui-theme="royal-forest"] #rg-settings .rg-card{box-shadow:none!important;border-radius:12px}
-body[data-ui-theme="royal-forest"] .f4-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;min-width:0}
-.f4-quick,.f4-index,.f4-status{display:none}
-body[data-ui-theme="royal-forest"] .f4-quick button,body[data-ui-theme="royal-forest"] .f4-index button{border:1px solid #cdb47b55;border-radius:10px;background:#132e24;color:#f1dbab;font:inherit;font-size:12px;min-height:44px;padding:6px 10px;cursor:pointer}
+
+.f4-index,.f4-status{display:none}
+body[data-ui-theme="royal-forest"] .f4-index button{border:1px solid #cdb47b55;border-radius:10px;background:#132e24;color:#f1dbab;font:inherit;font-size:12px;min-height:44px;padding:6px 10px;cursor:pointer}
 body[data-ui-theme="royal-forest"] .f4-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 body[data-ui-theme="royal-forest"] .f4-status{display:block;color:var(--f4-muted);font-size:12px;line-height:1.6}
 body[data-ui-theme="royal-forest"] #themeDialog .dialog-head{position:sticky;top:0;z-index:5;background:#0b211a;padding-block:10px}
@@ -52,15 +52,15 @@ body[data-ui-theme="royal-forest"] :is(.transport,.im-transport){gap:8px}
 body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:68px!important;height:68px!important;flex-basis:68px!important}
 body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
 body[data-ui-theme="royal-forest"] .im-lyrics{min-height:150px}
-body[data-ui-theme="royal-forest"] .f4-quick{gap:4px;margin:4px 0}
-body[data-ui-theme="royal-forest"] .f4-quick button{font-size:11px;padding:4px 7px;min-height:44px}
+
+
 body[data-ui-theme="royal-forest"] #themeDialog{width:100%;max-height:100dvh}
 }
 @media(max-height:500px) and (orientation:landscape){body[data-ui-theme="royal-forest"] .im-main{overflow-y:auto}body[data-ui-theme="royal-forest"] .im-heading h1{font-size:25px}body[data-ui-theme="royal-forest"] .im-lyrics{min-height:130px}body[data-ui-theme="royal-forest"] .im-footer{flex-wrap:wrap}}
 /* Second pass: reserve reading space on compact portrait screens. Keep native controls and scroll access. */
 body[data-ui-theme="royal-forest"] .im-speed{background:#0a241a!important;border:1px solid var(--f4-edge)!important;box-shadow:none!important}
 body[data-ui-theme="royal-forest"] .im-lyrics .im-lyric.active{color:#fff4d6!important;text-shadow:0 2px 5px #000!important}
-body[data-ui-theme="royal-forest"] .f4-quick button:hover,body[data-ui-theme="royal-forest"] .f4-index button:hover{background:#234437}
+body[data-ui-theme="royal-forest"] .f4-index button:hover{background:#234437}
 @media(max-width:720px){
 body[data-ui-theme="royal-forest"] .app-shell{height:100dvh;min-height:0;gap:6px;padding-bottom:max(6px,env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
 body[data-ui-theme="royal-forest"] #readerPanel{padding:8px!important;gap:0;overflow-y:auto}
@@ -109,8 +109,8 @@ body[data-ui-theme="royal-forest"] :is(#imPrev,#imNext,#imBack,#imAhead){width:4
 body[data-ui-theme="royal-forest"] .im-speed{width:100%;padding:3px 6px!important;gap:0!important}
 body[data-ui-theme="royal-forest"] .im-speed>label{font-size:11px!important}
 body[data-ui-theme="royal-forest"] .im-speed-presets{display:none}
-body[data-ui-theme="royal-forest"] .im-audio .f4-quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;margin:2px 0;gap:4px}
-body[data-ui-theme="royal-forest"] .im-audio .f4-quick button{flex:none;font-size:10px;padding:3px 5px}
+
+
 body[data-ui-theme="royal-forest"] .im-footer{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start;gap:4px!important}
 body[data-ui-theme="royal-forest"] .im-footer button{flex:none;min-height:44px;white-space:nowrap}
 }
@@ -119,3 +119,46 @@ body[data-ui-theme="royal-forest"] .im-footer button{flex:none;min-height:44px;w
 body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line){padding-block:0!important;box-sizing:border-box}
 body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::before,body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::after{content:'';display:block;pointer-events:none;height:var(--lyrics-pad-start,24px)}
 body[data-ui-theme="royal-forest"] #lyricsWindow:has(.lyric-line)::after{height:var(--lyrics-pad-end,24px)}
+
+/* Royal quick settings: one native dropdown, inside the existing folded region.
+   Native menus escape the horizontal scrollport and stay usable on iOS. */
+.f4-quick-select{display:none!important}
+body[data-ui-theme="royal-forest"] .f4-quick-select{
+  display:block!important;flex:0 0 auto;min-width:0;max-width:100%;
+  min-height:44px;padding:6px 10px;font:inherit;font-size:12px;
+  color:#f1dbab;background:#132e24;border:1px solid #cdb47b55;
+  border-radius:10px;cursor:pointer;color-scheme:dark;
+}
+body[data-ui-theme="royal-forest"] .f4-quick-select option{color:#f1dbab;background:#132e24}
+body[data-ui-theme="royal-forest"] .f4-quick-select:focus-visible{outline:2px solid #f8dda0;outline-offset:2px}
+@media(max-width:720px){body[data-ui-theme="royal-forest"] .f4-quick-select{font-size:11px;padding:4px 7px}}
+
+/* F7.4 — reading-first transport. Keep the lyric viewport and the controls
+   separate in normal flow; never overlay the lyric text. */
+body[data-ui-theme="royal-forest"] .player-bottom{padding:4px 6px!important;min-width:0}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .app-shell .player-bottom{
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:0;align-items:center
+}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom> :not(.theme-particles){grid-column:1/-1}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom>.pt-ui-context-row{grid-column:1;grid-row:1;min-width:0}
+body[data-ui-theme="royal-forest"].pt-ui-hide-context .player-bottom>.time-line{grid-column:2;grid-row:1;min-width:0;gap:6px}
+body[data-ui-theme="royal-forest"] .time-line>time{flex:none;white-space:nowrap}
+body[data-ui-theme="royal-forest"] .time-line>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+body[data-ui-theme="royal-forest"] #seekBar{display:block;margin:0;min-height:24px}
+body[data-ui-theme="royal-forest"] #imProgressScene{margin:2px 2px 5px}
+body[data-ui-theme="royal-forest"] #readerPanel{overflow-y:auto}
+body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:clamp(150px,26vh,220px);flex:1 1 0}
+@media(min-width:721px) and (pointer:fine){
+  body[data-ui-theme="royal-forest"] #ptUiToggle-context{min-height:32px;padding:4px 10px}
+  body[data-ui-theme="royal-forest"] .f4-quick-select{min-height:32px;padding:4px 8px}
+}
+@media(max-width:720px){
+  body[data-ui-theme="royal-forest"] #lyricsWindow{min-height:clamp(140px,24vh,180px);flex:1 0 140px}
+  body[data-ui-theme="royal-forest"].pt-ui-hide-context .app-shell .player-bottom{column-gap:6px}
+  body[data-ui-theme="royal-forest"] #ptUiToggle-context{min-height:44px}
+}
+@media(max-height:700px) and (min-width:721px){
+  body[data-ui-theme="royal-forest"] :is(#playBtn,#imPlay){width:68px!important;height:68px!important;flex-basis:68px!important}
+  body[data-ui-theme="royal-forest"] :is(#prevBtn,#nextBtn,#backBtn,#aheadBtn,#imPrev,#imNext,#imBack,#imAhead){width:44px!important;height:44px!important;flex-basis:44px!important}
+  body[data-ui-theme="royal-forest"] .playbar{padding:2px 0}
+}
