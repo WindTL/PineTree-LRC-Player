@@ -601,3 +601,69 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transpor
   body[data-ui-theme="royal-forest"] #readerPanel .playbar{gap:0!important}
   body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator{min-height:26px}
 }
+
+/* F7.10 — Royal Chronos. One native range; the canvas never captures a touch.
+   Both reading screens share the 30×34px pocket-watch optical anchor. */
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek){
+  --rg-fill:var(--seek-progress,0%);
+  -webkit-appearance:none!important;appearance:none!important;box-sizing:border-box;
+  display:block;width:100%;height:34px!important;min-height:34px!important;
+  padding:0!important;margin:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;border-radius:0!important;cursor:pointer;
+}
+html body[data-ui-theme="royal-forest"] #immersiveMode #imSeek{--rg-fill:var(--im-percent,0%)}
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-webkit-slider-runnable-track{
+  box-sizing:border-box;height:6px;border:1px solid #cbb97a99;border-radius:12px;
+  background:linear-gradient(180deg,#ffffff36,transparent 58%,#0005),linear-gradient(90deg,#50b998 0%,#e7d28e var(--rg-fill),#102d29 var(--rg-fill),#102d29 100%);
+  box-shadow:0 1px 2px #001610a0,inset 0 1px 1px #e3f9bd44;
+}
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-moz-range-track{
+  box-sizing:border-box;height:6px;border:1px solid #cbb97a99;border-radius:12px;
+  background:linear-gradient(180deg,#ffffff36,transparent 58%,#0005),linear-gradient(90deg,#50b998 0%,#e7d28e var(--rg-fill),#102d29 var(--rg-fill),#102d29 100%);
+  box-shadow:0 1px 2px #001610a0,inset 0 1px 1px #e3f9bd44;
+}
+/* Original CSS-painted timepiece, sharp at native scale and at high DPR.
+   Four gem indices: spring mint, summer emerald, autumn gold, winter ice.
+   The fixed ornamental 10:10 hands are not a clock or playback indicator.
+   The art centre and native travel centre are both (15px,17px). */
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek){
+  --rg-chronos-art:
+    radial-gradient(circle,#fff9d5 0 1px,#b18a46 1.05px 1.55px,transparent 1.7px) center center/4px 4px no-repeat,
+    linear-gradient(45deg,transparent 40%,#f5d990 42% 58%,transparent 60%) 9px 11px/6px 6px no-repeat,
+    linear-gradient(135deg,transparent 42%,#fff4c0 44% 56%,transparent 58%) 15px 9px/8px 8px no-repeat,
+    radial-gradient(circle,#d3ffcb 0 .8px,#72d5a5 .95px 1.25px,transparent 1.5px) center 6.5px/3px 3px no-repeat,
+    radial-gradient(circle,#78ffd1 0 .8px,#20a878 .95px 1.25px,transparent 1.5px) 22.5px center/3px 3px no-repeat,
+    radial-gradient(circle,#fff0a6 0 .8px,#c98d3c .95px 1.25px,transparent 1.5px) center 24.5px/3px 3px no-repeat,
+    radial-gradient(circle,#dcf6ff 0 .8px,#78bad2 .95px 1.25px,transparent 1.5px) 4.5px center/3px 3px no-repeat,
+    radial-gradient(ellipse at 35% 22%,#e8fff5bf 0%,#8ef3cb38 28%,transparent 60%) center center/18px 18px no-repeat,
+    radial-gradient(circle,#287e62 0 4px,#0e5947 6px,#092f2b 8.9px,#1f8968 9.45px,transparent 9.8px) center center/20px 20px no-repeat,
+    radial-gradient(circle,#082e29 0 9.6px,#d0ad65 9.7px 10.55px,#6c4e25 10.6px 10.9px,#f7dd9a 11px 11.55px,#b48742 11.65px 12.5px,#fff0c2 12.55px 12.95px,transparent 13.2px) center center/27px 27px no-repeat,
+    radial-gradient(circle,transparent 0 1.1px,#fff0b5 1.2px 1.9px,#c29451 2px 2.4px,transparent 2.65px) center 0/6px 6px no-repeat,
+    linear-gradient(90deg,#795825,#ebc674 28%,#fff1b1 48%,#ad803e 80%,#785723) center 3px/7px 4px no-repeat;
+}
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;width:30px;height:34px;margin-top:-15px;
+  border:0;border-radius:0;background:var(--rg-chronos-art);box-shadow:none;
+  filter:drop-shadow(0 1px 1px #00140edb) drop-shadow(0 0 2px #e6c77a44);
+}
+html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-moz-range-thumb{
+  box-sizing:border-box;width:30px;height:34px;border:0;border-radius:0;background:var(--rg-chronos-art);box-shadow:none;
+  filter:drop-shadow(0 1px 1px #00140edb) drop-shadow(0 0 2px #e6c77a44);
+}
+html body[data-ui-theme="royal-forest"] :is(#seekScene,#imProgressScene) .rg-canvas{
+  pointer-events:none!important;filter:brightness(1.08) contrast(1.035) drop-shadow(0 1px 2px #00150fbd) drop-shadow(0 0 3px #b3f3dc40);
+}
+html body[data-ui-theme="royal-forest"] #imProgressScene .im-progress-shimmer{display:none!important}
+html body[data-ui-theme="royal-forest"] :is(#seekBar,#imSeek):focus-visible{outline:2px solid #f8daa0;outline-offset:2px;border-radius:9px!important}
+
+/* F7.11 — strong active captions, including Safari's CJK font fallback.
+   Keep the user's font size, line-height, wrapping, and gold highlight. */
+html body[data-ui-theme="royal-forest"] :is(#lyricsWindow .lyric-line,#imLyrics>.im-lyric):not(.active){
+  font-weight:400!important;
+  -webkit-text-stroke:0 transparent!important;
+}
+html body[data-ui-theme="royal-forest"] :is(#lyricsWindow .lyric-line,#imLyrics>.im-lyric).active{
+  font-weight:800!important;
+  font-synthesis:weight;
+  -webkit-text-stroke:.25px currentColor!important;
+}

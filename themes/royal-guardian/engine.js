@@ -1,4 +1,4 @@
-/* Royal Guardian Engine local RC D1. Presentation only: reads existing UI, never controls audio. */
+/* Royal Guardian Engine F7.10 — presentation only; never controls audio. */
 (()=>{
 'use strict';
 const KEY='pinetree-royal-guardian-local-v1', THEME='royal-forest';
@@ -11,8 +11,21 @@ let config;try{config=validate(JSON.parse(localStorage.getItem(KEY)||'{}'));}cat
 const mounts=[['seekScene','seekBar'],['imProgressScene','imSeek']].map(([sid,rid])=>{const scene=$(sid), range=$(rid),cv=document.createElement('canvas');cv.className='rg-canvas';cv.hidden=true;cv.setAttribute('aria-hidden','true');scene.append(cv);return {scene,range,cv,ctx:cv.getContext('2d'),frame:-1};});
 let active=null, pending=null, failed=null, token=0, raf=0, elapsed=0, last=null, shown=-1, drawCount=0, observer, resizeObserver, lastTheme=false, disposed=false, suspended=false, tickCount=0, renderCount=0;
 const audio=$('audio');
-function progressHeight(isMobile){const full=isMobile?config.mobileHeight:config.desktopHeight;return config.progressLayout==='full'?full:Math.min(full,isMobile?36:44);}
+function progressHeight(isMobile){const full=isMobile?config.mobileHeight:config.desktopHeight;return config.progressLayout==='full'?full:Math.min(full,isMobile?48:56);}
 function progressScale(isMobile,visible,cropHeight,cropWidth,sceneWidth){const target=progressHeight(isMobile);return Math.min(target/visible,config.progressLayout==='compact'?(target+4)/cropHeight:Infinity,Math.max(0,(sceneWidth-4)/cropWidth));}
+// The Chronos slider has a 30px native travel width and 34px height.
+// Align the optical union above the watch crown and the real slider centre.
+const watchHalfWidth=15,watchHalfHeight=17;
+function progressGeometry(item,scale,sceneWidth,trackLeft,trackWidth,trackTop,trackHeight,p){
+ const [cx,cy,cr,cb]=item.crop,[ux,,ur,ub]=item.union;
+ const width=(cr-cx)*scale,height=(cb-cy)*scale;
+ const anchorX=((ux+ur)/2-cx)*scale,anchorY=(ub-cy)*scale;
+ const radius=Math.min(watchHalfWidth,trackWidth/2);
+ const x=trackLeft+radius+Math.max(0,trackWidth-2*radius)*p;
+ const left=Math.min(Math.max(0,sceneWidth-width),Math.max(0,x-anchorX));
+ const top=Math.max(0,trackTop+trackHeight/2-watchHalfHeight-1-anchorY);
+ return {width,height,left,top,reserve:Math.ceil(anchorY+1),x};
+}
 const monthFormat=new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'America/Toronto'});
 function season(){if(window.RoyalClimate)return window.RoyalClimate.effectiveSeason(config.season);if(config.season!=='auto')return config.season;const m=Number(monthFormat.format(new Date()));return m>=3&&m<=5?'SP':m>=6&&m<=8?'SU':m>=9&&m<=11?'AU':'WI';}
 function royal(){return document.body.dataset.uiTheme===THEME;}
@@ -35,9 +48,11 @@ function render(){renderCount++;if(suspended||!royal()||!config.enabled||documen
  const sceneW=m.scene.clientWidth;
  if(sceneW<=0||!m.range.getClientRects().length){hide(m);return;}
  const scale=progressScale(mobile.matches,visibleH,h,w,sceneW);if(scale<=0){hide(m);return;}
- const dw=w*scale,dh=h*scale;const reserve=Math.ceil(dh+5);m.scene.style.setProperty('--rg-reserve',reserve+'px');m.scene.classList.add('rg-active');
- const rect=m.scene.getBoundingClientRect(), track=m.range.getBoundingClientRect();const x=track.left-rect.left+track.width*progress(m);const left=Math.min(Math.max(0,sceneW-dw),Math.max(0,x-dw/2));
- m.cv.style.width=dw+'px';m.cv.style.height=dh+'px';m.cv.style.left=left+'px';m.cv.style.top=Math.max(0,track.top-rect.top-dh-4)+'px';m.cv.hidden=false;
+ const reserve=progressGeometry(active.item,scale,sceneW,0,sceneW,0,34,0).reserve;
+ m.scene.style.setProperty('--rg-reserve',reserve+'px');m.scene.classList.add('rg-active');
+ const rect=m.scene.getBoundingClientRect(), track=m.range.getBoundingClientRect();
+ const g=progressGeometry(active.item,scale,sceneW,track.left-rect.left,track.width,track.top-rect.top,track.height,progress(m));
+ m.cv.style.width=g.width+'px';m.cv.style.height=g.height+'px';m.cv.style.left=g.left+'px';m.cv.style.top=g.top+'px';m.cv.hidden=false;
  const f=(active.code!==desired())?0:frame();shown=f;if(m.cv.width!==w||m.cv.height!==h){m.cv.width=w;m.cv.height=h;m.frame=-1;}
  if(m.frame!==f){m.ctx.clearRect(0,0,w,h);m.ctx.drawImage(active.img,(f%4)*256+crop[0],Math.floor(f/4)*160+crop[1],w,h,0,0,w,h);m.frame=f;drawCount++;}
 }
