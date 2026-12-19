@@ -602,12 +602,12 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transpor
   body[data-ui-theme="royal-forest"] #readerPanel #syncLiveIndicator{min-height:26px}
 }
 
-/* F7.10 — Royal Chronos. One native range; the canvas never captures a touch.
-   Both reading screens share the 30×34px pocket-watch optical anchor. */
+/* F7.12 — Royal Chronos Heirloom. Native range + independent optical dial.
+   Both reading screens share the 38×48px watch anchor. */
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek){
   --rg-fill:var(--seek-progress,0%);
   -webkit-appearance:none!important;appearance:none!important;box-sizing:border-box;
-  display:block;width:100%;height:34px!important;min-height:34px!important;
+  display:block;width:100%;height:40px!important;min-height:40px!important;
   padding:0!important;margin:0!important;border:0!important;background:transparent!important;
   box-shadow:none!important;border-radius:0!important;cursor:pointer;
 }
@@ -622,40 +622,55 @@ html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#se
   background:linear-gradient(180deg,#ffffff36,transparent 58%,#0005),linear-gradient(90deg,#50b998 0%,#e7d28e var(--rg-fill),#102d29 var(--rg-fill),#102d29 100%);
   box-shadow:0 1px 2px #001610a0,inset 0 1px 1px #e3f9bd44;
 }
-/* Original CSS-painted timepiece, sharp at native scale and at high DPR.
-   Four gem indices: spring mint, summer emerald, autumn gold, winter ice.
-   The fixed ornamental 10:10 hands are not a clock or playback indicator.
-   The art centre and native travel centre are both (15px,17px). */
-html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek){
-  --rg-chronos-art:
-    radial-gradient(circle,#fff9d5 0 1px,#b18a46 1.05px 1.55px,transparent 1.7px) center center/4px 4px no-repeat,
-    linear-gradient(45deg,transparent 40%,#f5d990 42% 58%,transparent 60%) 9px 11px/6px 6px no-repeat,
-    linear-gradient(135deg,transparent 42%,#fff4c0 44% 56%,transparent 58%) 15px 9px/8px 8px no-repeat,
-    radial-gradient(circle,#d3ffcb 0 .8px,#72d5a5 .95px 1.25px,transparent 1.5px) center 6.5px/3px 3px no-repeat,
-    radial-gradient(circle,#78ffd1 0 .8px,#20a878 .95px 1.25px,transparent 1.5px) 22.5px center/3px 3px no-repeat,
-    radial-gradient(circle,#fff0a6 0 .8px,#c98d3c .95px 1.25px,transparent 1.5px) center 24.5px/3px 3px no-repeat,
-    radial-gradient(circle,#dcf6ff 0 .8px,#78bad2 .95px 1.25px,transparent 1.5px) 4.5px center/3px 3px no-repeat,
-    radial-gradient(ellipse at 35% 22%,#e8fff5bf 0%,#8ef3cb38 28%,transparent 60%) center center/18px 18px no-repeat,
-    radial-gradient(circle,#287e62 0 4px,#0e5947 6px,#092f2b 8.9px,#1f8968 9.45px,transparent 9.8px) center center/20px 20px no-repeat,
-    radial-gradient(circle,#082e29 0 9.6px,#d0ad65 9.7px 10.55px,#6c4e25 10.6px 10.9px,#f7dd9a 11px 11.55px,#b48742 11.65px 12.5px,#fff0c2 12.55px 12.95px,transparent 13.2px) center center/27px 27px no-repeat,
-    radial-gradient(circle,transparent 0 1.1px,#fff0b5 1.2px 1.9px,#c29451 2px 2.4px,transparent 2.65px) center 0/6px 6px no-repeat,
-    linear-gradient(90deg,#795825,#ebc674 28%,#fff1b1 48%,#ad803e 80%,#785723) center 3px/7px 4px no-repeat;
-}
+/* Authentic original artwork: fixed engraved metal case and a separately
+   cropped emerald face. Only the inner face rotates; native range stays interactive. */
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;box-sizing:border-box;width:30px;height:34px;margin-top:-15px;
-  border:0;border-radius:0;background:var(--rg-chronos-art);box-shadow:none;
-  filter:drop-shadow(0 1px 1px #00140edb) drop-shadow(0 0 2px #e6c77a44);
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;width:38px;height:48px;margin-top:-22px;
+  border:0;border-radius:0;background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/100% 100% no-repeat;box-shadow:none;
+  filter:drop-shadow(0 1px 1px #00140eb0);
 }
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-moz-range-thumb{
-  box-sizing:border-box;width:30px;height:34px;border:0;border-radius:0;background:var(--rg-chronos-art);box-shadow:none;
-  filter:drop-shadow(0 1px 1px #00140edb) drop-shadow(0 0 2px #e6c77a44);
+  box-sizing:border-box;width:38px;height:48px;border:0;border-radius:0;
+  background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/100% 100% no-repeat;box-shadow:none;
+  filter:drop-shadow(0 1px 1px #00140eb0);
 }
+.rg-chronos-dial{display:none;position:absolute;width:23.4px;height:23.4px;pointer-events:none!important;z-index:5;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+html body[data-ui-theme="royal-forest"] :is(#seekScene,#imProgressScene) .rg-chronos-dial:not([hidden]){display:block}
+.rg-chronos-dial::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:url('../royal-guardian/assets/royal-chronos-rotor.webp') center/100% 100% no-repeat;transform-origin:center;animation:rg-chronos-turn 45s linear infinite;animation-play-state:paused}
+html body[data-ui-theme="royal-forest"] .rg-chronos-dial.rg-chronos-spinning::before{animation-play-state:running}
+@keyframes rg-chronos-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rg-chronos-dial::before{animation:none!important}}
 html body[data-ui-theme="royal-forest"] :is(#seekScene,#imProgressScene) .rg-canvas{
   pointer-events:none!important;filter:brightness(1.08) contrast(1.035) drop-shadow(0 1px 2px #00150fbd) drop-shadow(0 0 3px #b3f3dc40);
 }
 html body[data-ui-theme="royal-forest"] #imProgressScene .im-progress-shimmer{display:none!important}
 html body[data-ui-theme="royal-forest"] :is(#seekBar,#imSeek):focus-visible{outline:2px solid #f8daa0;outline-offset:2px;border-radius:9px!important}
 
+/* F7.13 — true local-time hands over the approved case. The handless
+   emerald face comes from the precision artwork edit, not CSS painting. */
+.rg-chronos-dial.rg-chronos-clock::before{
+  background-image:url('../royal-guardian/assets/royal-chronos-clock-face.webp');
+  animation:none!important;
+}
+.rg-chronos-dial>i{display:none;position:absolute;pointer-events:none!important}
+.rg-chronos-dial.rg-chronos-clock>i{display:block}
+.rg-chronos-dial :is(.rg-chronos-hour,.rg-chronos-minute){
+  z-index:1;transform-origin:50% 100%;
+  background:linear-gradient(90deg,#754615 0%,#b58a43 18%,#fff6ca 43%,#e4b962 64%,#8d5c26 100%);
+  clip-path:polygon(50% 0%,94% 45%,67% 100%,33% 100%,6% 45%);
+}
+.rg-chronos-dial .rg-chronos-hour{
+  left:46.25%;top:20.8%;width:7.5%;height:27%;
+  transform:rotate(var(--rg-hour-angle,300deg));
+}
+.rg-chronos-dial .rg-chronos-minute{
+  left:47%;top:10.8%;width:6%;height:37%;
+  transform:rotate(var(--rg-minute-angle,60deg));
+}
+.rg-chronos-dial .rg-chronos-hub{
+  z-index:2;left:44.7%;top:42.5%;width:10.6%;height:10.6%;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#aaffaf 0%,#26764c 25%,#06362b 48%,#eac57b 53%,#ae7833 64%,#fff0bc 72%,#704c23 94%);
+}
 /* F7.11 — strong active captions, including Safari's CJK font fallback.
    Keep the user's font size, line-height, wrapping, and gold highlight. */
 html body[data-ui-theme="royal-forest"] :is(#lyricsWindow .lyric-line,#imLyrics>.im-lyric):not(.active){
