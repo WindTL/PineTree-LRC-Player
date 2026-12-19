@@ -527,49 +527,97 @@ body[data-ui-theme="royal-forest"] #readerPanel .lyric-line{text-wrap:pretty}
   body[data-ui-theme="royal-forest"] .app-shell #readerPanel .lyrics-placeholder{padding:6px;gap:2px}
 }
 
+/* F7.7. Reuse the transparent Forest Reading artwork in both Royal players.
+   Only the chapter pair is mirrored. Each 15-second image has upright digits. */
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
+:is(#readerPanel,#immersiveMode) :is(.transport,.im-transport) > button[id] {
+  background-color:transparent!important;
+  background-size:var(--rf-gem-scale,contain)!important;
+  border-radius:50%!important;
+  filter:drop-shadow(0 2px 3px #00150fbb) drop-shadow(0 0 4px #79ffb12b)!important;
+}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] {
+  --rf-emerald-chapter:url('../forest-reading/assets/prev-v434.webp');
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#prevBtn,#imPrev,#nextBtn,#imNext) {
+  --rf-icon:var(--rf-emerald-chapter)!important;
+  --rf-gem-scale:92%;
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
+:is(#readerPanel,#immersiveMode) :is(#nextBtn,#imNext) {
+  transform:scaleX(-1)!important;
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#backBtn,#imBack) {
+  --rf-icon:url('../forest-reading/assets/back15-v4400.webp')!important;
+  --rf-gem-scale:112%;
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#aheadBtn,#imAhead) {
+  --rf-icon:url('../forest-reading/assets/forward15-v4400.webp')!important;
+  --rf-gem-scale:112%;
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#playBtn,#imPlay) {
+  --rf-icon:url('../forest-reading/assets/play-v434.webp')!important;
+  --rf-gem-scale:95%;
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#playBtn,#imPlay)[data-playing="true"] {
+  --rf-icon:url('../forest-reading/assets/pause.webp')!important;
+  /* The pause artwork has a wider transparent margin. */
+  --rf-gem-scale:109%;
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
+:is(#readerPanel,#immersiveMode) :is(.transport,.im-transport) > :is(#playBtn,#imPlay) {
+  filter:drop-shadow(0 2px 4px #00150fd6) drop-shadow(0 0 7px #76ffb644)!important;
+}
+/* A static glint on the existing Royal crest and small gilded emblems. */
+body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] :is(.rf-f2-glyph,#brandMonogram) {
+  filter:brightness(1.12) saturate(1.08) drop-shadow(0 0 3px #7cffbc40);
+}
+body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] .rf-f2-glyph {
+  background-image:radial-gradient(ellipse 19% 14% at 34% 29%,#ffffedd9,transparent),
+    var(--rf-f2-icon);
+}
+
 /* Reuse the base player's play/pause masks. Both transports read data-playing
    from the existing audio UI. Skip digits stay upright in either direction. */
-@media(max-width:850px){
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport){
-    display:flex!important;justify-content:space-evenly!important;align-items:center!important;
-    width:100%!important;gap:clamp(2px,1.8vw,12px)!important;max-width:420px;margin-inline:auto
-  }
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(#playBtn,#imPlay,#prevBtn,#imPrev,#nextBtn,#imNext,#backBtn,#imBack,#aheadBtn,#imAhead){
-    position:relative!important;display:grid!important;place-items:center!important;
-    width:var(--phone-size,44px)!important;height:var(--phone-size,44px)!important;flex:0 0 var(--phone-size,44px)!important;
-    background:var(--phone-bg,transparent)!important;color:var(--phone-fg,#f6f6ef)!important;
-    box-shadow:none!important;padding:0!important;border:none!important;border-radius:50%!important;
-    opacity:1!important;filter:none!important;transform:none!important;animation:none!important
-  }
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]>*{display:none!important}
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]::before{
-    content:""!important;display:block!important;position:absolute!important;inset:50% auto auto 50%!important;
-    width:var(--phone-symbol,23px)!important;height:var(--phone-symbol,23px)!important;
-    background:currentColor!important;transform:translate(-50%,-50%) var(--phone-flip,scaleX(1))!important;
-    -webkit-mask:var(--phone-mask,none) center/contain no-repeat!important;mask:var(--phone-mask,none) center/contain no-repeat!important;
-    clip-path:var(--phone-shape,none);pointer-events:none
-  }
-  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#playBtn,#imPlay){
-    --phone-size:58px;--phone-symbol:32px;--phone-mask:var(--pt-basic-play);--phone-fg:#10212a;--phone-bg:#f5e5c3
-  }
-  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#playBtn,#imPlay)[data-playing="true"]{--phone-mask:var(--pt-basic-pause)}
-  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#prevBtn,#imPrev,#nextBtn,#imNext){
-    --phone-shape:polygon(9% 10%,21% 10%,21% 48%,88% 6%,88% 94%,21% 52%,21% 90%,9% 90%)
-  }
-  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#nextBtn,#imNext,#aheadBtn,#imAhead){--phone-flip:scaleX(-1)}
-  body[data-ui-theme="royal-forest"][data-rf-mobile-icons="simple"] :is(#backBtn,#imBack,#aheadBtn,#imAhead){
-    /* The standard skip arc runs below its viewBox. Keep the circle inside the mobile mask. */
-    --phone-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-1%2064%2066%22%20fill%3D%22white%22%3E%3Cpath%20d%3D%22M32%202v6a27%2027%200%201%201-27%2027h5a22%2022%200%201%200%2022-22v6L20%2010.5z%22%2F%3E%3C%2Fsvg%3E");--phone-symbol:31px
-  }
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>:is(#backBtn,#imBack,#aheadBtn,#imAhead)>small{
-    position:absolute!important;display:block!important;inset:50% auto auto 50%!important;transform:translate(-50%,-39%)!important;
-    font:650 11px/1 system-ui!important;letter-spacing:-.04em!important;opacity:1!important;
-    color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;
-    padding:0!important;margin:0!important;min-width:0!important;pointer-events:none
-  }
-  html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-mobile-icons="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(:disabled,:active){
-    --phone-fg:#a1aeb2;--phone-bg:#ffffff0d
-  }
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport){
+  display:flex!important;justify-content:space-evenly!important;align-items:center!important;
+  width:100%!important;gap:clamp(2px,1.8vw,12px)!important;max-width:420px;margin-inline:auto
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(#playBtn,#imPlay,#prevBtn,#imPrev,#nextBtn,#imNext,#backBtn,#imBack,#aheadBtn,#imAhead){
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:var(--phone-size,44px)!important;height:var(--phone-size,44px)!important;flex:0 0 var(--phone-size,44px)!important;
+  background:var(--phone-bg,transparent)!important;color:var(--phone-fg,#f6f6ef)!important;
+  box-shadow:none!important;padding:0!important;border:none!important;border-radius:50%!important;
+  opacity:1!important;filter:none!important;transform:none!important;animation:none!important
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]>*{display:none!important}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]::before{
+  content:""!important;display:block!important;position:absolute!important;inset:50% auto auto 50%!important;
+  width:var(--phone-symbol,23px)!important;height:var(--phone-symbol,23px)!important;
+  background:currentColor!important;transform:translate(-50%,-50%) var(--phone-flip,scaleX(1))!important;
+  -webkit-mask:var(--phone-mask,none) center/contain no-repeat!important;mask:var(--phone-mask,none) center/contain no-repeat!important;
+  clip-path:var(--phone-shape,none);pointer-events:none
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="simple"] :is(#playBtn,#imPlay){
+  --phone-size:58px;--phone-symbol:32px;--phone-mask:var(--pt-basic-play);--phone-fg:#10212a;--phone-bg:#f5e5c3
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="simple"] :is(#playBtn,#imPlay)[data-playing="true"]{--phone-mask:var(--pt-basic-pause)}
+body[data-ui-theme="royal-forest"][data-rf-transport="simple"] :is(#prevBtn,#imPrev,#nextBtn,#imNext){
+  --phone-shape:polygon(9% 10%,21% 10%,21% 48%,88% 6%,88% 94%,21% 52%,21% 90%,9% 90%)
+}
+body[data-ui-theme="royal-forest"][data-rf-transport="simple"] :is(#nextBtn,#imNext,#aheadBtn,#imAhead){--phone-flip:scaleX(-1)}
+body[data-ui-theme="royal-forest"][data-rf-transport="simple"] :is(#backBtn,#imBack,#aheadBtn,#imAhead){
+  /* The standard skip arc runs below its viewBox. Keep the circle inside the mobile mask. */
+  --phone-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-1%2064%2066%22%20fill%3D%22white%22%3E%3Cpath%20d%3D%22M32%202v6a27%2027%200%201%201-27%2027h5a22%2022%200%201%200%2022-22v6L20%2010.5z%22%2F%3E%3C%2Fsvg%3E");--phone-symbol:31px
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>:is(#backBtn,#imBack,#aheadBtn,#imAhead)>small{
+  position:absolute!important;display:block!important;inset:50% auto auto 50%!important;transform:translate(-50%,-39%)!important;
+  font:650 11px/1 system-ui!important;letter-spacing:-.04em!important;opacity:1!important;
+  color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;min-width:0!important;pointer-events:none
+}
+html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="simple"] :is(#readerPanel,#immersiveMode) :is(.transport,.im-transport)>button[id]:is(:disabled,:active){
+  --phone-fg:#a1aeb2;--phone-bg:#ffffff0d
 }
 
 @media(max-width:850px) and (orientation:portrait) and (max-height:640px){
