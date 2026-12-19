@@ -1,11 +1,11 @@
 {
   "format": "pinetree-shell-v1",
-  "version": "480966",
-  "displayVersion": "4.8.9 + Royal F5.9b CELESTIAL CLIMATE LOCAL PREVIEW",
+  "version": "480967",
+  "displayVersion": "4.8.9 + Royal F7.4 COMPACT READING",
   "files": {
     "Royal-Signature-Review-F2.html": "dc50c27ab635cb4f5883bb0e34443f9aedaa11a92ead79e9034e83801332cfef",
     "Royal-Soundscape-Review-F3.html": "61e514f9703d208c846ed2b8ff51dc39f9c3163e8e094ca631a44259ede76eb8",
-    "app.js": "0312c1e2715a64f7a2a1160d22efe21ed7dc703275c9160b7f88ec01696b17a3",
+    "app.js": "48c309fa37cab92555c6c8b70960e4b29d03a7cee17e4df78a1d3c38db0da778",
     "apple-touch-icon.png": "ac067a317711224c414bbc45925a318f5f1f197e55804eac1bfcb81cfb5c631f",
     "assets/emerald-facets-phase2.svg": "a915e3096cd2bb652c37bc2bc33458e18e625d54aeb2248f4af93fc63968e05c",
     "assets/forest-immersive.webp": "7edffc6414e6f6492eb8d637b44aa617cb2cfece94f9c0a3e458339cf46eee21",
@@ -18,14 +18,14 @@
     "assets/scene-tea.webp": "c2c244f289662d15dfeec77c3a5fa011e9c01795a3238d842a8f1862c6cec630",
     "icon-192.png": "05f8324b3c40ea28898a62ce2d3688f663ef4e7a24c6c4e9c5d389fecd459193",
     "icon-512.png": "dfcafb3f2441bb92e5d0f8b3fcfaa5b7b246646af53ab757a271a5c115a03df9",
-    "index.html": "fa4dc3bde44dddb0e3c773b3820b70f10c1e1ca352ec324e50502822edd97cff",
+    "index.html": "0169368867dc9f24771b7d37da29c31827e6987103e1b8e77eb6ffdf34b1d490",
     "manifest.webmanifest": "43a26052cd155276604e91c39379909f9dc0c30135ba9efc5b210c0bfcdf38a7",
-    "repair.html": "87a4f09863db80c51706f988afed85eba8603dfd3fe8a122f8a12d37216a7b0c",
+    "repair.html": "7c218e2603611c23f675f08c1f3a3a84bda5f9ccf1e43bb6d56c33720b3f7309",
     "royal-forest/manifest/scene_anchors.json": "d0f5523bdc5fb915d89eb59697f91a5ea366fd5e005d86c7c1b4145fbdeb6a77",
     "royal-forest/manifest/scene_manifest.json": "3916a4f8dc61f7950242f2b1eccf6bf4b2eaaf237288d31a2ed756b77d578c98",
     "silent-hold.js": "bf85bee4646dca9ffed04f5471210e181b00ea36febff7b00152592a75874cba",
     "styles.css": "6656948293623bd6f6bd9be2356405abb890e0c2fd49c0cd370f2645ecc66650",
-    "sw.js": "10c7d74883b4cdb65bb1b040829f7109999a4e33e178d9ae74ff2fd001b16d6a",
+    "sw.js": "072c95a787ae82eaab2a1ad33032d8f96f8a4320c26bfe979331317f0799df80",
     "themes/base-controls/standard-v4400.css": "e50bc982b324fe7e99451ceaaaf7ba1b0d1ea99ae831dcafc43d19b2edafaaa6",
     "themes/capybara-onsen/assets/back-library.webp": "bd0b0ca4363dd1602f05a8450c20d8418b4c83364bc2d0822438f41555b03025",
     "themes/capybara-onsen/assets/back15.webp": "a743a4b7ffd866d39d0ed2024b27f5c4784f7c4dce6568688d64378a97c5c15a",
@@ -178,7 +178,7 @@
     "themes/royal-flagship/icons/seal.svg": "02e874f7e859bd85fa6eca02af05975dc2ead282be4c6fdef8b28ba43437f832",
     "themes/royal-flagship/icons/sound.svg": "f00a6c7f0fbb255e0bca56caf01cf73a54174b7776838379526216bc3e7ebb1b",
     "themes/royal-flagship/icons/theme.svg": "5f0df92d017e05ec428c5f9946e287003713a52cdb8dba65a32699bea001fd34",
-    "themes/royal-flagship/refinement-f4.css": "e0d9e2c3b146d8eccaeb52d5863020ca03b827e4373bc30b5502ea00d9898d61",
+    "themes/royal-flagship/refinement-f4.css": "7ecdc831317189cce621a4469fe5be427e7fd023455b75faaaf698d5fcef1d3f",
     "themes/royal-flagship/refinement-f4.js": "93ff76f094daef70967a2309bbb071bcb41d9be689150bf5f31e3a8ed984612c",
     "themes/royal-flagship/signature-r6.css": "0ac878edf3b18b2612dab89df0a7d6952c4dd841c57543ac24951e00accfda00",
     "themes/royal-flagship/signature-r6/ahead.webp": "836883ff35e9ecf3327a9709ddf22c671fe0f9a4bb414b917d160dbb21a6e14b",
@@ -247,8 +247,8 @@
     "themes/royal-forest/wildlife/provenance.json": "460ab4d229a0f165407e010cfb374da37d0e0fd0cb70ed45261f14f54223957a",
     "themes/royal-forest/wildlife/squirrel.png": "18bbccd41be33b35ee5e7b38c3aa13ce56d60a32774261f3c7d49998bf5e754e",
     "themes/royal-guardian/catalog.js": "0f7fba00adde3471bd6a24cadf56bae6e1f11af2e099895a46b8796d0631169e",
-    "themes/royal-guardian/control-center.js": "95651177e086e0fbc8e80fa77abf44b9200b8f83242859ec50b678c89baced46",
+    "themes/royal-guardian/control-center.js": "40a53e1f17662c651d8b7080445b4174e8fd2438f36248eaf6e2e08bf74ee64d",
     "themes/royal-guardian/engine.css": "cef7f1f55f355767668befddf36f3aa9cc0786ca938195275c0fabf4a16b1926",
-    "themes/royal-guardian/engine.js": "88c79eaf4b51fb3e387933ea6bea04f445fb22d4572d5bc2fc5465f16f3f5a72"
+    "themes/royal-guardian/engine.js": "27aae95501b8c99787bba15b5b5f4edd749028c0c0b84e3340332a6d2efb8126"
   }
 }
