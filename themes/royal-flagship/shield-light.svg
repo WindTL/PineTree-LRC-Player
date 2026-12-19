@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Screen light only. Keep the R6 symbols, rim and seasonal inlays visible. -->
+  <defs>
+    <clipPath id="stone">
+      <path d="M128 81 Q110 98 88 99 Q86 120 65 131 Q66 176 128 211 Q189 176 191 131 Q170 120 168 99 Q146 98 128 81Z"/>
+    </clipPath>
+    <radialGradient id="edge" cx=".5" cy=".48" r=".56">
+      <stop offset=".45" stop-color="#00271b" stop-opacity="0"/>
+      <stop offset=".77" stop-color="#00ac6b" stop-opacity=".45"/>
+      <stop offset=".95" stop-color="#16ffa0" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#59ffbc" stop-opacity=".38"/>
+    </radialGradient>
+    <linearGradient id="cut" x1=".15" y1=".1" x2=".85" y2=".86">
+      <stop stop-color="#dbfff8"/>
+      <stop offset=".27" stop-color="#16ffc0"/>
+      <stop offset=".68" stop-color="#008658" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#004627" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="return" x1=".8" y1=".98" x2=".43" y2=".05">
+      <stop stop-color="#d4ff97"/>
+      <stop offset=".29" stop-color="#17ff81"/>
+      <stop offset=".72" stop-color="#00a063" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#004626" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="flash">
+      <stop stop-color="#fff"/>
+      <stop offset=".17" stop-color="#eafffa" stop-opacity=".96"/>
+      <stop offset=".43" stop-color="#62ffdc" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#00e094" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#stone)">
+    <rect x="64" y="81" width="128" height="130" fill="url(#edge)"/>
+    <!-- Broken reflections follow the shoulders of the shield. -->
+    <g fill="url(#cut)">
+      <path d="M65 131L95 110L81 144Z M89 97L111 102L82 124Z M111 102L129 80L122 100Z"/>
+      <path d="M78 126L103 119L72 154Z M95 111L117 97L142 105L102 109Z" opacity=".77"/>
+      <path d="M91 101L126 87L101 112Z M67 140L87 162L77 169Z M163 105L189 132L172 127Z" opacity=".54"/>
+      <path d="M143 100L166 99L180 121L160 110Z M78 131L108 111L151 110L104 122Z" opacity=".38"/>
+    </g>
+    <g fill="url(#return)">
+      <path d="M190 130L182 162L166 177Z M173 155L176 174L141 187Z M131 192L168 175L128 211Z"/>
+      <path d="M173 126L187 144L174 160Z M152 173L158 191L117 201Z M92 177L127 194L128 211Z" opacity=".76"/>
+      <path d="M68 146L102 186L77 166Z M84 165L124 191L103 188Z M168 119L191 130L179 139Z" opacity=".54"/>
+    </g>
+    <ellipse cx="95" cy="109" rx="34" ry="16" transform="rotate(-32 95 109)" fill="url(#flash)"/>
+    <ellipse cx="151" cy="190" rx="29" ry="12" transform="rotate(-32 151 190)" fill="url(#flash)" opacity=".9"/>
+    <path d="M75 125L93 109L89 101L96 106L119 96L99 110L104 116L94 112Z" fill="#f7ffff" opacity=".9"/>
+    <path d="M155 108L168 114L180 133L167 118Z M104 185L129 195L164 178L129 198Z" fill="#90ffd8" opacity=".63"/>
+  </g>
+</svg>

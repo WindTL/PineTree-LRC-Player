@@ -11,15 +11,20 @@ for(const [input,style] of [[{},'gem'],[{mobileIcons:'classic'},'gem'],[{mobileI
  ctx.set(input);assert.equal(ctx.document.body.dataset.rfTransport,style);assert.equal(ctx.document.body.dataset.rfSignature,input.signature===false?'off':'on');
 }
 ctx.royal=()=>false;ctx.set({});assert.deepEqual(ctx.document.body.dataset,{});
-assert.ok(html.includes('id="rf-transport-icons"><option value="gem">翡翠寶石</option><option value="classic">皇家金框</option><option value="simple">簡約</option>'));
+assert.ok(html.includes('id="rf-transport-icons"><option value="gem">皇家寶石</option><option value="classic">皇家金框</option><option value="simple">簡約</option>'));
 const files=JSON.parse(read('version.json')).files;
-for(const art of ['play-v434','pause','prev-v434','back15-v4400','forward15-v4400']){
- const path='themes/forest-reading/assets/'+art+'.webp';
- assert.ok(css.includes('../'+path.slice(7)),art);
+const mapping=read('themes/royal-flagship/signature-r6.css');
+const lighting=css.slice(css.indexOf('/* F7.8.'),css.indexOf('/* Reuse the base player'));
+assert.doesNotMatch(lighting,/forest-reading|--rf-icon\s*:|scaleX\(/);
+assert.match(lighting,/background-image:url\('\.\/shield-light\.svg'\),var\(--rf-icon\)/);
+assert.match(lighting,/background-blend-mode:screen,normal/);
+for(const art of ['play','pause','prev','next','back','ahead']){
+ const path='themes/royal-flagship/signature-r6/'+art+'.webp';
+ assert.ok(mapping.includes('./signature-r6/'+art+'.webp'),art);
  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path)).digest('hex'),files[path],art);
 }
-assert.match(css,/:is\(#nextBtn,#imNext\)\s*\{\s*transform:scaleX\(-1\)!important/);
-assert.match(css,/:is\(#playBtn,#imPlay\)\[data-playing="true"\]\s*\{[^}]+pause\.webp/);
+assert.match(mapping,/\[data-playing="true"\]\{--rf-icon:url\("\.\/signature-r6\/pause\.webp"\)/);
+assert.ok(files['themes/royal-flagship/shield-light.svg']);
 for(const ids of [['playBtn','imPlay'],['backBtn','imBack'],['aheadBtn','imAhead'],['prevBtn','imPrev'],['nextBtn','imNext']]){
  for(const id of ids){assert.ok(html.includes('id="'+id+'"'));assert.ok(css.includes('#'+id));}
 }

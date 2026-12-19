@@ -527,54 +527,27 @@ body[data-ui-theme="royal-forest"] #readerPanel .lyric-line{text-wrap:pretty}
   body[data-ui-theme="royal-forest"] .app-shell #readerPanel .lyrics-placeholder{padding:6px;gap:2px}
 }
 
-/* F7.7. Reuse the transparent Forest Reading artwork in both Royal players.
-   Only the chapter pair is mirrored. Each 15-second image has upright digits. */
+/* F7.8. The base layer remains the original R6 icon in every state.
+   Align just the light with the inset on the smaller chapter/seek shields. */
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
-:is(#readerPanel,#immersiveMode) :is(.transport,.im-transport) > button[id] {
-  background-color:transparent!important;
-  background-size:var(--rf-gem-scale,contain)!important;
-  border-radius:50%!important;
-  filter:drop-shadow(0 2px 3px #00150fbb) drop-shadow(0 0 4px #79ffb12b)!important;
-}
-body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] {
-  --rf-emerald-chapter:url('../forest-reading/assets/prev-v434.webp');
-}
-body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#prevBtn,#imPrev,#nextBtn,#imNext) {
-  --rf-icon:var(--rf-emerald-chapter)!important;
-  --rf-gem-scale:92%;
-}
-html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
-:is(#readerPanel,#immersiveMode) :is(#nextBtn,#imNext) {
-  transform:scaleX(-1)!important;
-}
-body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#backBtn,#imBack) {
-  --rf-icon:url('../forest-reading/assets/back15-v4400.webp')!important;
-  --rf-gem-scale:112%;
-}
-body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#aheadBtn,#imAhead) {
-  --rf-icon:url('../forest-reading/assets/forward15-v4400.webp')!important;
-  --rf-gem-scale:112%;
+:is(#readerPanel,#immersiveMode) :is(.transport,.im-transport) > button[id]:is(#playBtn,#imPlay,#prevBtn,#imPrev,#nextBtn,#imNext,#backBtn,#imBack,#aheadBtn,#imAhead) {
+  background-image:url('./shield-light.svg'),var(--rf-icon)!important;
+  background-size:var(--rf-light-size,90% 93%),contain!important;
+  background-position:50% 24%,center!important;
+  background-blend-mode:screen,normal;
+  filter:brightness(1.1) saturate(1.12) drop-shadow(0 2px 3px #00150fc4) drop-shadow(0 0 3px #72ffb62e)!important;
 }
 body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#playBtn,#imPlay) {
-  --rf-icon:url('../forest-reading/assets/play-v434.webp')!important;
-  --rf-gem-scale:95%;
+  --rf-light-size:contain;
 }
-body[data-ui-theme="royal-forest"][data-rf-transport="gem"] :is(#playBtn,#imPlay)[data-playing="true"] {
-  --rf-icon:url('../forest-reading/assets/pause.webp')!important;
-  /* The pause artwork has a wider transparent margin. */
-  --rf-gem-scale:109%;
-}
-html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"]
-:is(#readerPanel,#immersiveMode) :is(.transport,.im-transport) > :is(#playBtn,#imPlay) {
-  filter:drop-shadow(0 2px 4px #00150fd6) drop-shadow(0 0 7px #76ffb644)!important;
-}
-/* A static glint on the existing Royal crest and small gilded emblems. */
 body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] :is(.rf-f2-glyph,#brandMonogram) {
-  filter:brightness(1.12) saturate(1.08) drop-shadow(0 0 3px #7cffbc40);
+  filter:brightness(1.12) saturate(1.1) drop-shadow(0 0 3px #7cffbc40);
 }
 body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transport="gem"] .rf-f2-glyph {
-  background-image:radial-gradient(ellipse 19% 14% at 34% 29%,#ffffedd9,transparent),
-    var(--rf-f2-icon);
+  background-image:url('./shield-light.svg'),var(--rf-f2-icon);
+  background-size:91% 93%,contain;
+  background-position:50% 24%,center;
+  background-blend-mode:screen,normal;
 }
 
 /* Reuse the base player's play/pause masks. Both transports read data-playing
