@@ -603,42 +603,46 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"][data-rf-transpor
 }
 
 /* F7.12 — Royal Chronos Heirloom. Native range + independent optical dial.
-   Both reading screens retain the 38×48px native touch target; F7.16 shrinks the art to 30×38px. */
+   Both reading screens retain the 38×48px native touch target; F7.17 reduces the original art a further 10% to 27×34.2px. */
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek){
-  --rg-fill:var(--seek-progress,0%);
+  --rg-fill:var(--rg-halo-fill,var(--seek-progress,0%));
   -webkit-appearance:none!important;appearance:none!important;box-sizing:border-box;
   display:block;width:100%;height:40px!important;min-height:40px!important;
   padding:0!important;margin:0!important;border:0!important;background:transparent!important;
   box-shadow:none!important;border-radius:0!important;cursor:pointer;
 }
-html body[data-ui-theme="royal-forest"] #immersiveMode #imSeek{--rg-fill:var(--im-percent,0%)}
+html body[data-ui-theme="royal-forest"] #immersiveMode #imSeek{--rg-fill:var(--rg-halo-fill,var(--im-percent,0%))}
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-webkit-slider-runnable-track{
-  box-sizing:border-box;height:6px;border:1px solid #cbb97a99;border-radius:12px;
-  background:linear-gradient(180deg,#ffffff36,transparent 58%,#0005),linear-gradient(90deg,#50b998 0%,#e7d28e var(--rg-fill),#102d29 var(--rg-fill),#102d29 100%);
-  box-shadow:0 1px 2px #001610a0,inset 0 1px 1px #e3f9bd44;
+  box-sizing:border-box;height:6px;border:1px solid #e4cb89c9;border-radius:12px;
+  background:linear-gradient(180deg,#fff9db9c 0%,#ffffff14 42%,#00000036 100%),linear-gradient(90deg,#d8b35d 0%,#ffe8a7 var(--rg-fill),#143e32 var(--rg-fill),#0e2b27 100%);
+  box-shadow:0 1px 2px #000b,0 0 3px #e7cd855e,inset 0 1px .5px #fffbd493;
 }
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-moz-range-track{
-  box-sizing:border-box;height:6px;border:1px solid #cbb97a99;border-radius:12px;
-  background:linear-gradient(180deg,#ffffff36,transparent 58%,#0005),linear-gradient(90deg,#50b998 0%,#e7d28e var(--rg-fill),#102d29 var(--rg-fill),#102d29 100%);
-  box-shadow:0 1px 2px #001610a0,inset 0 1px 1px #e3f9bd44;
+  box-sizing:border-box;height:6px;border:1px solid #e4cb89c9;border-radius:12px;
+  background:linear-gradient(180deg,#fff9db9c 0%,#ffffff14 42%,#00000036 100%),linear-gradient(90deg,#d8b35d 0%,#ffe8a7 var(--rg-fill),#143e32 var(--rg-fill),#0e2b27 100%);
+  box-shadow:0 1px 2px #000b,0 0 3px #e7cd855e,inset 0 1px .5px #fffbd493;
 }
 /* Authentic original artwork: fixed engraved metal case and a separately
    cropped emerald face. Only the inner face rotates; native range stays interactive. */
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;box-sizing:border-box;width:38px;height:48px;margin-top:-22px;
-  border:0;border-radius:0;background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/30px 38px no-repeat;box-shadow:none;
+  border:0;border-radius:0;background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/27px 34.2px no-repeat;box-shadow:none;
   filter:drop-shadow(0 1px 1px #00140eb0);
 }
 html body[data-ui-theme="royal-forest"] :is(#readerPanel,#immersiveMode) :is(#seekBar,#imSeek)::-moz-range-thumb{
   box-sizing:border-box;width:38px;height:48px;border:0;border-radius:0;
-  background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/30px 38px no-repeat;box-shadow:none;
+  background:transparent url('../royal-guardian/assets/royal-chronos-heirloom.webp') center/27px 34.2px no-repeat;box-shadow:none;
   filter:drop-shadow(0 1px 1px #00140eb0);
 }
-/* F7.16 — understated warm-gold ring with a soft emerald outer glow.
-   Static, click-through, and independent of the chosen clock mode. */
-.rg-chronos-halo{display:none;position:absolute;box-sizing:border-box;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #f7df94b8;box-shadow:0 0 3px #f5d27d88,0 0 7px #75e4bc40,inset 0 0 2px #f3d29c44;pointer-events:none!important;z-index:5}
+/* F7.17 — approved Gem Halo: preserve the original watch and native range.
+   Scale the optical ring with the art (27px × 0.9), not the touch target.
+   A bright warm-gold rim, secondary jade ring and restrained outer glow. */
+.rg-chronos-halo{display:none;position:absolute;box-sizing:border-box;width:24.3px;height:24.3px;transform:translate(-50%,-50%);border-radius:50%;border:1.35px solid #f9d981;border-top-color:#fff6bf;border-left-color:#ffe7a2;border-right-color:#d6a04a;border-bottom-color:#c68b36;box-shadow:0 0 0 .65px #83531f,0 0 0 1.9px #4e9a69a6,0 0 3px 1px #ffe29bbf,0 0 8px 2px #56d79970,inset 0 0 0 .55px #824f22c0;pointer-events:none!important;z-index:5}
 html body[data-ui-theme="royal-forest"] :is(#seekScene,#imProgressScene) .rg-chronos-halo:not([hidden]){display:block}
-.rg-chronos-dial{display:none;position:absolute;width:18.5px;height:18.5px;pointer-events:none!important;z-index:5;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+html body[data-ui-theme="royal-forest"][data-playing="true"]:not([data-theme-motion="off"]) :is(#seekScene,#imProgressScene) .rg-chronos-halo.rg-halo-breathing:not([hidden]){animation:rg-gem-halo-breathe 4.8s ease-in-out infinite}
+@keyframes rg-gem-halo-breathe{0%,100%{opacity:1}50%{opacity:.88}}
+@media(prefers-reduced-motion:reduce){.rg-chronos-halo{animation:none!important}}
+.rg-chronos-dial{display:none;position:absolute;width:16.65px;height:16.65px;pointer-events:none!important;z-index:5;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
 html body[data-ui-theme="royal-forest"] :is(#seekScene,#imProgressScene) .rg-chronos-dial:not([hidden]){display:block}
 .rg-chronos-dial::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:url('../royal-guardian/assets/royal-chronos-rotor.webp') center/100% 100% no-repeat;transform-origin:center;animation:rg-chronos-turn 45s linear infinite;animation-play-state:paused}
 html body[data-ui-theme="royal-forest"] .rg-chronos-dial.rg-chronos-spinning::before{animation-play-state:running}

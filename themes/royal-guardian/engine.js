@@ -1,4 +1,4 @@
-/* Royal Guardian Engine F7.16 — presentation only; never controls audio. */
+/* Royal Guardian Engine F7.17 — presentation only; never controls audio. */
 (()=>{
 'use strict';
 const KEY='pinetree-royal-guardian-local-v1', THEME='royal-forest';
@@ -18,8 +18,8 @@ let clockTimer=0,clockLastMinute=null;
 function progressHeight(isMobile){const full=isMobile?config.mobileHeight:config.desktopHeight;return config.progressLayout==='full'?full:Math.min(full,isMobile?48:56);}
 function progressScale(isMobile,visible,cropHeight,cropWidth,sceneWidth){const target=progressHeight(isMobile);return Math.min(target/visible,config.progressLayout==='compact'?(target+4)/cropHeight:Infinity,Math.max(0,(sceneWidth-4)/cropWidth));}
 // Keep the 38×48 native thumb hit area and travel mapping. The centred
-// original artwork is now 30×38; align the guardian to its smaller crown.
-const watchHalfWidth=19,watchHalfHeight=19,watchRailHeight=40;
+// original artwork is now 27×34.2; align the guardian to the reduced crown.
+const watchHalfWidth=19,watchHalfHeight=17.1,watchRailHeight=40;
 function watchX(trackLeft,trackWidth,p){const r=Math.min(watchHalfWidth,trackWidth/2);return trackLeft+r+Math.max(0,trackWidth-2*r)*p;}
 function progressGeometry(item,scale,sceneWidth,trackLeft,trackWidth,trackTop,trackHeight,p){
  const [cx,cy,cr,cb]=item.crop,[ux,,ur,ub]=item.union;
@@ -35,7 +35,8 @@ function season(){if(window.RoyalClimate)return window.RoyalClimate.effectiveSea
 function royal(){return document.body.dataset.uiTheme===THEME;}
 function desired(){return config.guardian+'-'+season();}
 function motion(){return !suspended&&royal()&&config.enabled&&!document.hidden&&!config.eco&&!media.matches&&document.body.dataset.themeMotion!=='off'&&document.body.dataset.playing==='true'&&!audio.paused&&!audio.ended;}
-function dialMotion(){return !suspended&&royal()&&config.chronosMode==='ornamental'&&!document.hidden&&!config.eco&&!media.matches&&document.body.dataset.themeMotion!=='off'&&document.body.dataset.playing==='true'&&!audio.paused&&!audio.ended;}
+function haloMotion(){return !suspended&&royal()&&!document.hidden&&!config.eco&&!media.matches&&document.body.dataset.themeMotion!=='off'&&document.body.dataset.playing==='true'&&!audio.paused&&!audio.ended;}
+function dialMotion(){return config.chronosMode==='ornamental'&&haloMotion();}
 // Device-local wall clock. One timeout per visible minute, independent of
 // playback. No network, no per-second repaint, no timer while hidden.
 function clockAngles(date){const m=date.getMinutes();return {hour:(date.getHours()%12)*30+m*.5,minute:m*6};}
@@ -52,15 +53,21 @@ function syncClock(){
 function stop(){if(raf)clearTimeout(raf);raf=0;last=null;}
 function hide(m){m.cv.hidden=true;m.scene.classList.remove('rg-active');m.frame=-1;if(window.RoyalAdaptiveEnergy?.inspect().config.shrinkCanvas&&(m.cv.width!==1||m.cv.height!==1)){m.cv.width=m.cv.height=1;}}
 function hideDial(m){m.dial.hidden=true;m.dial.classList.remove('rg-chronos-spinning','rg-chronos-clock');}
-function hideAll(m){hide(m);hideDial(m);m.halo.hidden=true;}
+function hideHalo(m){m.halo.hidden=true;m.halo.classList.remove('rg-halo-breathing');m.range.style.removeProperty('--rg-halo-fill');}
+function hideAll(m){hide(m);hideDial(m);hideHalo(m);}
 function renderDial(m){
- if(!m.scene.clientWidth||!m.range.getClientRects().length){hideDial(m);m.halo.hidden=true;return;}
+ if(!m.scene.clientWidth||!m.range.getClientRects().length){hideDial(m);hideHalo(m);return;}
  const rect=m.scene.getBoundingClientRect(),track=m.range.getBoundingClientRect();
- const x=watchX(track.left-rect.left,track.width,progress(m))+'px';
+ if(!(track.width>0)){hideDial(m);hideHalo(m);return;}
+ const center=watchX(track.left-rect.left,track.width,progress(m));
+ const x=center+'px';
  const y=(track.top-rect.top+track.height/2)+'px';
- // Decorative halo tracks the native thumb in all modes (including the
- // original static artwork); it neither intercepts input nor starts a timer.
+ // Fill reaches the native thumb center even near 0% and 100%.
+ // CSS-only breathing shares the existing playback/eco/visibility gates;
+ // original static artwork, real-time hands and ornament modes remain independent.
+ m.range.style.setProperty('--rg-halo-fill',((center-(track.left-rect.left))/track.width*100)+'%');
  m.halo.style.left=x;m.halo.style.top=y;m.halo.hidden=false;
+ if(haloMotion())m.halo.classList.add('rg-halo-breathing');else m.halo.classList.remove('rg-halo-breathing');
  if(config.chronosMode==='static'){hideDial(m);return;}
  m.dial.style.left=x;m.dial.style.top=y;m.dial.hidden=false;
  if(config.chronosMode==='clock')m.dial.classList.add('rg-chronos-clock');else m.dial.classList.remove('rg-chronos-clock');
@@ -101,6 +108,6 @@ resizeObserver=new ResizeObserver(()=>{if(royal())render();});mounts.forEach(m=>
 for(const event of ['timeupdate','seeked','loadedmetadata','emptied','play','pause','ended','durationchange'])audio.addEventListener(event,refresh);
 document.addEventListener('visibilitychange',refresh);document.addEventListener('royalenergy:change',()=>{if(royal())refresh();});window.addEventListener('pagehide',()=>{suspended=true;stop();stopClock();cancelLoad();releaseHidden();mounts.forEach(hideAll);});window.addEventListener('pageshow',()=>{suspended=false;refresh();});window.addEventListener('resize',refresh);for(const mq of [mobile,media]){if(mq.addEventListener)mq.addEventListener('change',refresh);else mq.addListener(refresh);}
 // No guardian animation timer when paused or hidden; wall clock updates once per visible minute.
-window.RoyalGuardianEngine=Object.freeze({configure,refresh,progressHeight,retry(){failed=null;refresh();},inspect(){return {config:{...config},theme:royal(),code:active?.code||null,pending:pending?.code||null,failed,frame:shown,running:!!raf,drawCount,tickCount,renderCount,scheduler:'frame-timer',visibleMounts:mounts.filter(m=>!m.cv.hidden).length,cycleMs:cycles[config.speed],chronosSpinning:dialMotion(),chronosClockRunning:!!clockTimer,chronosClockMode:config.chronosMode};}});
+window.RoyalGuardianEngine=Object.freeze({configure,refresh,progressHeight,retry(){failed=null;refresh();},inspect(){return {config:{...config},theme:royal(),code:active?.code||null,pending:pending?.code||null,failed,frame:shown,running:!!raf,drawCount,tickCount,renderCount,scheduler:'frame-timer',visibleMounts:mounts.filter(m=>!m.cv.hidden).length,cycleMs:cycles[config.speed],haloBreathing:haloMotion(),chronosSpinning:dialMotion(),chronosClockRunning:!!clockTimer,chronosClockMode:config.chronosMode};}});
 refreshControls();refresh();
 })();
