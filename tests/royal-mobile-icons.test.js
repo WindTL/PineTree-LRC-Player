@@ -24,6 +24,15 @@ for(const art of ['play','pause','prev','next','back','ahead']){
  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path)).digest('hex'),files[path],art);
 }
 assert.match(mapping,/\[data-playing="true"\]\{--rf-icon:url\("\.\/signature-r6\/pause\.webp"\)/);
+// The theme chooser emblem must remain visible in every current theme and
+// with Royal Signature off; only the picker badge is globally scoped.
+const badgeRule=mapping.match(/^#themeDialog \.flagship-options \.flagship-preset\.rg-preset>i\{([^}]+)\}/m);
+assert.ok(badgeRule,'missing theme-independent Royal picker badge');
+assert.match(badgeRule[1],/background:transparent url\('\.\/signature-r6\/crest\.webp'\) center\/contain no-repeat!important/);
+assert.match(html,/<button class="theme-preset art-preset flagship-preset rg-preset"[^>]*data-ui-theme="royal-forest"[^>]*><i aria-hidden="true"><\/i>/);
+assert.match(html,/<link rel="stylesheet" href="\.\/themes\/royal-flagship\/signature-r6\.css\?v=480979">/);
+const crestPath='themes/royal-flagship/signature-r6/crest.webp';
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(crestPath)).digest('hex'),files[crestPath]);
 assert.ok(files['themes/royal-flagship/shield-light.svg']);
 for(const ids of [['playBtn','imPlay'],['backBtn','imBack'],['aheadBtn','imAhead'],['prevBtn','imPrev'],['nextBtn','imNext']]){
  for(const id of ids){assert.ok(html.includes('id="'+id+'"'));assert.ok(css.includes('#'+id));}

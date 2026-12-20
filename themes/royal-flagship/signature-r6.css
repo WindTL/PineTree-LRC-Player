@@ -5,7 +5,9 @@ html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#prevBtn#pre
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#nextBtn#nextBtn,#imNext#imNext){--rf-icon:url("./signature-r6/next.webp")}
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#backBtn#backBtn,#imBack#imBack){--rf-icon:url("./signature-r6/back.webp")}
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] :is(#aheadBtn#aheadBtn,#imAhead#imAhead){--rf-icon:url("./signature-r6/ahead.webp")}
-html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rg-preset i{background-image:url('./signature-r6/crest.webp')!important;background-size:contain!important;background-color:transparent!important}
+/* F7.15: the theme chooser previews its own artwork, independently of the
+   currently selected reading theme or Royal Signature transport preference. */
+#themeDialog .flagship-options .flagship-preset.rg-preset>i{background:transparent url('./signature-r6/crest.webp') center/contain no-repeat!important;border:0!important}
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-royal-glyph{display:none!important}
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-glyph{display:inline-block;width:23px;height:23px;vertical-align:middle;background:var(--rf-f2-icon) center/contain no-repeat;flex:none;margin-inline-end:5px}
 html body[data-ui-theme="royal-forest"][data-rf-signature="on"] .rf-f2-target>span[aria-hidden="true"]:not(.rf-f2-glyph){display:none!important}
