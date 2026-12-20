@@ -26,13 +26,13 @@ for(const [id,item] of Object.entries(catalog)){
     const full=mobile?64:80,compact=mobile?48:56;
     for(const width of [320,1440]){
       e.configure({progressLayout:'compact'});const s=scale(mobile,vis,h,w,width),reserve=geometry(item,s,width,0,width,0,40,.5).reserve;
-      assert(reserve<=compact+9,id+' reserve '+reserve);assert(vis*s<=compact+0.00001);assert(w*s<=width-4+0.00001);
+      assert(reserve<=compact+5,id+' reserve '+reserve);assert(vis*s<=compact+0.00001);assert(w*s<=width-4+0.00001);
       for(const progress of [0,.1,.5,.783,.9,1]){
         const g=geometry(item,s,width,0,width,reserve,40,progress);
         assert(g.left>=0&&g.left+g.width<=width+0.00001);
         assert(Math.abs(g.x-(19+(width-38)*progress))<.001);
         if(progress===.5||progress===.783){const anchor=((item.union[0]+item.union[2])/2-item.crop[0])*s;assert(Math.abs(g.left+anchor-g.x)<.001);}
-        assert(g.top>=0);assert(g.top+(item.union[3]-item.crop[1])*s<=reserve-4+0.01);
+        assert(g.top>=0);assert(g.top+(item.union[3]-item.crop[1])*s<=reserve+0.01);
       }
       e.configure({progressLayout:'full'});const f=scale(mobile,vis,h,w,width);assert(Math.abs(vis*f-full)<.0001);assert(f>=s);saved=Math.max(saved,Math.ceil(h*f+5)-reserve);checked++;
     }
@@ -48,6 +48,10 @@ assert.match(css,/\.player-bottom>\.time-line\{grid-column:2;grid-row:1/);
 assert.match(css,/#lyricsWindow\{min-height:clamp\(150px,26vh,220px\);flex:1 1 0\}/);
 assert.match(css,/#lyricsWindow\{min-height:clamp\(140px,24vh,180px\);flex:1 0 140px\}/);
 assert.match(css,/width:38px;height:48px;margin-top:-22px/);
+assert.equal((css.match(/royal-chronos-heirloom\.webp'\) center\/30px 38px no-repeat/g)||[]).length,2);
+assert.match(css,/\.rg-chronos-dial\{display:none;position:absolute;width:18\.5px;height:18\.5px/);
+assert.match(css,/\.rg-chronos-halo\{[^}]*width:28px;height:28px[^}]*border-radius:50%[^}]*box-shadow:[^}]*pointer-events:none!important/);
+assert.match(css,/body\[data-ui-theme="royal-forest"\] :is\(#seekScene,#imProgressScene\) \.rg-chronos-halo:not\(\[hidden\]\)/);
 assert.match(css,/royal-chronos-heirloom\.webp/);
 assert.match(css,/royal-chronos-rotor\.webp/);
 assert.match(css,/animation:rg-chronos-turn 45s linear infinite/);
@@ -75,7 +79,7 @@ assert.equal(e.inspect().chronosSpinning,false);
 assert.match(source,/function dialMotion\(\).*config\.chronosMode==='ornamental'.*!document\.hidden.*!config\.eco.*!media\.matches.*!audio\.paused/);
 assert.match(source,/if\(!config\.enabled\|\|!active\)\{hide\(m\);renderDial\(m\);return;/);
 
-console.log('PASS compact layout: all '+checked+' guardian/device/width combinations, safe horizontal bounds, reversible stored full sizes, 65/57px maximum reserve, CSS same-row timestamps. Maximum reserve saving '+saved+'px (calculated, not live layout).');
+console.log('PASS compact layout: all '+checked+' guardian/device/width combinations, safe horizontal bounds, reversible stored full sizes, 61/53px maximum reserve, CSS same-row timestamps. Maximum reserve saving '+saved+'px (calculated, not live layout).');
 
 // Royal-only bold captions in both mounts; size remains user controlled.
 const bold=css.slice(css.indexOf('/* F7.11 — strong active captions'));
@@ -90,14 +94,19 @@ body.dataset.uiTheme='royal-forest';body.dataset.playing='true';
 elem('audio').paused=false;elem('seekBar').getClientRects=()=>[{}];elem('seekBar').value='500';
 e.configure({enabled:false,chronosMode:'ornamental',eco:false});
 const dial=[...elements.values()].find(x=>x.className==='rg-chronos-dial'&&!x.hidden);
-assert.ok(dial);assert.equal(dial.style.left,'720px');assert.equal(dial.style.top,'20px');
+const halo=[...elements.values()].find(x=>x.className==='rg-chronos-halo'&&!x.hidden);
+assert.ok(halo);assert.ok(dial);assert.equal(dial.style.left,'720px');assert.equal(dial.style.top,'20px');
+assert.equal(halo.style.left,dial.style.left);assert.equal(halo.style.top,dial.style.top);
+elem('seekBar').value='0';e.refresh();assert.equal(halo.style.left,'19px');assert.equal(dial.style.left,'19px');
+elem('seekBar').value='1000';e.refresh();assert.equal(halo.style.left,'1421px');assert.equal(dial.style.left,'1421px');
+elem('seekBar').value='500';e.refresh();
 assert.equal(dial.classList.contains('rg-chronos-spinning'),true);
 e.refresh();assert.equal(dial.classList.contains('rg-chronos-spinning'),true);
 elem('audio').paused=true;e.refresh();assert.equal(dial.classList.contains('rg-chronos-spinning'),false);
 elem('audio').paused=false;e.configure({eco:true});assert.equal(dial.classList.contains('rg-chronos-spinning'),false);
-e.configure({eco:false,chronosMode:'static'});assert.equal(dial.classList.contains('rg-chronos-spinning'),false);assert.equal(dial.hidden,true);assert.equal(e.inspect().chronosClockRunning,false);
-e.configure({chronosMode:'ornamental'});document.hidden=true;e.refresh();assert.equal(dial.hidden,true);
-document.hidden=false;e.refresh();assert.equal(dial.hidden,false);
+e.configure({eco:false,chronosMode:'static'});assert.equal(dial.classList.contains('rg-chronos-spinning'),false);assert.equal(dial.hidden,true);assert.equal(halo.hidden,false);assert.equal(e.inspect().chronosClockRunning,false);
+e.configure({chronosMode:'ornamental'});document.hidden=true;e.refresh();assert.equal(dial.hidden,true);assert.equal(halo.hidden,true);
+document.hidden=false;e.refresh();assert.equal(dial.hidden,false);assert.equal(halo.hidden,false);
 e.configure({chronosMode:'clock'});assert.equal(dial.hidden,false);
 assert.equal(dial.classList.contains('rg-chronos-clock'),true);
 assert.equal(dial.classList.contains('rg-chronos-spinning'),false);
@@ -112,7 +121,15 @@ assert.equal(testTimers.size,1);
 elem('audio').paused=true;e.refresh();assert.equal(e.inspect().chronosClockRunning,true);
 document.hidden=true;e.refresh();assert.equal(e.inspect().chronosClockRunning,false);assert.equal(dial.hidden,true);
 document.hidden=false;e.refresh();assert.equal(e.inspect().chronosClockRunning,true);
-e.configure({chronosMode:'static'});assert.equal(e.inspect().chronosClockRunning,false);assert.equal(dial.hidden,true);
-e.configure({chronosMode:'clock'});body.dataset.uiTheme='forest-reading';e.refresh();assert.equal(dial.hidden,true);assert.equal(e.inspect().chronosClockRunning,false);assert.equal(testTimers.size,0);
+e.configure({chronosMode:'static'});assert.equal(e.inspect().chronosClockRunning,false);assert.equal(dial.hidden,true);assert.equal(halo.hidden,false);
+// Immersive mount owns its own halo and never leaks the normal mount.
+body.classList.contains=cl=>cl==='immersive-active';
+elem('imSeek').getClientRects=()=>[{}];elem('imSeek').value='783';e.refresh();
+const imHalo=[...elements.values()].find(x=>x.className==='rg-chronos-halo'&&x!==halo);
+assert.ok(imHalo);assert.equal(imHalo.hidden,false);assert.equal(halo.hidden,true);
+assert.equal(imHalo.style.left,(19+(1440-38)*.783)+'px');
+body.classList.contains=()=>false;e.refresh();
+assert.equal(halo.hidden,false);assert.equal(imHalo.hidden,true);
+e.configure({chronosMode:'clock'});body.dataset.uiTheme='forest-reading';e.refresh();assert.equal(dial.hidden,true);assert.equal(halo.hidden,true);assert.equal(e.inspect().chronosClockRunning,false);assert.equal(testTimers.size,0);
 console.log('PASS local-time clock angles, pause independence, minute timer, hidden/theme/static gates');
 console.log('PASS Chronos rotor independent of guardian, pause, eco, toggle, hidden and theme isolation');

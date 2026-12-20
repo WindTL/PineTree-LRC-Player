@@ -1,4 +1,4 @@
-/* Royal Guardian Engine F7.14 — presentation only; never controls audio. */
+/* Royal Guardian Engine F7.16 — presentation only; never controls audio. */
 (()=>{
 'use strict';
 const KEY='pinetree-royal-guardian-local-v1', THEME='royal-forest';
@@ -11,15 +11,15 @@ function validate(v={}){v=v&&typeof v==='object'?v:{};return {enabled:typeof v.e
 // stored setting. Explicit mode selections made after this migration persist.
 function loadConfig(raw){const v=raw&&typeof raw==='object'?raw:{};return validate(v.chronosModeRevision===defaults.chronosModeRevision?v:{...v,chronosMode:defaults.chronosMode});}
 let config;try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');config=loadConfig(raw);if(raw?.chronosModeRevision!==defaults.chronosModeRevision){localStorage.setItem(KEY,JSON.stringify(config));}}catch(_){config=config||validate();}
-const mounts=[['seekScene','seekBar'],['imProgressScene','imSeek']].map(([sid,rid])=>{const scene=$(sid), range=$(rid),cv=document.createElement('canvas');cv.className='rg-canvas';cv.hidden=true;cv.setAttribute('aria-hidden','true');const dial=document.createElement('span');dial.className='rg-chronos-dial';dial.hidden=true;dial.setAttribute('aria-hidden','true');for(const cl of ['rg-chronos-hour','rg-chronos-minute','rg-chronos-hub']){const hand=document.createElement('i');hand.className=cl;dial.append(hand);}scene.append(cv,dial);return {scene,range,cv,dial,ctx:cv.getContext('2d'),frame:-1};});
+const mounts=[['seekScene','seekBar'],['imProgressScene','imSeek']].map(([sid,rid])=>{const scene=$(sid), range=$(rid),cv=document.createElement('canvas');cv.className='rg-canvas';cv.hidden=true;cv.setAttribute('aria-hidden','true');const halo=document.createElement('span');halo.className='rg-chronos-halo';halo.hidden=true;halo.setAttribute('aria-hidden','true');const dial=document.createElement('span');dial.className='rg-chronos-dial';dial.hidden=true;dial.setAttribute('aria-hidden','true');for(const cl of ['rg-chronos-hour','rg-chronos-minute','rg-chronos-hub']){const hand=document.createElement('i');hand.className=cl;dial.append(hand);}scene.append(cv,halo,dial);return {scene,range,cv,halo,dial,ctx:cv.getContext('2d'),frame:-1};});
 let active=null, pending=null, failed=null, token=0, raf=0, elapsed=0, last=null, shown=-1, drawCount=0, observer, resizeObserver, lastTheme=false, disposed=false, suspended=false, tickCount=0, renderCount=0;
 const audio=$('audio');
 let clockTimer=0,clockLastMinute=null;
 function progressHeight(isMobile){const full=isMobile?config.mobileHeight:config.desktopHeight;return config.progressLayout==='full'?full:Math.min(full,isMobile?48:56);}
 function progressScale(isMobile,visible,cropHeight,cropWidth,sceneWidth){const target=progressHeight(isMobile);return Math.min(target/visible,config.progressLayout==='compact'?(target+4)/cropHeight:Infinity,Math.max(0,(sceneWidth-4)/cropWidth));}
-// The Chronos slider has a 38px native travel width and 48px height.
-// Align the optical union above the watch crown and the real slider centre.
-const watchHalfWidth=19,watchHalfHeight=24,watchRailHeight=40;
+// Keep the 38×48 native thumb hit area and travel mapping. The centred
+// original artwork is now 30×38; align the guardian to its smaller crown.
+const watchHalfWidth=19,watchHalfHeight=19,watchRailHeight=40;
 function watchX(trackLeft,trackWidth,p){const r=Math.min(watchHalfWidth,trackWidth/2);return trackLeft+r+Math.max(0,trackWidth-2*r)*p;}
 function progressGeometry(item,scale,sceneWidth,trackLeft,trackWidth,trackTop,trackHeight,p){
  const [cx,cy,cr,cb]=item.crop,[ux,,ur,ub]=item.union;
@@ -52,13 +52,17 @@ function syncClock(){
 function stop(){if(raf)clearTimeout(raf);raf=0;last=null;}
 function hide(m){m.cv.hidden=true;m.scene.classList.remove('rg-active');m.frame=-1;if(window.RoyalAdaptiveEnergy?.inspect().config.shrinkCanvas&&(m.cv.width!==1||m.cv.height!==1)){m.cv.width=m.cv.height=1;}}
 function hideDial(m){m.dial.hidden=true;m.dial.classList.remove('rg-chronos-spinning','rg-chronos-clock');}
-function hideAll(m){hide(m);hideDial(m);}
+function hideAll(m){hide(m);hideDial(m);m.halo.hidden=true;}
 function renderDial(m){
- if(config.chronosMode==='static'||!m.scene.clientWidth||!m.range.getClientRects().length){hideDial(m);return;}
+ if(!m.scene.clientWidth||!m.range.getClientRects().length){hideDial(m);m.halo.hidden=true;return;}
  const rect=m.scene.getBoundingClientRect(),track=m.range.getBoundingClientRect();
- m.dial.style.left=watchX(track.left-rect.left,track.width,progress(m))+'px';
- m.dial.style.top=(track.top-rect.top+track.height/2)+'px';
- m.dial.hidden=false;
+ const x=watchX(track.left-rect.left,track.width,progress(m))+'px';
+ const y=(track.top-rect.top+track.height/2)+'px';
+ // Decorative halo tracks the native thumb in all modes (including the
+ // original static artwork); it neither intercepts input nor starts a timer.
+ m.halo.style.left=x;m.halo.style.top=y;m.halo.hidden=false;
+ if(config.chronosMode==='static'){hideDial(m);return;}
+ m.dial.style.left=x;m.dial.style.top=y;m.dial.hidden=false;
  if(config.chronosMode==='clock')m.dial.classList.add('rg-chronos-clock');else m.dial.classList.remove('rg-chronos-clock');
  if(dialMotion())m.dial.classList.add('rg-chronos-spinning');else m.dial.classList.remove('rg-chronos-spinning');
 }

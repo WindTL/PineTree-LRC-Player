@@ -30,7 +30,7 @@ const badgeRule=mapping.match(/^#themeDialog \.flagship-options \.flagship-prese
 assert.ok(badgeRule,'missing theme-independent Royal picker badge');
 assert.match(badgeRule[1],/background:transparent url\('\.\/signature-r6\/crest\.webp'\) center\/contain no-repeat!important/);
 assert.match(html,/<button class="theme-preset art-preset flagship-preset rg-preset"[^>]*data-ui-theme="royal-forest"[^>]*><i aria-hidden="true"><\/i>/);
-assert.match(html,/<link rel="stylesheet" href="\.\/themes\/royal-flagship\/signature-r6\.css\?v=480979">/);
+assert.match(html,/<link rel="stylesheet" href="\.\/themes\/royal-flagship\/signature-r6\.css\?v=480980">/);
 const crestPath='themes/royal-flagship/signature-r6/crest.webp';
 assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(crestPath)).digest('hex'),files[crestPath]);
 assert.ok(files['themes/royal-flagship/shield-light.svg']);
