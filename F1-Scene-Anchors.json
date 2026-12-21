@@ -1,25 +1,81 @@
 {
   "RF-001-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "f4bd2f3c3e2bdfa4457faa6a122d4cb275ec1532e6961f4de5f51acccd66e969",
+    "sourceSha256": "db7e946f0fc1b864538e7f56db1b745811430ee2a607c3901b896ae710ce5791",
     "lantern": [
-      0.14,
-      0.65
+      0.1684,
+      0.6946
     ],
     "lanternLit": true,
     "cabin": [
-      0.81,
-      0.53
+      0.8586,
+      0.497
     ],
     "lake": [
-      0.64,
-      0.75,
-      0.49,
-      0.22
+      0.5,
+      0.7246,
+      0.36,
+      0.12
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-001-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "ea3a61bdb768df670941b408ec84931e6e3143e17123f3e44ee36aac809e575d",
+    "lantern": [
+      0.2199,
+      0.656
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8085,
+      0.52
+    ],
+    "lake": [
+      0.5,
+      0.608,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-001-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "cb46f7f8961b888693f6bbf23e9c8ccaf2c234c51852ae895849361193864610",
+    "lantern": [
+      0.2676,
+      0.7883
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8564,
+      0.5912
+    ],
+    "lake": [
+      0.5,
+      0.7737,
+      0.34,
+      0.11
     ],
     "waterfall": null,
     "firefly": null,
@@ -28,227 +84,26 @@
     "winter": true
   },
   "RF-002-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "be6b7d06197e8d98f8d03c8a004035c881c9ab3ef700c9ce7869125d064d68ab",
+    "sourceSha256": "f93d65df52ec99ec9f7d5f53fab8f4e5e6e486736fd58b44b6cb4e906899ea74",
     "lantern": [
-      0.14,
-      0.64
+      0.1549,
+      0.7246
     ],
-    "lanternLit": true,
+    "lanternLit": false,
     "cabin": [
-      0.81,
-      0.53
+      0.862,
+      0.479
     ],
     "lake": [
-      0.63,
-      0.77,
-      0.49,
-      0.24
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": true
-  },
-  "RF-003-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "2852b1c085fb7c91fa13d0af1ad41e5ce25a5d341f469b0239abf3d281db9afd",
-    "lantern": [
-      0.1,
-      0.7
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.81,
-      0.53
-    ],
-    "lake": [
-      0.6,
-      0.76,
-      0.59,
-      0.23
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": true
-  },
-  "RF-004-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "21db5b7a7ebd40e6ed942b58b56e9bca136e7cbf6d1c2d54f7d2970b227e8ad5",
-    "lantern": [
-      0.11,
-      0.7
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.52
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.6,
-      0.24
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": true
-  },
-  "RF-005-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "abcccb4b173fa626e00cbdc0e2935c86fee34ae3dccef478068ef336bcc21a59",
-    "lantern": [
-      0.14,
-      0.69
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.81,
-      0.53
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.58,
-      0.24
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": true
-  },
-  "RF-006-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "3db524c2555fafdd1be02f93bd5088120a9d5d1918a71a61921afbdab597bd9f",
-    "lantern": [
-      0.14,
-      0.69
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.76,
-      0.53
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.54,
-      0.24
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": true
-  },
-  "RF-007-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "979c7869325e090e0f4e9d10569b1cc6c880e5529d07597ee850733e31211644",
-    "lantern": [
-      0.11,
-      0.7
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.82,
-      0.52
-    ],
-    "lake": [
-      0.61,
-      0.78,
-      0.57,
-      0.23
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": true
-  },
-  "RF-008-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "3229f85423ad18b6c0a5fd2a962eae92cda4cabf3aa3349ccee55a4204b131cf",
-    "lantern": [
-      0.13,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.83,
-      0.52
-    ],
-    "lake": [
-      0.61,
-      0.77,
-      0.58,
-      0.24
-    ],
-    "waterfall": null,
-    "firefly": null,
-    "aurora": [
-      0.65,
-      0.2,
-      0.62,
-      0.22
-    ],
-    "night": true,
-    "winter": true
-  },
-  "RF-001-M": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      941,
-      1672
-    ],
-    "sourceSha256": "7aa13d5ef11d9e20036e403cd4335f750a1bf6fd5b4e4b555a4bbcf88969732d",
-    "lantern": [
-      0.21,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.77,
-      0.49
-    ],
-    "lake": [
-      0.68,
-      0.65,
-      0.42,
-      0.19
+      0.5,
+      0.7904,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
@@ -257,26 +112,82 @@
     "winter": true
   },
   "RF-002-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "87b312071e266ffd1f443e4b506b1ab097cf09c272bef668b201dd0adfb85fbf",
+    "sourceSha256": "05a7d9d2ceee710dc121b0e2507dc67aca1d1d291601454e5011331496aa4ba8",
     "lantern": [
-      0.18,
-      0.65
+      0.1986,
+      0.612
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8085,
+      0.436
+    ],
+    "lake": [
+      0.5,
+      0.56,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-002-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "5554a8941aaf76276abf652334932f83228759eaba548d8f9e20f6a787a6709b",
+    "lantern": [
+      0.2555,
+      0.7518
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8881,
+      0.5328
+    ],
+    "lake": [
+      0.5,
+      0.7664,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-003-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "15752faea8f63a82f9d1316dd50e3cd10e7f88530f4b0f8b5b6317d621f9669b",
+    "lantern": [
+      0.1279,
+      0.7425
     ],
     "lanternLit": true,
     "cabin": [
-      0.78,
-      0.48
+      0.8586,
+      0.5269
     ],
     "lake": [
-      0.66,
-      0.64,
-      0.49,
-      0.21
+      0.5,
+      0.7126,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
@@ -285,26 +196,26 @@
     "winter": true
   },
   "RF-003-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "5ba5f083620d1b426f9c0542b124c6a6ed3ab0c82f8c8cf671750cc15dbdf00b",
+    "sourceSha256": "1678f222a0b8d1eafe7f025a2d7726e9b2ede0689cc06d6dd5f418b16d3e9b65",
     "lantern": [
-      0.14,
-      0.7
+      0.1418,
+      0.696
     ],
     "lanternLit": true,
     "cabin": [
-      0.79,
-      0.49
+      0.8085,
+      0.468
     ],
     "lake": [
-      0.65,
-      0.68,
-      0.55,
-      0.23
+      0.5,
+      0.612,
+      0.38,
+      0.105
     ],
     "waterfall": null,
     "firefly": null,
@@ -312,27 +223,55 @@
     "night": false,
     "winter": true
   },
-  "RF-004-M": {
-    "calibration": "visual-grid-v1",
+  "RF-003-UW": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      2172,
+      724
     ],
-    "sourceSha256": "8551ca602b15e197d394e1bbec5d5d2548946793f7be5429da326bfa3280be3e",
+    "sourceSha256": "071555afa78d9731651633bf4a02ffce5edb216ffcdefda455ddfeea9dfe9419",
     "lantern": [
-      0.12,
-      0.72
+      0.2725,
+      0.8102
     ],
     "lanternLit": true,
     "cabin": [
-      0.78,
-      0.5
+      0.8613,
+      0.5401
     ],
     "lake": [
-      0.65,
-      0.69,
-      0.55,
-      0.22
+      0.5,
+      0.7737,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-004-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "282f6bb0109a4067df53e4d8c0b9716e06425088ed6e2a11868d9080b2b39248",
+    "lantern": [
+      0.1313,
+      0.7006
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8384,
+      0.5389
+    ],
+    "lake": [
+      0.5,
+      0.7186,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
@@ -340,27 +279,167 @@
     "night": true,
     "winter": true
   },
-  "RF-005-M": {
-    "calibration": "visual-grid-v1",
+  "RF-004-M": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "7e8e9841b31562c527e93b46be4d0610536271ba8ba8e2c02a8547948f060027",
+    "sourceSha256": "2596f6bb5f0f1a0deb50fa1188ded8d476e46ce113195b07fc7bf3cc3e86e2ea",
     "lantern": [
-      0.14,
-      0.72
+      0.1844,
+      0.68
     ],
     "lanternLit": true,
     "cabin": [
-      0.77,
-      0.5
+      0.7872,
+      0.436
     ],
     "lake": [
-      0.66,
-      0.71,
-      0.53,
-      0.26
+      0.5,
+      0.576,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": true
+  },
+  "RF-004-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "31e628ed9df5c88a055cf172ee568d890c1052bff38a35e5416a0eac20b308b7",
+    "lantern": [
+      0.2652,
+      0.7226
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8443,
+      0.5328
+    ],
+    "lake": [
+      0.5,
+      0.781,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": true
+  },
+  "RF-005-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "a57dd9ba026abbc31b1a1caa7a919bfd6266f740e865649c58c2f58628fc5d79",
+    "lantern": [
+      0.1481,
+      0.7066
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8182,
+      0.497
+    ],
+    "lake": [
+      0.5,
+      0.7006,
+      0.36,
+      0.12
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-005-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "b2a0e7a3162ab3b83b0aac54754558507fe8a57024c063e548aeb83ee0b59bb8",
+    "lantern": [
+      0.1418,
+      0.656
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8156,
+      0.452
+    ],
+    "lake": [
+      0.5,
+      0.616,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-005-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "92a02351fa134d47e4a3392d16bb0bc16b836c52e874ff954510f4cb8c49f4ab",
+    "lantern": [
+      0.2652,
+      0.7445
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.837,
+      0.5912
+    ],
+    "lake": [
+      0.5,
+      0.8102,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-006-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "adbec211261d7577ba7bd20a1f22eec8d60360aa11c4a111a658d9f357402922",
+    "lantern": [
+      0.1347,
+      0.6946
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.7912,
+      0.5269
+    ],
+    "lake": [
+      0.5,
+      0.7305,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
@@ -369,26 +448,82 @@
     "winter": true
   },
   "RF-006-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "4cab300750d87662ffe30a5b69e0fd30b293b4aa84b7f67d212e9347206f6838",
+    "sourceSha256": "9cf1092b81996ba6645579a0c2d3420136909899dc5ca4c58b20ae947e9f67fd",
     "lantern": [
-      0.14,
-      0.72
+      0.1135,
+      0.7
     ],
     "lanternLit": true,
     "cabin": [
-      0.76,
-      0.5
+      0.7872,
+      0.524
     ],
     "lake": [
-      0.67,
-      0.72,
-      0.52,
-      0.26
+      0.5,
+      0.628,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-006-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "c04e48c2d02ac360837ef9a06d5fc0c72b7233efb1c01533cdc46de9bd19e8c6",
+    "lantern": [
+      0.2725,
+      0.6934
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8248,
+      0.5985
+    ],
+    "lake": [
+      0.5,
+      0.7956,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-007-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "ac0cad8d53f9a52a6eaef529b7aba2f96d28b6fa561971aea2b12f288181a995",
+    "lantern": [
+      0.1111,
+      0.7485
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8114,
+      0.5449
+    ],
+    "lake": [
+      0.5,
+      0.7545,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
@@ -397,93 +532,253 @@
     "winter": true
   },
   "RF-007-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "d34bf6f7b255dd4e89179e62c2d03a24242d1b44a2efccdb7d1e1f7d87b14f87",
+    "sourceSha256": "2703a60d5a611494f0ccf9c087644ef7689bbfd011b2a522e29b9c4aa6c1a81b",
     "lantern": [
-      0.14,
-      0.72
+      0.1206,
+      0.708
     ],
     "lanternLit": true,
     "cabin": [
-      0.79,
-      0.5
+      0.8156,
+      0.528
     ],
     "lake": [
-      0.65,
-      0.72,
-      0.56,
-      0.25
+      0.5,
+      0.64,
+      0.38,
+      0.105
     ],
     "waterfall": null,
     "firefly": null,
     "aurora": null,
-    "night": true,
+    "night": false,
     "winter": true
   },
-  "RF-008-M": {
-    "calibration": "visual-grid-v1",
+  "RF-007-UW": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      2172,
+      724
     ],
-    "sourceSha256": "1600b73601b9206b22b811f72f8edf2b6693bdcc23876bb89813b2f113211716",
+    "sourceSha256": "7b7ee6ee21a5ef2b498d6b17795227e221558c01e51035da6ed499bac24565ca",
     "lantern": [
-      0.12,
-      0.72
+      0.2628,
+      0.7153
     ],
     "lanternLit": true,
     "cabin": [
-      0.77,
-      0.5
+      0.8491,
+      0.6496
     ],
     "lake": [
-      0.65,
-      0.72,
-      0.56,
-      0.24
+      0.5,
+      0.854,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": true
+  },
+  "RF-008-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "f78ed186aa639e3d87877ac159789501d86a37b09dcb26f0831441ade8f4ec74",
+    "lantern": [
+      0.138,
+      0.6766
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8283,
+      0.5329
+    ],
+    "lake": [
+      0.5,
+      0.7126,
+      0.36,
+      0.12
     ],
     "waterfall": null,
     "firefly": null,
     "aurora": [
-      0.7,
-      0.22,
+      0.63,
+      0.26,
+      0.5,
+      0.19
+    ],
+    "night": true,
+    "winter": true
+  },
+  "RF-008-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "4731be82cfad8911887e1c5ed4a703bc60fe42dacce9f41bc87bff83fc9f621b",
+    "lantern": [
+      0.1418,
+      0.676
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.7943,
+      0.46
+    ],
+    "lake": [
+      0.5,
+      0.604,
+      0.38,
+      0.105
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": [
       0.52,
-      0.2
+      0.25,
+      0.72,
+      0.16
+    ],
+    "night": true,
+    "winter": true
+  },
+  "RF-008-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "c20e007f4d4c99d8e5533ef9a156d51d3cb99e2025de4e2f497258effc6fe202",
+    "lantern": [
+      0.3017,
+      0.7153
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.7786,
+      0.5912
+    ],
+    "lake": [
+      0.5,
+      0.7956,
+      0.34,
+      0.11
+    ],
+    "waterfall": null,
+    "firefly": null,
+    "aurora": [
+      0.51,
+      0.35,
+      0.62,
+      0.17
     ],
     "night": true,
     "winter": true
   },
   "RF-009-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "8ac7ac86360ffe55bd49193dd353718397ae13da7600f255b47c59a246d9c12c",
+    "sourceSha256": "669c7d4616ddbbba9317703dfee30400d2c9eb98b3d90719a61c0ea249a241df",
     "lantern": [
-      0.08,
-      0.63
+      0.1313,
+      0.7365
     ],
     "lanternLit": true,
     "cabin": [
-      0.79,
-      0.48
+      0.8754,
+      0.497
     ],
     "lake": [
-      0.57,
-      0.76,
-      0.6,
-      0.19
+      0.5,
+      0.7186,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.3,
-      0.52,
-      0.1,
-      0.17
+      0.3064,
+      0.5569,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-009-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "b9751bb5e6fc75112d04ed4ff1d923cf251a8da0c4d6e3d45f8d7619717a9197",
+    "lantern": [
+      0.1631,
+      0.696
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8723,
+      0.472
+    ],
+    "lake": [
+      0.5,
+      0.612,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.3759,
+      0.496,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-009-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "0ce84106f600cb73ddacdd7ce5d5f8a39385f01f28bd6fda9f523e60aa5fe468",
+    "lantern": [
+      0.2652,
+      0.7007
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8443,
+      0.5474
+    ],
+    "lake": [
+      0.5,
+      0.781,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3309,
+      0.5912,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -491,268 +786,32 @@
     "winter": false
   },
   "RF-010-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "a820e5874cb50855ffd7e8c4cbb6fd28f4df0378911162879b9532b73896022a",
+    "sourceSha256": "84532e5adf54bd5e21ec04020f77729e619148fabcb55448fffc0e712df6d815",
     "lantern": [
-      0.09,
-      0.65
+      0.101,
+      0.6287
     ],
-    "lanternLit": true,
+    "lanternLit": false,
     "cabin": [
-      0.83,
-      0.48
+      0.8316,
+      0.4132
     ],
     "lake": [
-      0.61,
-      0.74,
-      0.57,
-      0.18
-    ],
-    "waterfall": [
-      0.32,
-      0.53,
-      0.08,
-      0.16
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-011-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "11a45e787fd7bedbe3d0213cb5f105403e519ad584cdff2d40939cca443fe893",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.6,
-      0.76,
-      0.6,
-      0.2
-    ],
-    "waterfall": [
-      0.25,
-      0.58,
-      0.07,
-      0.13
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-012-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "17accc139dbf581f5133a3850b5abcf0773eb7402fb9ecbb6fd318a50666a3a4",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.59,
-      0.77,
-      0.6,
-      0.21
-    ],
-    "waterfall": [
-      0.26,
-      0.58,
-      0.08,
-      0.13
-    ],
-    "firefly": [
-      0.13,
-      0.85,
-      0.1,
-      0.09
-    ],
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-013-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "caac6c1f46df43adcfbb0eb6d9e405c067f2a7a646359ac21b800bf261859735",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.59,
-      0.77,
-      0.59,
-      0.21
-    ],
-    "waterfall": [
-      0.25,
-      0.59,
-      0.07,
+      0.5,
+      0.6647,
+      0.36,
       0.12
     ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-014-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1671,
-      941
-    ],
-    "sourceSha256": "06d9c5b35b21f2602a194ccb7370002c5e70dbb374c13b00d381cd52e9c9fe6e",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.59,
-      0.77,
-      0.59,
-      0.21
-    ],
     "waterfall": [
-      0.26,
-      0.59,
-      0.07,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-015-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1671,
-      941
-    ],
-    "sourceSha256": "0f217ac038a99bf2d59549f833b6a9c5c075d9db3c6cbe55b33e959d0c166707",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.59,
-      0.77,
-      0.59,
-      0.21
-    ],
-    "waterfall": [
-      0.25,
-      0.59,
-      0.07,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-016-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "fa5f1ac63019dec9d74d46c87282bb13dfbcd6a56e074596823544987e0c739e",
-    "lantern": [
-      0.08,
-      0.72
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.55
-    ],
-    "lake": [
-      0.59,
-      0.77,
-      0.59,
-      0.21
-    ],
-    "waterfall": [
-      0.26,
-      0.59,
-      0.07,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-009-M": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      941,
-      1671
-    ],
-    "sourceSha256": "06d28f81809cb96d6f334474d11d9bf531942f7a5f92a8ef3534fa558928e713",
-    "lantern": [
-      0.14,
-      0.65
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.8,
-      0.48
-    ],
-    "lake": [
-      0.68,
-      0.64,
-      0.46,
-      0.17
-    ],
-    "waterfall": [
-      0.34,
-      0.47,
-      0.12,
-      0.13
+      0.3502,
+      0.4611,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -760,32 +819,98 @@
     "winter": false
   },
   "RF-010-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "76532ef55aea35d2adfecba6c9ee95a0bf60ec56dd00eb6c4b2e9b7ac237fe92",
+    "sourceSha256": "a8bc246b1fd82aa75721120344525d79fedfdbbdca567a50ca4a2b585eecaf5b",
     "lantern": [
-      0.11,
-      0.62
+      0.1631,
+      0.652
     ],
     "lanternLit": false,
     "cabin": [
-      0.83,
-      0.48
+      0.8652,
+      0.388
     ],
     "lake": [
-      0.64,
-      0.65,
       0.5,
-      0.18
+      0.52,
+      0.38,
+      0.105
     ],
     "waterfall": [
+      0.2553,
+      0.404,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-010-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "f0643fad8e0be9abfd1ce135bcac3297a6b2a4f26d3f0e6b39fc1ceecc4dad48",
+    "lantern": [
+      0.2676,
+      0.6569
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.837,
+      0.4891
+    ],
+    "lake": [
+      0.5,
+      0.7226,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3431,
+      0.5182,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-011-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "401e35fb0bd05967b3c87f94eb0d880aed2832bc1d77514c5cd01e8ab50891bb",
+    "lantern": [
+      0.0976,
+      0.6946
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8451,
+      0.4491
+    ],
+    "lake": [
+      0.5,
+      0.6886,
       0.36,
-      0.46,
-      0.13,
-      0.16
+      0.12
+    ],
+    "waterfall": [
+      0.3704,
+      0.5269,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -793,103 +918,311 @@
     "winter": false
   },
   "RF-011-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "b7a553701d3b48285ad41efd8cb6bcd93216450bd91ec4a6371785569e623bac",
+    "sourceSha256": "342ac221e059d70d22730b51d3f60696707cea3550c9aeda9604eba9bcd2b68c",
     "lantern": [
-      0.11,
-      0.62
+      0.1135,
+      0.672
     ],
     "lanternLit": true,
     "cabin": [
-      0.81,
-      0.48
+      0.8014,
+      0.46
     ],
     "lake": [
-      0.66,
-      0.66,
-      0.49,
-      0.19
+      0.5,
+      0.608,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.3,
-      0.51,
-      0.09,
-      0.08
+      0.2624,
+      0.476,
+      0.0355,
+      0.032
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
-  "RF-012-M": {
-    "calibration": "visual-grid-v1",
+  "RF-011-UW": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      2172,
+      724
     ],
-    "sourceSha256": "bc1245b980ddb9457ceaa958725fdfdd0232ec3c97c65ff02113f2495019bdb2",
+    "sourceSha256": "03311da6028ec657d9b7767944acb5fb7b1386349c66286acbaf60fed175b29e",
     "lantern": [
-      0.12,
-      0.7
+      0.2506,
+      0.6934
     ],
     "lanternLit": true,
     "cabin": [
-      0.83,
-      0.5
+      0.8297,
+      0.5547
     ],
     "lake": [
-      0.65,
-      0.69,
-      0.54,
-      0.2
+      0.5,
+      0.781,
+      0.34,
+      0.11
     ],
     "waterfall": [
-      0.27,
-      0.52,
-      0.1,
-      0.1
+      0.3358,
+      0.5547,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-012-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "5e67a06b50cfc9cdba24521545f161bcd5560e78f24f7a06c89e73b585f6de72",
+    "lantern": [
+      0.0909,
+      0.6946
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.862,
+      0.521
+    ],
+    "lake": [
+      0.5,
+      0.7605,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3199,
+      0.5928,
+      0.0168,
+      0.0479
     ],
     "firefly": [
-      0.17,
-      0.84,
-      0.14,
-      0.08
+      0.1559,
+      0.7546,
+      0.09,
+      0.07
     ],
     "aurora": null,
     "night": true,
     "winter": false
   },
+  "RF-012-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      940,
+      1672
+    ],
+    "sourceSha256": "27d5c22a7990255768f588952034737b4dc70b8fa161e2b209bfe015868c0baf",
+    "lantern": [
+      0.1844,
+      0.668
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.844,
+      0.452
+    ],
+    "lake": [
+      0.5,
+      0.588,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2908,
+      0.46,
+      0.0355,
+      0.032
+    ],
+    "firefly": [
+      0.2494,
+      0.728,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-012-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "8500a3a961f417acace7002a0f3e57da7908c2cca366a3d29254e1ba6030f287",
+    "lantern": [
+      0.2555,
+      0.6715
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8321,
+      0.5912
+    ],
+    "lake": [
+      0.5,
+      0.781,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3577,
+      0.6131,
+      0.0122,
+      0.0584
+    ],
+    "firefly": [
+      0.3205,
+      0.7315,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-013-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "9e89f1f5f66cb3897103ed54de01f5faa2eb8865a1c7b495e889870dd9b7ac89",
+    "lantern": [
+      0.1145,
+      0.6587
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.862,
+      0.4491
+    ],
+    "lake": [
+      0.5,
+      0.6826,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3771,
+      0.515,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
   "RF-013-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "fec507fc10cb6e3aa252696daa712eb668ddcc05d2ac06385f30ef41d98ee4ae",
+    "sourceSha256": "11f9738c20f8521b78cf67e583bd3c70b5375a2a96fab1f692016a7dbc4882d1",
     "lantern": [
-      0.12,
-      0.7
+      0.1631,
+      0.648
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8227,
+      0.368
+    ],
+    "lake": [
+      0.5,
+      0.524,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2624,
+      0.388,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-013-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "8e79a04065f4468b4ca2c76faee4374f98c4994d3ed387cc809a10f4678047d9",
+    "lantern": [
+      0.2579,
+      0.6715
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8297,
+      0.5474
+    ],
+    "lake": [
+      0.5,
+      0.7956,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3479,
+      0.5912,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-014-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "85aae245781e41404fb536cb289dc34a42edd5ff399f37ed3bc66bab8f11a0e5",
+    "lantern": [
+      0.0943,
+      0.7006
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.5
+      0.8519,
+      0.5629
     ],
     "lake": [
-      0.67,
-      0.69,
-      0.53,
-      0.21
+      0.5,
+      0.7904,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.29,
-      0.51,
-      0.08,
-      0.09
+      0.3704,
+      0.5509,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -897,32 +1230,98 @@
     "winter": false
   },
   "RF-014-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "3fe32b27f6257a44be04cabcbea0daa409cb9a93ac199bd0f2cd9d94091d892b",
+    "sourceSha256": "729bc03bf447cd848535468ab4423d0c0fa0b4fbbed7e8557f199766aad849db",
     "lantern": [
-      0.12,
-      0.7
+      0.156,
+      0.644
     ],
     "lanternLit": true,
     "cabin": [
-      0.83,
-      0.5
+      0.8652,
+      0.436
     ],
     "lake": [
-      0.65,
-      0.69,
-      0.53,
-      0.2
+      0.5,
+      0.584,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.26,
-      0.51,
-      0.09,
-      0.09
+      0.3191,
+      0.408,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-014-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "1e0693e59b548ee047c59e1532961954e21b1dc734b13e364156363763748815",
+    "lantern": [
+      0.2555,
+      0.7299
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.837,
+      0.635
+    ],
+    "lake": [
+      0.5,
+      0.8467,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3163,
+      0.6277,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-015-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "6ca566e3d3dbada5c0fe0fa906f86ca804c46897d66ea533b582fc0a787f3d1b",
+    "lantern": [
+      0.0909,
+      0.6886
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8451,
+      0.4311
+    ],
+    "lake": [
+      0.5,
+      0.7126,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3232,
+      0.509,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -930,65 +1329,164 @@
     "winter": false
   },
   "RF-015-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "851e1be0fbade9ac8f9336279440df20ac065c3be72bad5debe7a2d0ccb49852",
+    "sourceSha256": "a655f55e5e6edee454f2a9e026670f61c03a6af241f64b26dabbecfdd2679a3e",
     "lantern": [
-      0.12,
-      0.7
+      0.1206,
+      0.628
     ],
-    "lanternLit": true,
+    "lanternLit": false,
     "cabin": [
-      0.82,
-      0.5
+      0.8723,
+      0.428
     ],
     "lake": [
-      0.65,
-      0.69,
-      0.53,
-      0.2
+      0.5,
+      0.568,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.27,
-      0.51,
-      0.09,
-      0.09
+      0.305,
+      0.452,
+      0.0355,
+      0.032
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
+  "RF-015-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "dcff9ec7a6b9ee99c987cf0f1b52bc3152f4bd97b0a0605314d6607eed49f9d7",
+    "lantern": [
+      0.253,
+      0.6569
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.854,
+      0.5036
+    ],
+    "lake": [
+      0.5,
+      0.7372,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3577,
+      0.5474,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-016-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "a744a4e4bcbcd5bc47db34e789c577b30cd0adba45147c2d075fe90adf0439c7",
+    "lantern": [
+      0.1044,
+      0.6946
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8855,
+      0.4611
+    ],
+    "lake": [
+      0.5,
+      0.7784,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3502,
+      0.5689,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
   "RF-016-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "69403da4ff86c66f49c0a69327e2a3dd4f49e8d42a903f7b951cdf1b7f9f0b1c",
+    "sourceSha256": "5431fe04cb9b52487c841b619be1889e8ea3cfc6eb53edb39de386d0d532c73b",
     "lantern": [
-      0.12,
-      0.7
+      0.1348,
+      0.692
     ],
     "lanternLit": true,
     "cabin": [
-      0.82,
-      0.5
+      0.8298,
+      0.46
     ],
     "lake": [
-      0.66,
-      0.69,
-      0.53,
-      0.2
+      0.5,
+      0.616,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.26,
-      0.51,
-      0.09,
-      0.09
+      0.2411,
+      0.484,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-016-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "e19ae408f891214bdbc6d8e96786ffb902aa05a52b5c6614ada0bfff28eaf680",
+    "lantern": [
+      0.2506,
+      0.7007
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8637,
+      0.5693
+    ],
+    "lake": [
+      0.5,
+      0.8102,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3601,
+      0.6204,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -996,32 +1494,98 @@
     "winter": false
   },
   "RF-017-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "52da7616d1d97dc10bc534f10344320b5856d2e307053aec3f3f067d06845a88",
+    "sourceSha256": "c2af5fef4ada93b7fa0ddecdc8f1443b9b027b4ae5a7e0b2117658cf6e1dabd9",
     "lantern": [
-      0.08,
-      0.72
+      0.0976,
+      0.6228
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.54
+      0.8653,
+      0.4431
     ],
     "lake": [
-      0.6,
-      0.81,
-      0.55,
-      0.21
+      0.5,
+      0.7066,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.26,
-      0.59,
-      0.1,
-      0.17
+      0.3636,
+      0.515,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-017-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "52f1d18278e4dc6c4f048207109b3ece855859dcd7b63b6ac2c3e5d328e3ef8b",
+    "lantern": [
+      0.1489,
+      0.676
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8298,
+      0.452
+    ],
+    "lake": [
+      0.5,
+      0.608,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.3191,
+      0.468,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-017-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "128d8e4411096b04ace8870a9e69b1abae3bb8645550b86e541818716858637c",
+    "lantern": [
+      0.236,
+      0.6131
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.7932,
+      0.5255
+    ],
+    "lake": [
+      0.5,
+      0.7591,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.326,
+      0.5474,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -1029,268 +1593,32 @@
     "winter": false
   },
   "RF-018-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "a514cd9c053457e0f8fb2b57f7cded4183c287f412573d800081ec9b4c426ab7",
+    "sourceSha256": "7527fec6e7c0841aca83da6ad6c8d5e2559ea38b695d786ee65e8c0f53833a48",
     "lantern": [
-      0.08,
-      0.65
+      0.0774,
+      0.6467
     ],
     "lanternLit": false,
     "cabin": [
-      0.86,
-      0.47
+      0.8855,
+      0.4311
     ],
     "lake": [
-      0.61,
-      0.75,
-      0.51,
-      0.22
-    ],
-    "waterfall": [
-      0.38,
-      0.52,
-      0.06,
-      0.13
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-019-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "6c551e5701b7f751828798243a1badf4ca51afdc82abc00a378e4e3b6e52c953",
-    "lantern": [
-      0.09,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.83,
-      0.52
-    ],
-    "lake": [
-      0.61,
-      0.74,
-      0.56,
-      0.2
-    ],
-    "waterfall": [
-      0.38,
-      0.52,
-      0.05,
-      0.11
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-020-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "151e7a3db07b46e8166559b6d8b1ca2c3d9bd65adbf8a9728f64db54249a4379",
-    "lantern": [
-      0.08,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.83,
-      0.52
-    ],
-    "lake": [
-      0.61,
-      0.74,
-      0.56,
-      0.2
-    ],
-    "waterfall": [
-      0.38,
-      0.52,
-      0.05,
-      0.11
-    ],
-    "firefly": [
-      0.14,
-      0.82,
-      0.16,
-      0.1
-    ],
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-021-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "16864ea928c80c964ebd2e8c0a192869292522e1cf625de1bf858807daba3c22",
-    "lantern": [
-      0.12,
-      0.65
-    ],
-    "lanternLit": false,
-    "cabin": [
-      0.83,
-      0.54
-    ],
-    "lake": [
-      0.61,
-      0.76,
-      0.54,
-      0.22
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.06,
-      0.13
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-022-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "31bc4b8d9b4adee4556e620307c0ad788f8a6529008b6bc9e8c522169f142b88",
-    "lantern": [
-      0.08,
-      0.64
-    ],
-    "lanternLit": false,
-    "cabin": [
-      0.83,
-      0.49
-    ],
-    "lake": [
-      0.61,
-      0.75,
-      0.56,
-      0.21
-    ],
-    "waterfall": [
-      0.32,
       0.5,
-      0.1,
-      0.15
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-023-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "604905e4f157bbafa28ee790fdfd07285deeaceb7be39385752fd783bbbe368b",
-    "lantern": [
-      0.08,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.51
-    ],
-    "lake": [
-      0.61,
-      0.78,
-      0.55,
-      0.23
+      0.6946,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.38,
-      0.5,
-      0.05,
-      0.11
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-024-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "894e4c4dfd546e1ab68f03f9db7cb1487c61ff5854afd725a6c61927cea19d69",
-    "lantern": [
-      0.08,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.51
-    ],
-    "lake": [
-      0.61,
-      0.78,
-      0.55,
-      0.23
-    ],
-    "waterfall": [
-      0.38,
-      0.5,
-      0.05,
-      0.11
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-017-M": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      941,
-      1672
-    ],
-    "sourceSha256": "cc0cbbf2bcc14cb31bc7f33771ba058d52b0a48c87675ec6fd817eb413fb3d16",
-    "lantern": [
-      0.15,
-      0.68
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.85,
-      0.43
-    ],
-    "lake": [
-      0.63,
-      0.59,
-      0.54,
-      0.2
-    ],
-    "waterfall": [
-      0.44,
-      0.43,
-      0.07,
-      0.07
+      0.3838,
+      0.497,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1298,32 +1626,98 @@
     "winter": false
   },
   "RF-018-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "319410a4fea50baae11831e4ef01803927fdb443b74efe2acdb62c008aca5e44",
+    "sourceSha256": "76f9218f2b02fb7a4fa915502d57cebcb8732b17a96734204f47eed6cd3f31d0",
     "lantern": [
-      0.15,
-      0.66
+      0.1348,
+      0.632
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8652,
+      0.42
+    ],
+    "lake": [
+      0.5,
+      0.548,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2624,
+      0.44,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-018-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "d23f84b1f7deb5e1cee0db7895918a6a4e48a3a914f55ba69d6c6014b2cdba78",
+    "lantern": [
+      0.2384,
+      0.6423
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.854,
+      0.4599
+    ],
+    "lake": [
+      0.5,
+      0.7445,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3431,
+      0.5036,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-019-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "dbf0bee26a9bec076f7503a3f140629f79d19b4c9fd87064229e64a5187b0597",
+    "lantern": [
+      0.0943,
+      0.7545
     ],
     "lanternLit": true,
     "cabin": [
-      0.87,
-      0.45
+      0.8215,
+      0.509
     ],
     "lake": [
-      0.63,
-      0.6,
       0.5,
-      0.17
+      0.7605,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.34,
-      0.46,
-      0.09,
-      0.08
+      0.3401,
+      0.5629,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1331,103 +1725,311 @@
     "winter": false
   },
   "RF-019-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "9536a807c71d200d996a9d25517d8191089ad45dbee55fd2342f31eefd974326",
+    "sourceSha256": "01df5e58b6fb92321138a9b2f7a49862aaac88db84bad141e8ad6e37b8906495",
     "lantern": [
-      0.14,
-      0.65
+      0.1489,
+      0.664
     ],
     "lanternLit": true,
     "cabin": [
-      0.86,
-      0.44
+      0.8156,
+      0.424
     ],
     "lake": [
-      0.65,
-      0.61,
-      0.49,
-      0.17
+      0.5,
+      0.552,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.34,
-      0.47,
-      0.08,
-      0.08
+      0.2837,
+      0.436,
+      0.0355,
+      0.032
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
-  "RF-020-M": {
-    "calibration": "visual-grid-v1",
+  "RF-019-UW": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      2172,
+      724
     ],
-    "sourceSha256": "65a61390a75b3701a0c5edd5342d09081cc4d4219d7f29afd81c357fce76275c",
+    "sourceSha256": "b06064aa0e5ed54f1ea6d79db70bf6f437fbc5765d548666a7a17b561e09f775",
     "lantern": [
-      0.14,
-      0.69
+      0.2603,
+      0.6934
     ],
     "lanternLit": true,
     "cabin": [
-      0.86,
-      0.46
+      0.8345,
+      0.5912
     ],
     "lake": [
-      0.65,
-      0.63,
-      0.51,
-      0.19
+      0.5,
+      0.8102,
+      0.34,
+      0.11
     ],
     "waterfall": [
-      0.34,
-      0.48,
-      0.07,
-      0.08
+      0.3382,
+      0.6277,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-020-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "7450660175edc386f3623dcfd45a0cbcd61ed5c8e79cabd5bf0461cf858c3773",
+    "lantern": [
+      0.0842,
+      0.6946
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8721,
+      0.5269
+    ],
+    "lake": [
+      0.5,
+      0.7485,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3502,
+      0.5689,
+      0.0168,
+      0.0479
     ],
     "firefly": [
-      0.15,
-      0.82,
-      0.13,
-      0.08
+      0.1492,
+      0.7546,
+      0.09,
+      0.07
     ],
     "aurora": null,
     "night": true,
     "winter": false
   },
-  "RF-021-M": {
-    "calibration": "visual-grid-v1",
+  "RF-020-M": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "d2d01b6b4f193ccceee69a3a8039f42e09555356b4b0ee35663aa929fd4a54a3",
+    "sourceSha256": "af2fd58141adddc4ad71cb0c2871f1112da26db37f791eeb7599cc0c0a151ff4",
     "lantern": [
-      0.14,
-      0.67
+      0.156,
+      0.676
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8227,
+      0.476
+    ],
+    "lake": [
+      0.5,
+      0.628,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2837,
+      0.492,
+      0.0355,
+      0.032
+    ],
+    "firefly": [
+      0.221,
+      0.736,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-020-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "f203dde4582ecfd36b219e413455fb6c83145115fbf8d6ab4e962acf69166cfb",
+    "lantern": [
+      0.253,
+      0.7518
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8273,
+      0.5912
+    ],
+    "lake": [
+      0.5,
+      0.8175,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3382,
+      0.6277,
+      0.0122,
+      0.0584
+    ],
+    "firefly": [
+      0.318,
+      0.8118,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-021-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "89daa882477804c4baefbf09077eb4edc911d40256704b3254627f27fdff37ba",
+    "lantern": [
+      0.1145,
+      0.6287
     ],
     "lanternLit": false,
     "cabin": [
-      0.85,
-      0.47
+      0.8316,
+      0.5329
     ],
     "lake": [
-      0.66,
-      0.63,
-      0.49,
-      0.17
+      0.5,
+      0.7485,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.29,
-      0.48,
-      0.11,
+      0.2963,
+      0.5928,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-021-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "4486d39ac9e283489b040af10e7cdef516885cebe9e877918bf2051d4466165f",
+    "lantern": [
+      0.1418,
+      0.636
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8511,
+      0.44
+    ],
+    "lake": [
+      0.5,
+      0.58,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2695,
+      0.46,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-021-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "766f8be10255169f84bc4732bef15b77093d9b29410c76df252599f247265f92",
+    "lantern": [
+      0.2506,
+      0.5766
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.82,
+      0.562
+    ],
+    "lake": [
+      0.5,
+      0.781,
+      0.34,
       0.11
+    ],
+    "waterfall": [
+      0.3674,
+      0.5985,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-022-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "f2d5982da9ea32fdebd00f62a3ba7eb17e42cbfd3b93b6f19b4625c94726a108",
+    "lantern": [
+      0.101,
+      0.6946
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8721,
+      0.4072
+    ],
+    "lake": [
+      0.5,
+      0.6467,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3569,
+      0.4671,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1435,32 +2037,98 @@
     "winter": false
   },
   "RF-022-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
-      1671
+      1672
     ],
-    "sourceSha256": "ae8bbfaa70e9871db8eaef533b294b8b3d636e8437dedfbc6932dc219768a84f",
+    "sourceSha256": "3f058f24a632395e1388e922c008580b4cdf6ecf3ebc84ba24ce6c745c0bb932",
     "lantern": [
-      0.11,
-      0.62
+      0.1206,
+      0.668
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8511,
+      0.444
+    ],
+    "lake": [
+      0.5,
+      0.592,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.3121,
+      0.468,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-022-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "7d393b0381abae9573999686391f41f48d3f306ac5c29dbfcb82c9d9d5e82872",
+    "lantern": [
+      0.2506,
+      0.6496
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8662,
+      0.5474
+    ],
+    "lake": [
+      0.5,
+      0.8029,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3309,
+      0.5912,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-023-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "785f49bfbbba8350054e97c523c4fb92a80c0a0042b5ab2ea689b5c11fd658b6",
+    "lantern": [
+      0.1212,
+      0.6467
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.47
+      0.8451,
+      0.4611
     ],
     "lake": [
-      0.65,
-      0.65,
-      0.51,
-      0.17
+      0.5,
+      0.7186,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.35,
-      0.45,
-      0.15,
-      0.17
+      0.3569,
+      0.521,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1468,32 +2136,98 @@
     "winter": false
   },
   "RF-023-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
-      1670
+      1672
     ],
-    "sourceSha256": "84015ff93ed37e532431f0ce562b0b140e98652e5a57501fda224b8183840a99",
+    "sourceSha256": "0d8e3aace8826bc41cc17309e88a0c362363822cd9eda1c00b22ad7c53b04234",
     "lantern": [
-      0.14,
-      0.67
+      0.1277,
+      0.664
     ],
     "lanternLit": true,
     "cabin": [
-      0.87,
-      0.47
+      0.8298,
+      0.448
     ],
     "lake": [
-      0.65,
-      0.64,
-      0.53,
-      0.19
+      0.5,
+      0.592,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.33,
-      0.49,
-      0.07,
-      0.08
+      0.305,
+      0.452,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-023-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "b37afc221fa6c5f5d9a62ebc22ed6c98ab68ca957c77d79449abad283fa40364",
+    "lantern": [
+      0.2506,
+      0.7737
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8735,
+      0.5474
+    ],
+    "lake": [
+      0.5,
+      0.8102,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3333,
+      0.5985,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-024-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "d9ce9fb9d70eeb8da50639b53ef7813a39a464c715388b14bca12b598c705685",
+    "lantern": [
+      0.1178,
+      0.6347
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8586,
+      0.4551
+    ],
+    "lake": [
+      0.5,
+      0.7186,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3737,
+      0.503,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1501,32 +2235,65 @@
     "winter": false
   },
   "RF-024-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "0254a3889cf3d9a7d4b915c10d154687353afd30c9e9d4cbf9033052b2fac14d",
+    "sourceSha256": "f30e471f18c1f3ab60dc03a2a150666bdf0722fa4a524e6b3cc703aa4bd5d864",
     "lantern": [
-      0.14,
-      0.7
+      0.1418,
+      0.636
     ],
     "lanternLit": true,
     "cabin": [
-      0.86,
-      0.46
+      0.7943,
+      0.396
     ],
     "lake": [
-      0.66,
-      0.63,
-      0.51,
-      0.17
+      0.5,
+      0.564,
+      0.38,
+      0.105
     ],
     "waterfall": [
+      0.2553,
+      0.44,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-024-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "b2ed3f01f2fb136b4bdde87af9749cb6ea1f8e0037a66419aa33fe5de8661e51",
+    "lantern": [
+      0.2603,
+      0.708
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8394,
+      0.562
+    ],
+    "lake": [
+      0.5,
+      0.8248,
       0.34,
-      0.48,
-      0.07,
-      0.07
+      0.11
+    ],
+    "waterfall": [
+      0.3625,
+      0.6131,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -1534,32 +2301,98 @@
     "winter": false
   },
   "RF-025-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "0f7ab32fbfb5848095a7b91ea07c6d44ffe7db4444b4f8ec6ac179d591c28543",
+    "sourceSha256": "35e300079361de9e53141dad1ed42fe67e68346ebbdf6cf1aac3d6f6224e4b74",
     "lantern": [
-      0.08,
-      0.67
+      0.0909,
+      0.6587
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.49
+      0.8721,
+      0.4012
     ],
     "lake": [
-      0.62,
-      0.75,
-      0.52,
-      0.22
+      0.5,
+      0.6647,
+      0.36,
+      0.12
     ],
     "waterfall": [
+      0.3434,
+      0.4731,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-025-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "6a22748025196e2ba5c3b7b353b3054ed4e5ca3ed5ec1d8314ee0f4b2540f73b",
+    "lantern": [
+      0.1702,
+      0.628
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8511,
+      0.416
+    ],
+    "lake": [
+      0.5,
+      0.564,
       0.38,
-      0.54,
-      0.06,
-      0.12
+      0.105
+    ],
+    "waterfall": [
+      0.305,
+      0.448,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-025-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "2da9cc0fe57dbb3cd478d6238d03cf291a563d53c6ddeb4cad3bb7508dec4ddd",
+    "lantern": [
+      0.2409,
+      0.6934
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8175,
+      0.5109
+    ],
+    "lake": [
+      0.5,
+      0.7883,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3358,
+      0.5693,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -1567,268 +2400,32 @@
     "winter": false
   },
   "RF-026-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "e80ec4147ea852ea9c815b80db2a1a1b51babdb11c6ec427206f7303359a4612",
+    "sourceSha256": "64571df840ea847e64e17a509f37dfbe38afb1c3537dce25919e887a90e6b1bc",
     "lantern": [
-      0.12,
-      0.65
+      0.165,
+      0.6707
     ],
-    "lanternLit": true,
+    "lanternLit": false,
     "cabin": [
-      0.86,
-      0.51
+      0.8687,
+      0.497
     ],
     "lake": [
-      0.65,
-      0.77,
       0.5,
-      0.21
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.07,
+      0.7425,
+      0.36,
       0.12
     ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-027-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "14ce7dc7ba166a6fedcefed16df80a700c8c07487b198a8cd0c64560f34061bf",
-    "lantern": [
-      0.08,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.83,
-      0.49
-    ],
-    "lake": [
-      0.61,
-      0.76,
-      0.55,
-      0.21
-    ],
     "waterfall": [
-      0.38,
-      0.53,
-      0.06,
-      0.13
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-028-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "8c630e439a5967c98aa62b860820605b9d896ce5162ae9b98b059d557e0ba399",
-    "lantern": [
-      0.08,
-      0.67
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.49
-    ],
-    "lake": [
-      0.61,
-      0.76,
-      0.55,
-      0.22
-    ],
-    "waterfall": [
-      0.38,
-      0.53,
-      0.06,
-      0.13
-    ],
-    "firefly": [
-      0.15,
-      0.85,
-      0.12,
-      0.09
-    ],
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-029-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "83c230dc898ab05fe1efe0665367e9135730d6746e933243f2b457b3bb55befc",
-    "lantern": [
-      0.12,
-      0.63
-    ],
-    "lanternLit": false,
-    "cabin": [
-      0.84,
-      0.49
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.55,
-      0.2
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.06,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-030-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "4d866be496c64ad4c356939c9dcddfd5f0040dbc11a85c4f0b61a39bf7c79675",
-    "lantern": [
-      0.12,
-      0.63
-    ],
-    "lanternLit": false,
-    "cabin": [
-      0.84,
-      0.49
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.55,
-      0.2
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.06,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-031-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "e259a9e8aa5a4e9e45c646a68af843e8124a3c880ddca3efd880c9b77cfb07cd",
-    "lantern": [
-      0.12,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.5
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.55,
-      0.22
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.06,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": false,
-    "winter": false
-  },
-  "RF-032-D": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      1672,
-      941
-    ],
-    "sourceSha256": "8ba15e30a07b941d1bf2f5e118a679b86d27f8e4d78eac0138b8da5e9392a056",
-    "lantern": [
-      0.12,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.84,
-      0.5
-    ],
-    "lake": [
-      0.62,
-      0.77,
-      0.55,
-      0.22
-    ],
-    "waterfall": [
-      0.3,
-      0.53,
-      0.06,
-      0.12
-    ],
-    "firefly": null,
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
-  "RF-025-M": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      941,
-      1672
-    ],
-    "sourceSha256": "173893f33ace8bbab71df7c0e19d0dcb7300f0c80974e9cee6061f69daa6de80",
-    "lantern": [
-      0.13,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.85,
-      0.47
-    ],
-    "lake": [
-      0.66,
-      0.63,
-      0.51,
-      0.2
-    ],
-    "waterfall": [
-      0.32,
-      0.48,
-      0.07,
-      0.08
+      0.2727,
+      0.5629,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1836,32 +2433,98 @@
     "winter": false
   },
   "RF-026-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "d2c3111983707d38a0162988312e4528d8dcef6a2b8e645002e6fc29fe2875d1",
+    "sourceSha256": "c53b24dee465316b51fa18191f8722053e915a8b2c87542bcdedab895877686c",
     "lantern": [
-      0.13,
-      0.66
+      0.1489,
+      0.664
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8227,
+      0.396
+    ],
+    "lake": [
+      0.5,
+      0.556,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2766,
+      0.412,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-026-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "7ab1ab7c4279b6dd7aa5b80def34fcec6808e2fac0860ac2c69c79600670caf2",
+    "lantern": [
+      0.2555,
+      0.7445
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8735,
+      0.6131
+    ],
+    "lake": [
+      0.5,
+      0.8321,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3309,
+      0.635,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-027-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "efb688c6ca08aa5e194745bb5e0042972774809778800d81c8ead1cbdc8efb4c",
+    "lantern": [
+      0.0741,
+      0.7425
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.47
+      0.8418,
+      0.5329
     ],
     "lake": [
-      0.66,
-      0.63,
       0.5,
-      0.2
+      0.7485,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.32,
-      0.48,
-      0.08,
-      0.08
+      0.3131,
+      0.5928,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1869,103 +2532,311 @@
     "winter": false
   },
   "RF-027-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
-      1671
+      1672
     ],
-    "sourceSha256": "5d57c227bed6ce6ce6b2aea446cf35b29626a49bd6867a8f0c74716d49ced67f",
+    "sourceSha256": "24d71b149b42c87a5a07836db853a9edd3c65fe4c33ba744f507b35ba47c4a24",
     "lantern": [
-      0.13,
-      0.66
+      0.1206,
+      0.664
     ],
     "lanternLit": true,
     "cabin": [
-      0.84,
-      0.47
+      0.8156,
+      0.456
     ],
     "lake": [
-      0.66,
-      0.63,
       0.5,
-      0.2
+      0.608,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.33,
-      0.48,
-      0.07,
-      0.08
+      0.2908,
+      0.476,
+      0.0355,
+      0.032
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
-  "RF-028-M": {
-    "calibration": "visual-grid-v1",
+  "RF-027-UW": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      2172,
+      724
     ],
-    "sourceSha256": "cb8f3a930c02093038318911abb0880bcb43e1e2b8ea648ec237aba9df6f2614",
+    "sourceSha256": "fc74cc1e480bdc5d78b3381f7b0786392948e8e75e7f2c01bd39e3357433ec3c",
     "lantern": [
-      0.14,
-      0.7
+      0.2506,
+      0.7226
     ],
     "lanternLit": true,
     "cabin": [
-      0.86,
-      0.46
+      0.8345,
+      0.5839
     ],
     "lake": [
-      0.67,
-      0.63,
-      0.53,
-      0.2
+      0.5,
+      0.8102,
+      0.34,
+      0.11
     ],
     "waterfall": [
-      0.33,
-      0.48,
-      0.07,
-      0.07
+      0.3406,
+      0.6204,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-028-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "1601cca67b7aae33c5cad801b96e2441be9d701f4d3925146494d7115cd65bce",
+    "lantern": [
+      0.0842,
+      0.7126
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8687,
+      0.503
+    ],
+    "lake": [
+      0.5,
+      0.7126,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.3636,
+      0.5269,
+      0.0168,
+      0.0479
     ],
     "firefly": [
-      0.15,
-      0.83,
-      0.13,
-      0.09
+      0.1492,
+      0.7726,
+      0.09,
+      0.07
     ],
     "aurora": null,
     "night": true,
     "winter": false
   },
-  "RF-029-M": {
-    "calibration": "visual-grid-v1",
+  "RF-028-M": {
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
-      1671
+      1672
     ],
-    "sourceSha256": "b98252e4e331b610c225e358941dc3e7e31f11a4d47334ec1c1fc050ee554227",
+    "sourceSha256": "aa5522b3ae4f3cfb8fade8151af82710dc5f9cb86e2db3771ee687dd9dfdfe13",
     "lantern": [
-      0.13,
-      0.67
+      0.1489,
+      0.648
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8369,
+      0.404
+    ],
+    "lake": [
+      0.5,
+      0.556,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.234,
+      0.424,
+      0.0355,
+      0.032
+    ],
+    "firefly": [
+      0.2139,
+      0.708,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-028-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "7c58238497d4b32baad0b0080cd90fdce5af95dee930b428a6f84c154e985959",
+    "lantern": [
+      0.2676,
+      0.7372
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8662,
+      0.6496
+    ],
+    "lake": [
+      0.5,
+      0.8467,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3528,
+      0.6715,
+      0.0122,
+      0.0584
+    ],
+    "firefly": [
+      0.3326,
+      0.7972,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-029-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "08fc68941aa7e1e1c4159993df95f9f9860154dac4f522b3463098b58074d778",
+    "lantern": [
+      0.1111,
+      0.7305
     ],
     "lanternLit": false,
     "cabin": [
-      0.85,
-      0.48
+      0.8418,
+      0.497
     ],
     "lake": [
-      0.66,
-      0.65,
-      0.51,
-      0.21
+      0.5,
+      0.7186,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.33,
-      0.48,
-      0.07,
-      0.08
+      0.2761,
+      0.5389,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-029-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "821b2192603e6efe8735cacf9087387412ef449dc959d605119d2369fac4c7e7",
+    "lantern": [
+      0.1631,
+      0.648
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8298,
+      0.436
+    ],
+    "lake": [
+      0.5,
+      0.576,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2624,
+      0.46,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-029-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "31d0a18471e1cbb0e3f05e3d4bfa6e3d2546c89796f4615667b5bf6a19a627bf",
+    "lantern": [
+      0.2701,
+      0.781
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8516,
+      0.635
+    ],
+    "lake": [
+      0.5,
+      0.854,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3479,
+      0.6861,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-030-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "f17456cd0885aa7f7bd373a5e51eaa12811ec99fcc99946113233df6f526adb0",
+    "lantern": [
+      0.1246,
+      0.6527
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8418,
+      0.5509
+    ],
+    "lake": [
+      0.5,
+      0.7665,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.2997,
+      0.5749,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -1973,32 +2844,98 @@
     "winter": false
   },
   "RF-030-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "a444ed5530df030b87cfdea3299d95d9dc2c83754a504f66a5bdb3228b94b0ab",
+    "sourceSha256": "13f9019fee7e9e5597fa6595f00c1c9ebcfe344261d04c8f6cd7160596f96cdc",
     "lantern": [
-      0.13,
-      0.67
+      0.1348,
+      0.66
     ],
     "lanternLit": false,
     "cabin": [
-      0.85,
-      0.48
+      0.7801,
+      0.52
     ],
     "lake": [
-      0.66,
-      0.65,
-      0.51,
-      0.21
+      0.5,
+      0.648,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.32,
-      0.48,
-      0.07,
-      0.08
+      0.3475,
+      0.508,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-030-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "219f81e713e1520a47f0bd20eeed21e10959d72b6d767e50e0f0e42b019f49e0",
+    "lantern": [
+      0.2433,
+      0.6569
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8394,
+      0.5401
+    ],
+    "lake": [
+      0.5,
+      0.7956,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3552,
+      0.5912,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-031-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "433905fe7a84232116d7851d8621471f4dbb979182db44e102bb2389e0eed0f3",
+    "lantern": [
+      0.138,
+      0.6826
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8249,
+      0.479
+    ],
+    "lake": [
+      0.5,
+      0.7126,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.2593,
+      0.509,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
@@ -2006,65 +2943,164 @@
     "winter": false
   },
   "RF-031-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "52d52eb37448c19b20097d6a5f860f0045342e658d4f2ec687b2d35a3fc79df0",
+    "sourceSha256": "4f0ac145f7ae886ef120799edd3836a923b028b75350b7310682259ae7a3b4ce",
     "lantern": [
-      0.13,
-      0.67
+      0.1418,
+      0.668
     ],
     "lanternLit": true,
     "cabin": [
-      0.85,
-      0.48
+      0.8652,
+      0.448
     ],
     "lake": [
-      0.66,
-      0.65,
-      0.51,
-      0.21
+      0.5,
+      0.58,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.32,
-      0.48,
-      0.07,
-      0.08
+      0.2624,
+      0.472,
+      0.0355,
+      0.032
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
+  "RF-031-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "740c3f266f627f3f678a3f400ee66165dd599c88df3a228ac75f9f81cc66ac49",
+    "lantern": [
+      0.2433,
+      0.7007
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8467,
+      0.6204
+    ],
+    "lake": [
+      0.5,
+      0.854,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3187,
+      0.6788,
+      0.0122,
+      0.0584
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-032-D": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sourceSha256": "06ba54ae8fe8921c58d8b24494b6ad6c570f63af58cb6c8286ecfa8ccc4593ce",
+    "lantern": [
+      0.1616,
+      0.7006
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8519,
+      0.509
+    ],
+    "lake": [
+      0.5,
+      0.7605,
+      0.36,
+      0.12
+    ],
+    "waterfall": [
+      0.2963,
+      0.5629,
+      0.0168,
+      0.0479
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
   "RF-032-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "10c1184a0d2b0f8eccc4bfc6348fc0fdbb56dd6472f6e497e9135900401149aa",
+    "sourceSha256": "d47d1b6cb4687c409a606ef3ad2756535287fbf259cd34e16c4e725cc83bfada",
     "lantern": [
-      0.13,
-      0.67
+      0.1489,
+      0.68
     ],
     "lanternLit": true,
     "cabin": [
-      0.85,
-      0.48
+      0.8652,
+      0.468
     ],
     "lake": [
-      0.66,
-      0.65,
-      0.51,
-      0.21
+      0.5,
+      0.612,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.32,
-      0.48,
-      0.07,
-      0.08
+      0.2908,
+      0.492,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-032-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "94c7e6897a46b031d17b238224e7a02737f945c7948b6b7b77724de44cb17bf2",
+    "lantern": [
+      0.2555,
+      0.708
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8467,
+      0.5547
+    ],
+    "lake": [
+      0.5,
+      0.7956,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3455,
+      0.5912,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
@@ -2072,37 +3108,113 @@
     "winter": false
   },
   "RF-033-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "203758f41429768575ab8bbc37e5d47d2023b896149142cee6ce8cbd134c0790",
+    "sourceSha256": "355a1369005a81c9f52818d64f787a0fa53441a942e65a4d86bd99bd7f752c78",
     "lantern": [
-      0.12,
-      0.65
+      0.1347,
+      0.7305
     ],
     "lanternLit": true,
     "cabin": [
-      0.83,
-      0.52
+      0.8721,
+      0.5749
     ],
     "lake": [
-      0.61,
-      0.76,
-      0.54,
-      0.21
-    ],
-    "waterfall": [
-      0.3,
-      0.54,
-      0.06,
+      0.5,
+      0.8024,
+      0.36,
       0.12
     ],
+    "waterfall": [
+      0.2896,
+      0.6108,
+      0.0168,
+      0.0479
+    ],
     "firefly": [
-      0.17,
-      0.86,
-      0.1,
+      0.1997,
+      0.7905,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-033-M": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "sourceSha256": "47078d0d062de1158ca3259818a690322759cc33b5fba18994ab185206727d31",
+    "lantern": [
+      0.1418,
+      0.716
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8227,
+      0.516
+    ],
+    "lake": [
+      0.5,
+      0.656,
+      0.38,
+      0.105
+    ],
+    "waterfall": [
+      0.2837,
+      0.532,
+      0.0355,
+      0.032
+    ],
+    "firefly": [
+      0.2068,
+      0.776,
+      0.09,
+      0.07
+    ],
+    "aurora": null,
+    "night": true,
+    "winter": false
+  },
+  "RF-033-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "07f5f1aaacd31371db00c40d20ebfdaa776ed357a193f94513125d65539e373d",
+    "lantern": [
+      0.2287,
+      0.7591
+    ],
+    "lanternLit": true,
+    "cabin": [
+      0.8759,
+      0.5985
+    ],
+    "lake": [
+      0.5,
+      0.8321,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3114,
+      0.635,
+      0.0122,
+      0.0584
+    ],
+    "firefly": [
+      0.2937,
+      0.8191,
+      0.09,
       0.07
     ],
     "aurora": null,
@@ -2110,103 +3222,98 @@
     "winter": false
   },
   "RF-034-D": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       1672,
       941
     ],
-    "sourceSha256": "25a8aac02db8c7b10166957e334da33052f44c69e3076a61b87f4e3ed75b84e2",
+    "sourceSha256": "55433be0f293d236f387ebb4f30ec6daf7eed907746f9f9fe279b9b42b30668f",
     "lantern": [
-      0.12,
-      0.65
+      0.1313,
+      0.7126
     ],
     "lanternLit": false,
     "cabin": [
-      0.84,
-      0.53
+      0.8283,
+      0.491
     ],
     "lake": [
-      0.61,
-      0.76,
-      0.54,
-      0.21
+      0.5,
+      0.7186,
+      0.36,
+      0.12
     ],
     "waterfall": [
-      0.3,
-      0.54,
-      0.06,
-      0.12
+      0.2862,
+      0.515,
+      0.0168,
+      0.0479
     ],
     "firefly": null,
     "aurora": null,
     "night": false,
     "winter": false
   },
-  "RF-033-M": {
-    "calibration": "visual-grid-v1",
-    "sourceSize": [
-      941,
-      1672
-    ],
-    "sourceSha256": "cca4b3526f9bb60060f7b0ae39793e6c277a9fbd7ec84f3942da3f8c9a929672",
-    "lantern": [
-      0.15,
-      0.66
-    ],
-    "lanternLit": true,
-    "cabin": [
-      0.85,
-      0.47
-    ],
-    "lake": [
-      0.66,
-      0.63,
-      0.52,
-      0.2
-    ],
-    "waterfall": [
-      0.32,
-      0.48,
-      0.07,
-      0.08
-    ],
-    "firefly": [
-      0.15,
-      0.84,
-      0.13,
-      0.08
-    ],
-    "aurora": null,
-    "night": true,
-    "winter": false
-  },
   "RF-034-M": {
-    "calibration": "visual-grid-v1",
+    "calibration": "visual-grid-v2",
     "sourceSize": [
       941,
       1672
     ],
-    "sourceSha256": "ee9a894b52e89d170d5b8df850c8172f1c0eaea9dd93bfb368d470b40f4541d0",
+    "sourceSha256": "c1b6125aa4a1eaed53534d5cf58a26f92bd077b1aa1798c4f845b7b60ce06201",
     "lantern": [
-      0.14,
-      0.66
+      0.1277,
+      0.648
     ],
     "lanternLit": false,
     "cabin": [
-      0.85,
-      0.47
+      0.8652,
+      0.436
     ],
     "lake": [
-      0.66,
-      0.63,
-      0.52,
-      0.2
+      0.5,
+      0.58,
+      0.38,
+      0.105
     ],
     "waterfall": [
-      0.33,
-      0.48,
-      0.07,
-      0.08
+      0.2837,
+      0.46,
+      0.0355,
+      0.032
+    ],
+    "firefly": null,
+    "aurora": null,
+    "night": false,
+    "winter": false
+  },
+  "RF-034-UW": {
+    "calibration": "visual-grid-v2",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "348dd22358b7d2c95eea288a2d25ee1aae8f6be708e7f49ede353d3e4bb71c24",
+    "lantern": [
+      0.236,
+      0.7226
+    ],
+    "lanternLit": false,
+    "cabin": [
+      0.8224,
+      0.5693
+    ],
+    "lake": [
+      0.5,
+      0.8102,
+      0.34,
+      0.11
+    ],
+    "waterfall": [
+      0.3382,
+      0.6131,
+      0.0122,
+      0.0584
     ],
     "firefly": null,
     "aurora": null,
