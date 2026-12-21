@@ -69,8 +69,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v480982';
-window.PineTreeAppRelease='480982';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v480983';
+window.PineTreeAppRelease='480983';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -2743,7 +2743,7 @@ function setupEvents(){
   $('renameBookBtn').addEventListener('click',renameBook);
   $('lyricsCenterToggle').addEventListener('click',()=>setLyricsCentered(!state.lyricsCentered));
   $('toggleLyricsMax').addEventListener('click',()=>setLyricsMax(!state.lyricsMax));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.lyricsMax)setLyricsMax(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.lyricsMax&&!document.querySelector('dialog[open]'))setLyricsMax(false);});
   $('importDialog').addEventListener('cancel',event=>{if(state.importJob?.running){event.preventDefault();cancelImport();}});
   $('coverPicker').addEventListener('change',event=>setCover(event.target.files?.[0]));
   $('deleteBookBtn').addEventListener('click',deleteBook);
@@ -2987,7 +2987,7 @@ async function start(){
     state.db=await openDatabase();await migrateLegacyBooks();await refreshLibrary();
     await restoreChapterIndex();
     await syncRestoreTask;await activateLinkedSyncAfterStartup();
-    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){if(state.uiTheme==='royal-forest')toast('四時幻境 · 皇家真實時間懷錶',2000);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
+    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){if(state.uiTheme==='royal-forest')toast('四時幻境 · 字幕最大化與透明度',2000);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
     const interrupted=localStorage.getItem(IMPORT_CHECKPOINT_KEY);
     if(interrupted){try{const p=JSON.parse(interrupted);toast(`上次匯入可能中斷（${p.done||0}/${p.total||'?'} 組）；重新選相同文件可接續並略過已有章節`,8000);}catch{}localStorage.removeItem(IMPORT_CHECKPOINT_KEY);}
     if(pendingSyncedResumeId()){
