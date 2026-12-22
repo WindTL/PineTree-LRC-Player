@@ -30,7 +30,30 @@ for(const n of ['prev','back','play','pause','ahead','next','crest','settings','
 assert(royalCSS.includes(':is(#playBtn,#imPlay)[data-playing="true"]{--rfs-current:var(--rfs-pause)}'));
 assert(royalUI.includes('body.dataset.rfsComfort=cfg.light'));assert(royalUI.includes('delete body.dataset.rfsComfort'));
 for(const mode of ['original','reading','night','eco'])assert(royalCSS.includes('[data-rfs-comfort="'+mode+'"]'),mode);
-assert(html.includes("getComputedStyle(imPlay).backgroundImage.includes('/themes/royal-forest/signature-assets/'+(imPlay.dataset.playing==='true'?'pause':'play')+'.webp')"),'royal health must check current raster play state');
+{
+ const code=html.slice(html.indexOf('function royalPlayHealthy('),html.indexOf('function localHealth()'));
+ const dataset={rfSignature:'on',rfTransport:'gem'};
+ const icon={backgroundImage:'url("https://example.test/themes/royal-flagship/signature-r6/play.webp")'};
+ const check=require('node:vm').runInNewContext(code+'royalPlayHealthy',{document:{body:{dataset}},getComputedStyle:()=>icon});
+ const button={dataset:{playing:'false'}};
+ assert(check(button));
+ button.dataset.playing='true';
+ assert(!check(button),'wrong play state must fail');
+ icon.backgroundImage=icon.backgroundImage.replace('play.webp','pause.webp');
+ assert(check(button));
+ dataset.rfTransport='classic';
+ assert(check(button));
+ dataset.rfTransport='simple';
+ icon.backgroundImage='none';
+ assert(!check(button));
+ icon.maskImage='url("data:image/svg+xml,mask")';
+ assert(check(button));
+ dataset.rfSignature='off';
+ assert(!check(button));
+ icon.backgroundImage='url("data:image/webp;base64,test")';
+ assert(check(button));
+ assert(html.includes("==='royal-forest'?royalPlayHealthy(imPlay)"));
+}
 console.log('PASS Royal Signature raster assets, scoped transport cascade, comfort modes and current play-state health guard');
 
 /* Royal compact chooser and progress sprite regression. */

@@ -23,6 +23,7 @@ body.dataset.uiTheme = 'royal-forest';
 const media = new Map();
 const ctx = vm.createContext({
   URL, Intl, CustomEvent, setInterval: () => 1, clearInterval: noop,
+  setTimeout: () => 1, clearTimeout: noop,
   window: {addEventListener: noop},
   document: {
     body, baseURI: 'https://local.test/PineTree/', createElement: element,
@@ -101,3 +102,22 @@ for (const [time,id] of [['night',4],['day',7]]) {
   assert.equal(climate.resolve(new Date(), 'WI', {scene:'auto', weather:'snow', time}, null).id, id);
 }
 console.log('PASS 34 scenes × 3 compositions × 2 qualities, both reading surfaces, hashes and resize');
+
+// A long artistic crossfade must not delay a change of composition or quality.
+climate.configure({transition:20});
+for (const [w,h,v] of [[1920,1080,'D'], [3840,1080,'UW'], [390,844,'M']]) {
+  resize(w,h);
+  assert.equal(climate.inspect().active,'RF-034-'+v);
+  assert.equal(climate.inspect().transitioning,false);
+  assert.equal(climate.inspect().retainedLayers,2);
+}
+climate.configure({quality:'original'});
+assert.equal(climate.inspect().transitioning,false);
+climate.configure({scene:'33'});
+assert.equal(climate.inspect().transitioning,true);
+assert.equal(climate.inspect().retainedLayers,3);
+resize(3840,1080);
+assert.equal(climate.inspect().active,'RF-033-UW');
+assert.equal(climate.inspect().transitioning,false);
+assert.equal(climate.inspect().retainedLayers,2);
+console.log('PASS instant composition swaps with 20s scene transitions enabled');
