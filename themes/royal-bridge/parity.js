@@ -16,7 +16,7 @@ try{saved=JSON.parse(localStorage.getItem(key));}catch(_){}
 const cfg={...viewSettings(saved,false),full:viewSettings(saved?.full,true),
   magic:saved?.magic!==false,wildlife:saved?.wildlife===true};
 const immersive=()=>body.classList.contains('immersive-active');
-const maximized=()=>immersive()?body.classList.contains('rf-im-max'):body.classList.contains('lyrics-maximized');
+const maximized=()=>immersive()||body.classList.contains('lyrics-maximized');
 const view=()=>maximized()?cfg.full:cfg;
 function transparencyFields(id){
   return `<div class="rf-transparency">
@@ -48,44 +48,124 @@ dialog.addEventListener('click',e=>{
 function captionActions(host,im){
   const group=document.createElement('span');
   group.className='rf-caption-actions';
-  const max=document.createElement('button'),glass=document.createElement('button');
-  for(const button of [max,glass]){
-    button.type='button';
-    button.className=im?'im-glass':'tiny-action';
-    group.append(button);
+  if(!im){
+    const max=document.createElement('button');
+    max.type='button';
+    max.className='tiny-action';
+    max.id='rfReaderMax';
+    max.setAttribute('aria-controls','lyricsWindow');
+    max.onclick=()=>$('toggleLyricsMax').click();
+    group.append(max);
   }
-  max.id=im?'rfImMax':'rfReaderMax';
-  max.setAttribute('aria-controls',im?'imLyrics':'lyricsWindow');
-  max.onclick=()=>{
-    if(im)body.classList.toggle('rf-im-max');
-    else $('toggleLyricsMax').click();
-  };
+  const glass=document.createElement('button');
+  glass.type='button';
+  glass.className=im?'im-glass':'tiny-action';
+  group.append(glass);
   glass.textContent='透明度';
   glass.setAttribute('aria-haspopup','dialog');
-  glass.onclick=()=>{syncControls();dialog.showModal();};
-  host.append(group);
-  return max;
+  glass.onclick=()=>{
+    if(im&&$('ptImQuickToggle')?.getAttribute('aria-expanded')==='true'){
+      $('ptImQuickToggle').click();
+      $('ptImQuickToggle').focus();
+    }
+    syncControls();
+    dialog.showModal();
+  };
+  if(im&&$('ptImQuickToggle'))$('ptImQuickToggle').before(group);
+  else host.append(group);
 }
-const readerMax=captionActions(document.querySelector('#readerPanel .lyrics-heading'),false);
-const imMax=captionActions(document.querySelector('#immersiveMode .im-top-actions'),true);
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&royal()&&immersive()&&maximized()&&!document.querySelector('dialog[open]')){
-    e.stopImmediatePropagation();
-    body.classList.remove('rf-im-max');
-    imMax.focus();
+captionActions(document.querySelector('#readerPanel .lyrics-heading'),false);
+captionActions(document.querySelector('#immersiveMode .im-footer'),true);
+// In Royal immersive mode the original screen becomes a compact settings
+// drawer. Move the live controls, including the guardian's original canvas,
+// so there is still only one seek input, play button and subtitle viewport.
+function installImmersiveDrawer(){
+  const root=$('immersiveMode'),sheet=root.querySelector('.im-screen');
+  const fold=$('ptImQuickToggle'),actions=$('ptImQuickActions');
+  const lyrics=root.querySelector('.im-lyrics'),progress=$('imProgressScene'),play=$('imPlay');
+  if(!fold||!actions||!lyrics||!progress||!play||!sheet)return ()=>{};
+  const stage=document.createElement('div'),row=document.createElement('div');
+  stage.id='rfImStage';
+  row.className='rf-im-controls';
+  const transport=document.createElement('div');
+  transport.className='im-transport';
+  const slots=new Map();
+  let wasHidden;
+  function show(open){
+    sheet.hidden=!open;
+    fold.setAttribute('aria-expanded',String(open));
+    fold.textContent=(open?'−':'＋')+' 快捷設定';
+    if(open)sheet.scrollTop=0;
   }
-},true);
+  function sync(){
+    const enabled=royal()&&immersive();
+    if(enabled===stage.isConnected)return;
+    if(enabled){
+      for(const node of [lyrics,progress,play,fold]){
+        const marker=document.createComment('Royal immersive slot');
+        node.before(marker);
+        slots.set(node,marker);
+      }
+      transport.append(play);
+      row.append(transport,fold);
+      stage.append(lyrics,progress,row);
+      sheet.before(stage);
+      sheet.id='rfImSheet';
+      sheet.setAttribute('role','region');
+      sheet.setAttribute('aria-label','沉浸快捷設定');
+      wasHidden=actions.hidden;
+      actions.hidden=false;
+      fold.setAttribute('aria-controls',sheet.id);
+      show(false);
+    }else{
+      for(const [node,marker] of slots)marker.replaceWith(node);
+      slots.clear();
+      stage.remove();
+      sheet.hidden=false;
+      sheet.removeAttribute('id');
+      sheet.removeAttribute('role');
+      sheet.removeAttribute('aria-label');
+      actions.hidden=wasHidden;
+      fold.setAttribute('aria-controls',actions.id);
+      fold.setAttribute('aria-expanded',String(!wasHidden));
+      fold.textContent=(wasHidden?'＋':'−')+' 快捷設定';
+      setScenery(false);
+    }
+  }
+  function setScenery(on){
+    lyrics.style.visibility=on?'hidden':'';
+    $('rfImmLandscape').setAttribute('aria-pressed',String(on));
+    $('rfImmLandscape').textContent=on?'顯示字幕':'景觀';
+  }
+  $('rfImmLandscape').addEventListener('click',()=>{
+    if(!stage.isConnected)return;
+    setScenery(lyrics.style.visibility!=='hidden');
+    show(false);
+    fold.focus();
+  });
+  fold.addEventListener('click',()=>{
+    if(!stage.isConnected)return;
+    show(sheet.hidden);
+    if(!sheet.hidden&&fold.matches(':focus-visible'))$('imChapters').focus({preventScroll:true});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!stage.isConnected||sheet.hidden||document.querySelector('dialog[open]'))return;
+    e.stopImmediatePropagation();
+    show(false);
+    fold.focus();
+  },true);
+  return sync;
+}
+const syncImmersiveDrawer=installImmersiveDrawer();
 const transparencyIds=['f54c','rfQuick'];
 function syncControls(){
-  if((!immersive()||!royal())&&body.classList.contains('rf-im-max'))body.classList.remove('rf-im-max');
+  syncImmersiveDrawer();
   if(!royal()){if(dialog.open)dialog.close();return;}
   const full=maximized(),v=view();
-  for(const button of [readerMax,imMax]){
-    const on=full&&button===(immersive()?imMax:readerMax);
-    const label=on?'還原':'字幕最大化';
-    if(button.textContent!==label)button.textContent=label;
-    button.setAttribute('aria-pressed',String(on));
-  }
+  const button=$('rfReaderMax'),on=full&&!immersive();
+  const label=on?'還原':'字幕最大化';
+  if(button.textContent!==label)button.textContent=label;
+  button.setAttribute('aria-pressed',String(on));
   $('rfTransparencyTitle').textContent=full?'最大化透明度':'面板透明度';
   for(const id of transparencyIds){
     $(id+'-smart').checked=v.smart;

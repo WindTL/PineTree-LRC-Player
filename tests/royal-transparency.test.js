@@ -34,10 +34,12 @@ prefs.updateTransparency('opacity',0);
 prefs.updateTransparency('panel',35);
 classes.clear();
 classes.add('immersive-active');
-assert.equal(load().alpha(),0);
-classes.add('rf-im-max');
+// Immersive opens directly in the full caption profile.
 assert.equal(load().alpha(),1);
 assert.equal(load().view().panel,65);
+classes.clear();
+assert.equal(load().alpha(),0);
+classes.add('immersive-active');
 assert.equal(JSON.parse(stored).magic,false);
 assert.equal(JSON.parse(stored).wildlife,true);
 stored='{"opacity":-12,"panel":"bad","full":{"opacity":110,"panel":-20}}';
