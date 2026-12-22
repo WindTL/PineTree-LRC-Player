@@ -7,7 +7,7 @@ const src=fs.readFileSync(path.join(root,'themes/royal-flagship/refinement-f4.js
 const css=fs.readFileSync(path.join(root,'themes/royal-flagship/refinement-f4.css'),'utf8');
 const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const baseCss=fs.readFileSync(path.join(root,'styles.css'),'utf8');
-const targets=[['守護靈','rg-guardian'],['智慧氣候','rc-climate'],['舒適光影','rf-flagship'],['皇家音效','rf-sound'],['省電','rg-eco']];
+const targets=[['守護靈','rg-guardian'],['智慧氣候','rc-climate'],['背景顯示','rc-fit'],['舒適光影','rf-flagship'],['皇家音效','rf-sound'],['省電','rg-eco']];
 const ids=new Map(),created=[],scrolls=[],opens=[],late=[];
 class El{
   constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.attributes={};this.value='';this.className='';this.hidden=false;created.push(this);}
@@ -53,4 +53,4 @@ assert.match(app,/row\.append\(b,context\)/);
 assert.match(app,/bar\.hidden=collapsed/);
 assert.match(app,/id:'ptImQuickActions'/);
 assert(!/\.f4-quick(?:\s|\{|,)/.test(css));
-console.log('PASS Royal Quick Settings: both hosts, all five routes, repeat selection, theme isolation, native dropdown and collapse rules (fixture/static).');
+console.log('PASS Royal Quick Settings: both hosts, all six routes, repeat selection, theme isolation, native dropdown and collapse rules (fixture/static).');

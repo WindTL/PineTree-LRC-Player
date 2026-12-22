@@ -55,3 +55,6 @@ jobs:
 
       - name: Check Silent Hold engine syntax and regression
         run: node --check silent-hold.js && node tests/silent-hold-regression.js
+
+      - name: Check Royal full artwork presentation and fit geometry
+        run: node tests/royal-background-fit.test.js && node tests/royal-quick-settings.test.js

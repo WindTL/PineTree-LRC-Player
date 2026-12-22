@@ -4,7 +4,7 @@ body[data-ui-theme="royal-forest"].rc-scene-ready> .rc-backdrop.rc-ready{display
 body[data-ui-theme="royal-forest"].rc-scene-ready{isolation:isolate;background:#081b15!important}
 body[data-ui-theme="royal-forest"].rc-scene-ready #immersiveMode .im-background{background-image:none!important;filter:none!important}
 body[data-ui-theme="royal-forest"] #immersiveMode .rc-backdrop.rc-ready{display:block;position:absolute;inset:0}
-.rc-layer{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center center;background-repeat:no-repeat}.rc-layer.rc-on{opacity:1}
+.rc-layer{position:absolute;inset:0;opacity:0;background-size:contain;background-position:center center;background-repeat:no-repeat}.rc-layer.rc-on{opacity:1}
 .rc-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#03171022,#02120d60 50%,#04130e9c);pointer-events:none}
 body[data-ui-theme="royal-forest"] #rc-climate{min-width:0;display:grid;gap:10px}
 #rc-climate .rg-field select{max-width:60%;min-width:0}#rc-status,#rc-weather-info{overflow-wrap:anywhere;font-size:12px;color:#c7d7c9;margin:0}
@@ -12,3 +12,15 @@ body[data-ui-theme="royal-forest"] #rc-climate{min-width:0;display:grid;gap:10px
 /* D1: only the visible scene surface composites; shared scene URL retained for instant mode switch. */
 body[data-ui-theme="royal-forest"].immersive-active > .rc-backdrop.rc-ready{display:none!important}
 body[data-ui-theme="royal-forest"]:not(.immersive-active) #immersiveMode .rc-backdrop.rc-ready{display:none!important}
+
+/* F7.22: the foreground is always entirely visible in contain/soft modes.
+   The static blurred duplicate inherits the already decoded scene URL.
+   Both images use the existing scene opacity transition and comfort filter. */
+.rc-backdrop[data-rc-fit="cover"] .rc-layer{background-size:cover}
+.rc-backdrop[data-rc-fit="soft"] .rc-layer{background-size:0 0;isolation:isolate}
+.rc-backdrop[data-rc-fit="soft"] .rc-layer::before,
+.rc-backdrop[data-rc-fit="soft"] .rc-layer::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background-image:inherit;background-repeat:no-repeat;background-position:center center
+}
+.rc-backdrop[data-rc-fit="soft"] .rc-layer::before{background-size:cover;filter:blur(20px) brightness(.66);transform:scale(1.08)}
+.rc-backdrop[data-rc-fit="soft"] .rc-layer::after{background-size:contain}
