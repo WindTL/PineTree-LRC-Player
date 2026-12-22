@@ -39,8 +39,9 @@ for(const hidden of [false,true]){
   sync();
   const stage=root.children[0];
   assert.equal(stage.id,'rfImStage');
-  assert.deepEqual(stage.children.slice(0,2),[lyrics,imProgressScene]);
-  assert.equal(stage.children[2].children[0].children[0],imPlay);
+  assert.equal(stage.children[0],lyrics);
+  assert.equal(stage.children[1].children[0].children[0],imPlay);
+  assert.equal(stage.children.at(-1),imProgressScene);
   assert.equal(fold.attrs['aria-controls'],sheet.id);
   assert.equal(sheet.hidden,true);
   fold.click();sync();

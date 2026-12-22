@@ -69,8 +69,8 @@ const DELETED_BOOKS_KEY='pinetree-deleted-books-v33';
 const IMPORT_CHECKPOINT_KEY='pinetree-import-checkpoint-v33';
 const SETTINGS_UPDATED_KEY='pinetree-settings-updated-v33';
 const BOOKMARKS_KEY='pinetree-bookmarks-v36';
-const RELEASE_SEEN_KEY='pinetree-release-seen-v480984';
-window.PineTreeAppRelease='480984';
+const RELEASE_SEEN_KEY='pinetree-release-seen-v480985';
+window.PineTreeAppRelease='480985';
 function readBookmarks(){try{return (JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||'[]')||[]).filter(x=>x&&typeof x.id==='string').slice(0,2000);}catch{return [];}}
 function writeBookmarks(items){try{localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(items.slice(0,2000)));return true;}catch(error){console.warn('書籤儲存失敗',error);toast('書籤儲存失敗：本機空間可能不足');return false;}}
 
@@ -2833,7 +2833,12 @@ function updateImmersiveInfo(){
 }
 /* Immersive subtitles: bounded context, viewport-based clipping and independent font size. */
 const PT_IM_FONT_KEY='pinetree-immersive-font-v453';
-let ptImFont=18,ptImLyricResize=null;
+let ptImFont=18,ptImLyricResize=null,ptImFontCustom=false;
+function ptImDefaultFont(){
+  if(state.uiTheme!=='royal-forest'||window.innerHeight<500)return 18;
+  if(window.innerWidth<851)return 20;
+  return Math.min(32,Math.max(26,Math.round(window.innerHeight/34)));
+}
 function ptImFontApply(){
   const root=$('immersiveMode'),label=$('ptImFontValue');
   if(root)root.style.setProperty('--pt-im-font-size',ptImFont+'px');
@@ -2843,6 +2848,7 @@ function ptImFontApply(){
   if(state.immersive)renderImmersiveLyrics(true);
 }
 function ptImFontChange(delta){
+  ptImFontCustom=true;
   ptImFont=Math.max(14,Math.min(38,ptImFont+delta));
   try{localStorage.setItem(PT_IM_FONT_KEY,String(ptImFont));}catch(_){}
   ptImFontApply();
@@ -2850,7 +2856,8 @@ function ptImFontChange(delta){
 function ptImLyricsInstall(){
   const target=$('imLyrics'),fold=$('ptImQuickToggle');
   if(!target||!fold||$('ptImFontMinus'))return;
-  try{const saved=Number(localStorage.getItem(PT_IM_FONT_KEY));if(saved>=14&&saved<=38)ptImFont=Math.round(saved);}catch(_){}
+  try{const saved=Number(localStorage.getItem(PT_IM_FONT_KEY));if(saved>=14&&saved<=38){ptImFont=Math.round(saved);ptImFontCustom=true;}}catch(_){}
+  if(!ptImFontCustom)ptImFont=ptImDefaultFont();
   const group=ptAudioCenterElement('div',{className:'pt-im-font-group'});
   group.setAttribute('role','group');group.setAttribute('aria-label','沉浸字幕字級');
   const minus=ptAudioCenterButton('ptImFontMinus','A−','im-glass'),plus=ptAudioCenterButton('ptImFontPlus','A+','im-glass');
@@ -2862,7 +2869,13 @@ function ptImLyricsInstall(){
   // A resize may result from device rotation, footer folding or speed expansion.
   // Recenter only; no source, seek, playback or media-session change.
   if(typeof ResizeObserver!=='undefined'){
-    ptImLyricResize=new ResizeObserver(()=>{if(state.immersive)ptImCenterLyric();});
+    ptImLyricResize=new ResizeObserver(()=>{
+      if(!state.immersive)return;
+      if(!ptImFontCustom&&ptImFont!==ptImDefaultFont()){
+        ptImFont=ptImDefaultFont();
+        ptImFontApply();
+      }else ptImCenterLyric();
+    });
     ptImLyricResize.observe(target);
   }
 }
@@ -2876,7 +2889,16 @@ function ptImCenterLyric(){
   const active=target.querySelector('.im-lyric.active')||target.querySelector('.im-lyric');
   if(!active)return;
   const viewport=target.getBoundingClientRect(),line=active.getBoundingClientRect();
-  const desired=target.scrollTop+line.top+line.height/2-viewport.top-viewport.height/2;
+  // Center the highlighted line on the whole Royal screen. In a shallow
+  // viewport keep wrapped text above the controls and out of the edge fade.
+  let center=viewport.height/2;
+  const stage=$('rfImStage');
+  if(stage){
+    const screen=stage.getBoundingClientRect();
+    const limit=viewport.height-Math.min(32,viewport.height*.12)-line.height/2;
+    center=Math.max(center,Math.min(limit,screen.top+screen.height/2-viewport.top));
+  }
+  const desired=target.scrollTop+line.top+line.height/2-viewport.top-center;
   const top=Math.max(0,Math.min(Math.max(0,target.scrollHeight-target.clientHeight),desired));
   if(Math.abs(target.scrollTop-top)>1)target.scrollTop=top;
 }
@@ -2993,7 +3015,7 @@ async function start(){
     state.db=await openDatabase();await migrateLegacyBooks();await refreshLibrary();
     await restoreChapterIndex();
     await syncRestoreTask;await activateLinkedSyncAfterStartup();
-    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){if(state.uiTheme==='royal-forest')toast('四時幻境 · 沉浸閱讀與快捷設定',2000);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
+    if(localStorage.getItem(RELEASE_SEEN_KEY)!=='1'){if(state.uiTheme==='royal-forest')toast('四時幻境 · 沉浸字幕與底部進度條',2000);localStorage.setItem(RELEASE_SEEN_KEY,'1');}
     const interrupted=localStorage.getItem(IMPORT_CHECKPOINT_KEY);
     if(interrupted){try{const p=JSON.parse(interrupted);toast(`上次匯入可能中斷（${p.done||0}/${p.total||'?'} 組）；重新選相同文件可接續並略過已有章節`,8000);}catch{}localStorage.removeItem(IMPORT_CHECKPOINT_KEY);}
     if(pendingSyncedResumeId()){

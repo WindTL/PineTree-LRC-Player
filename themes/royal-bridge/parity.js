@@ -9,7 +9,7 @@ const key='pinetree-royal-parity-v1';
 const percent=(v,fallback)=>Number.isFinite(v)?Math.round(Math.max(0,Math.min(100,v))):fallback;
 function viewSettings(x,full){
   return {smart:typeof x?.smart==='boolean'?x.smart:!full,
-    opacity:percent(x?.opacity,full?12:72),panel:percent(x?.panel,full?0:50)};
+    opacity:percent(x?.opacity,full?0:72),panel:percent(x?.panel,full?0:50)};
 }
 let saved;
 try{saved=JSON.parse(localStorage.getItem(key));}catch(_){}
@@ -108,7 +108,7 @@ function installImmersiveDrawer(){
       }
       transport.append(play);
       row.append(transport,fold);
-      stage.append(lyrics,progress,row);
+      stage.append(lyrics,row,progress);
       sheet.before(stage);
       sheet.id='rfImSheet';
       sheet.setAttribute('role','region');

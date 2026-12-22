@@ -125,8 +125,19 @@ body[data-ui-theme="royal-forest"] #rfImStage .im-lyrics{
   mask-image:linear-gradient(transparent,#000 17%,#000 83%,transparent);
 }
 body[data-ui-theme="royal-forest"] #rfImStage .im-lyrics{padding:0 8px!important}
-body[data-ui-theme="royal-forest"] #rfImStage #imLyrics::before,
-body[data-ui-theme="royal-forest"] #rfImStage #imLyrics::after{content:"";flex:0 0 50%}
+/* Extra leading space lets even the first lyric reach the screen center. */
+#rfImStage #imLyrics:has(.im-lyric)::before{content:"";flex:0 0 100%}
+#rfImStage #imLyrics:has(.im-lyric)::after{content:"";flex:0 0 50%}
+#rfImStage #imLyrics .im-lyric-empty{margin:auto}
+body[data-ui-theme="royal-forest"] #rfImStage .im-lyrics{
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 calc(100% - min(32px,12%)),transparent);
+  mask-image:linear-gradient(transparent,#000 22%,#000 calc(100% - min(32px,12%)),transparent);
+}
+#rfImStage #imLyrics{scrollbar-width:none}
+#rfImStage #imLyrics::-webkit-scrollbar{display:none}
+html body[data-ui-theme="royal-forest"] :is(#rfImStage #imLyrics>.im-lyric,#readerPanel #lyricsWindow .lyric-line).active{
+  box-shadow:none!important;
+}
 body[data-ui-theme="royal-forest"].lyrics-maximized #readerPanel .playbar{
   display:flex!important;justify-content:center;max-width:420px;margin:0 auto;
   padding:2px 6px!important;border-radius:36px!important;
@@ -159,7 +170,8 @@ body[data-ui-theme="royal-forest"].lyrics-maximized :is(#readerPanel,#immersiveM
    the original progress track, including its measured guardian clearance. */
 body[data-ui-theme="royal-forest"] #immersiveMode{
   --rf-dock-height:clamp(56px,9dvh,84px);
-  --rf-dock-bottom:max(8px,env(safe-area-inset-bottom));
+  --rf-dock-bottom:max(3px,env(safe-area-inset-bottom));
+  --rf-sheet-bottom:calc(var(--rf-dock-height) + var(--rf-dock-bottom) + 112px);
   --rf-dock-right:max(12px,env(safe-area-inset-right));
   --rf-dock-left:max(12px,env(safe-area-inset-left));
 }
@@ -169,7 +181,7 @@ body[data-ui-theme="royal-forest"] #immersiveMode{
 }
 #rfImStage .im-lyrics-tip{display:none}
 body[data-ui-theme="royal-forest"] #rfImStage #imProgressScene{
-  width:min(1280px,96%);margin:2px 0 4px;flex:none;
+  width:min(1280px,96%);margin:3px 0 0;flex:none;
 }
 #rfImStage .rf-im-controls{
   position:relative;display:flex;align-items:center;justify-content:center;
@@ -184,9 +196,9 @@ body[data-ui-theme="royal-forest"] #rfImStage #ptImQuickToggle{
 #rfImSheet[hidden]{display:none!important}
 body[data-ui-theme="royal-forest"] #immersiveMode #rfImSheet:not([hidden]){
   display:flex;flex-direction:column;gap:12px;position:absolute;z-index:10;
-  right:var(--rf-dock-right);bottom:calc(var(--rf-dock-height) + var(--rf-dock-bottom) + 6px);
+  right:var(--rf-dock-right);bottom:var(--rf-sheet-bottom);
   width:min(454px,calc(100% - var(--rf-dock-left) - var(--rf-dock-right)));
-  height:auto;max-height:calc(100% - var(--rf-dock-height) - var(--rf-dock-bottom) - max(18px,env(safe-area-inset-top)));
+  height:auto;max-height:calc(100% - var(--rf-sheet-bottom) - max(10px,env(safe-area-inset-top)));
   margin:0;padding:16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
   border:1px solid var(--rf-rim);border-radius:22px;background:linear-gradient(145deg,#11382efc,#031c18fa);
   box-shadow:0 12px 40px #0007;color:#f5ecd3;
@@ -232,9 +244,6 @@ body[data-ui-theme="royal-forest"] #immersiveMode #rfImSheet .im-transport-card{
   #immersiveMode #rfImSheet .im-top-actions .rf-f2-glyph{display:none!important}
   #immersiveMode #rfImSheet .im-footer{gap:4px!important}
 }
-@media(min-height:760px){
-  body[data-ui-theme="royal-forest"] #immersiveMode #rfImSheet:not([hidden]){
-    bottom:calc(var(--rf-dock-height) + var(--rf-dock-bottom) + 52px);
-    max-height:calc(100% - var(--rf-dock-height) - var(--rf-dock-bottom) - max(66px,env(safe-area-inset-top)));
-  }
+@media(max-height:500px){
+  body[data-ui-theme="royal-forest"] #immersiveMode{--rf-dock-height:48px}
 }
