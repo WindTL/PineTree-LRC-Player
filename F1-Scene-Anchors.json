@@ -2,24 +2,21 @@
   "RF-001-D": {
     "calibration": "visual-grid-v2",
     "sourceSize": [
-      1672,
-      941
+      2048,
+      1002
     ],
-    "sourceSha256": "db7e946f0fc1b864538e7f56db1b745811430ee2a607c3901b896ae710ce5791",
-    "lantern": [
-      0.1684,
-      0.6946
-    ],
-    "lanternLit": true,
+    "sourceSha256": "4febbb4b7d4253d60f8e7174451309418b6316ce0feb94f9e23b9087657533f2",
+    "lantern": null,
+    "lanternLit": false,
     "cabin": [
-      0.8586,
-      0.497
+      0.29,
+      0.65
     ],
     "lake": [
-      0.5,
-      0.7246,
-      0.36,
-      0.12
+      0.85,
+      0.78,
+      0.25,
+      0.2
     ],
     "waterfall": null,
     "firefly": null,
@@ -30,24 +27,21 @@
   "RF-001-M": {
     "calibration": "visual-grid-v2",
     "sourceSize": [
-      941,
-      1672
+      1005,
+      2048
     ],
-    "sourceSha256": "ea3a61bdb768df670941b408ec84931e6e3143e17123f3e44ee36aac809e575d",
-    "lantern": [
-      0.2199,
-      0.656
-    ],
-    "lanternLit": true,
+    "sourceSha256": "2dc2377c328f6bdce0566613d0954b80463aae57600eb3ac3f2e5b80803521ea",
+    "lantern": null,
+    "lanternLit": false,
     "cabin": [
-      0.8085,
-      0.52
+      0.31,
+      0.63
     ],
     "lake": [
-      0.5,
-      0.608,
-      0.38,
-      0.105
+      0.91,
+      0.665,
+      0.13,
+      0.11
     ],
     "waterfall": null,
     "firefly": null,
@@ -58,24 +52,21 @@
   "RF-001-UW": {
     "calibration": "visual-grid-v2",
     "sourceSize": [
-      2172,
-      724
+      2048,
+      497
     ],
-    "sourceSha256": "cb46f7f8961b888693f6bbf23e9c8ccaf2c234c51852ae895849361193864610",
-    "lantern": [
-      0.2676,
-      0.7883
-    ],
-    "lanternLit": true,
+    "sourceSha256": "b057b2b7806f56b27e21e8b0131478699511ba9fd534dd05daaadb1e6b26cc5e",
+    "lantern": null,
+    "lanternLit": false,
     "cabin": [
-      0.8564,
-      0.5912
+      0.17,
+      0.64
     ],
     "lake": [
-      0.5,
-      0.7737,
-      0.34,
-      0.11
+      0.74,
+      0.82,
+      0.48,
+      0.22
     ],
     "waterfall": null,
     "firefly": null,

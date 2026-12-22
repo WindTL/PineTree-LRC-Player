@@ -1,51 +1,51 @@
 {
   "RF-001-D": {
     "path": "themes/royal-bridge/eco/RF-001-D.webp",
-    "source": "RF-001-D_冬日晨曦.png",
-    "sourceSha256": "231f8a4ebc6239063f2ba951e95f3453ec0f0c3e808097bed91c8ad3b3716d95",
-    "sha256": "81501bb2c14306dd2bc5c76251b3cded8fd9e8541341cb75b0776848b9d68ac3",
+    "source": "RF-001-D_冬日晨曦.webp",
+    "sourceSha256": "4febbb4b7d4253d60f8e7174451309418b6316ce0feb94f9e23b9087657533f2",
+    "sha256": "f96f92375412d43c829c26298099b1a111a2fc6e84653d17a0bc102d9e2d5ce9",
     "sourceSize": [
-      1672,
-      941
+      2048,
+      1002
     ],
     "size": [
       960,
-      540
+      470
     ],
-    "sourceBytes": 2843891,
-    "bytes": 92376
+    "sourceBytes": 329884,
+    "bytes": 83992
   },
   "RF-001-M": {
     "path": "themes/royal-bridge/eco/RF-001-M.webp",
-    "source": "RF-001-M_冬日晨曦.png",
-    "sourceSha256": "02c34ae85980e36f4c1c1ba9225f99ff2363d5705cb14e4099ec7fdfc1e96f4e",
-    "sha256": "b010c7518e25da714826132809b2384a76d628e633f1e0d7d12aea4f78634305",
+    "source": "RF-001-M_冬日晨曦.webp",
+    "sourceSha256": "2dc2377c328f6bdce0566613d0954b80463aae57600eb3ac3f2e5b80803521ea",
+    "sha256": "a2f676763788b06132c19f9bb64d86a7e6c13008d1bf8a392914adc92056a451",
     "sourceSize": [
-      941,
-      1672
+      1005,
+      2048
     ],
     "size": [
-      540,
+      471,
       960
     ],
-    "sourceBytes": 2741109,
-    "bytes": 86772
+    "sourceBytes": 314514,
+    "bytes": 88632
   },
   "RF-001-UW": {
     "path": "themes/royal-bridge/eco/RF-001-UW.webp",
-    "source": "RF-001-UW_冬日晨曦.png",
-    "sourceSha256": "6ce85ecb2ca7daf8aced23b74481c7645dcb7f04676cd109474a2719be5a3981",
-    "sha256": "f90925d0d114bc412c96ddf1d3a96ac98827a20c09ec29310b5f70b105a0a993",
+    "source": "RF-001-UW_冬日晨曦.webp",
+    "sourceSha256": "b057b2b7806f56b27e21e8b0131478699511ba9fd534dd05daaadb1e6b26cc5e",
+    "sha256": "319d3ade6ff4aeeddc756096c0d0e81ab6c56e6b7e97abf1c2263cd5396abfe0",
     "sourceSize": [
-      2172,
-      724
+      2048,
+      497
     ],
     "size": [
       1440,
-      480
+      349
     ],
-    "sourceBytes": 2853797,
-    "bytes": 122772
+    "sourceBytes": 153774,
+    "bytes": 64014
   },
   "RF-002-D": {
     "path": "themes/royal-bridge/eco/RF-002-D.webp",
