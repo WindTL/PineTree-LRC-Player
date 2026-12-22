@@ -3,10 +3,10 @@ window.RoyalForestAnchors=Object.freeze({"RF-001-D":{"calibration":"visual-grid-
 
 window.RoyalAnchorEffects=Object.freeze((()=>{
 const random=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);},frac=x=>x-Math.floor(x);
-function geometry(w,h,iw,ih){const scale=Math.max(w/iw,h/ih),dx=(w-iw*scale)/2,dy=(h-ih*scale)/2;return {scale,dx,dy,point:(x,y)=>[dx+x*iw*scale,dy+y*ih*scale],ellipse:r=>[dx+r[0]*iw*scale,dy+r[1]*ih*scale,r[2]*iw*scale/2,r[3]*ih*scale/2]};}
+function geometry(w,h,iw,ih,fit="cover"){const scale=(fit==="cover"?Math.max:Math.min)(w/iw,h/ih),dx=(w-iw*scale)/2,dy=(h-ih*scale)/2;return {scale,dx,dy,point:(x,y)=>[dx+x*iw*scale,dy+y*ih*scale],ellipse:r=>[dx+r[0]*iw*scale,dy+r[1]*ih*scale,r[2]*iw*scale/2,r[3]*ih*scale/2]};}
 function clipped(c,e,fn){if(!e)return;c.save();c.beginPath();c.ellipse(...e,0,0,Math.PI*2);c.clip();fn(e);c.restore();}
 function glow(c,x,y,r,color,alpha){if(r<.5||alpha<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color},${alpha})`);g.addColorStop(1,`rgba(${color},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
-function draw(c,w,h,a,t,amount,config,weather,mobile){if(!a||!a.sourceSize)return;const [iw,ih]=a.sourceSize,g=geometry(w,h,iw,ih),short=Math.min(iw,ih)*g.scale;const el=r=>r?g.ellipse(r):null;
+function draw(c,w,h,a,t,amount,config,weather,mobile,fit="cover"){if(!a||!a.sourceSize)return;const [iw,ih]=a.sourceSize,g=geometry(w,h,iw,ih,fit),short=Math.min(iw,ih)*g.scale;const el=r=>r?g.ellipse(r):null;
  if(config.light&&a.night){for(const [p,on,r,alpha] of [[a.lantern,a.lanternLit,.027,.15],[a.cabin,true,.019,.12]]){if(!p||!on)continue;const [x,y]=g.point(...p);glow(c,x,y,short*r,'255,190,94',amount*alpha*(.77+.23*Math.sin(t*1.2)));}}
  if(config.light&&a.aurora){clipped(c,el(a.aurora),([x,y,rx,ry])=>{c.save();c.translate(x,y);c.scale(rx,ry);glow(c,0,0,1,'93,255,177',amount*.045*(.8+.2*Math.sin(t*.6)));c.restore();});}
  if(config.water){clipped(c,el(a.lake),([x,y,rx,ry])=>{for(let i=0;i<7;i++){const yy=y+(random(i+50)-.5)*ry*1.4,xx=x+(random(i+90)-.5)*rx*1.4,len=Math.min(rx*.17,short*(.012+random(i+12)*.02));c.strokeStyle=`rgba(184,222,218,${amount*.12*(.5+.5*Math.sin(t*.8+i))})`;c.lineWidth=.75;c.beginPath();c.moveTo(xx-len,yy);c.quadraticCurveTo(xx,yy+1,xx+len,yy);c.stroke();}});
