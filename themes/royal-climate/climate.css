@@ -24,3 +24,6 @@ body[data-ui-theme="royal-forest"]:not(.immersive-active) #immersiveMode .rc-bac
 }
 .rc-backdrop[data-rc-fit="soft"] .rc-layer::before{background-size:cover;filter:blur(20px) brightness(.66);transform:scale(1.08)}
 .rc-backdrop[data-rc-fit="soft"] .rc-layer::after{background-size:contain}
+
+/* Keep the tea tray in frame on wide windows. */
+@media (min-aspect-ratio:23/10){.rc-backdrop[data-rc-fit="cover"] .rc-layer{background-position:50% 75%}}

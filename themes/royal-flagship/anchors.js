@@ -3,7 +3,7 @@ window.RoyalForestAnchors=Object.freeze({"RF-001-D":{"calibration":"tea-lounge-v
 
 window.RoyalAnchorEffects=Object.freeze((()=>{
 const random=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);},frac=x=>x-Math.floor(x);
-function geometry(w,h,iw,ih,fit="cover"){const scale=(fit==="cover"?Math.max:Math.min)(w/iw,h/ih),dx=(w-iw*scale)/2,dy=(h-ih*scale)/2;return {scale,dx,dy,point:(x,y)=>[dx+x*iw*scale,dy+y*ih*scale],ellipse:r=>[dx+r[0]*iw*scale,dy+r[1]*ih*scale,r[2]*iw*scale/2,r[3]*ih*scale/2]};}
+function geometry(w,h,iw,ih,fit="cover"){const scale=(fit==="cover"?Math.max:Math.min)(w/iw,h/ih),dx=(w-iw*scale)/2,dy=(h-ih*scale)*(fit==="cover"&&w/h>=2.3?.75:.5);return {scale,dx,dy,point:(x,y)=>[dx+x*iw*scale,dy+y*ih*scale],ellipse:r=>[dx+r[0]*iw*scale,dy+r[1]*ih*scale,r[2]*iw*scale/2,r[3]*ih*scale/2]};}
 function clipped(c,e,fn){if(!e)return;c.save();c.beginPath();c.ellipse(...e,0,0,Math.PI*2);c.clip();fn(e);c.restore();}
 function glow(c,x,y,r,color,alpha){if(r<.5||alpha<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color},${alpha})`);g.addColorStop(1,`rgba(${color},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
 function draw(c,w,h,a,t,amount,config,weather,mobile,fit="cover"){if(!a||!a.sourceSize)return;const [iw,ih]=a.sourceSize,g=geometry(w,h,iw,ih,fit),short=Math.min(iw,ih)*g.scale;const el=r=>r?g.ellipse(r):null;
