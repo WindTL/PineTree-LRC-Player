@@ -33,19 +33,19 @@
   },
   "RF-001-UW": {
     "path": "themes/royal-bridge/eco/RF-001-UW.webp",
-    "source": "RF-001-UW_冬日晨曦.png",
-    "sourceSha256": "c1530970e8775f3fc252390c072ae44d4fd97d7f91f5480f8f276164445cf157",
-    "sha256": "335ae7d81883016a7dd3be2347130c2ddc2668e9ccbab5c7229d12d10ffaa0ce",
+    "source": "RF-001-UW_冬日晨曦_3840x932.png",
+    "sourceSha256": "5b8b62472431cb1b597eb5946b6ba5ef414544a2d8bea78c2017b7f66d1a96c7",
+    "sha256": "5127a83b81db2e612f61a545aa2cbefcdd8d0c9cc105f1ea45635449cabb9884",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2317076,
-    "bytes": 98692
+    "sourceBytes": 4093196,
+    "bytes": 111690
   },
   "RF-002-D": {
     "path": "themes/royal-bridge/eco/RF-002-D.webp",
@@ -81,19 +81,19 @@
   },
   "RF-002-UW": {
     "path": "themes/royal-bridge/eco/RF-002-UW.webp",
-    "source": "RF-002-UW_冬日晴空.png",
-    "sourceSha256": "b299c252838f60bd6b344ac9a9a83c4512db10d583ed0d968383153ae4b7b0d6",
-    "sha256": "46c9ffb2d889e7e7b393ed3792006a4cf7bfe6659449bd31f90c92e4a727982b",
+    "source": "RF-002-UW_冬日晴空_3840x932.png",
+    "sourceSha256": "b9bed0c57bab77b1c4fa9f7f4a406021a634c56416a92d62865c0cc2423f2b27",
+    "sha256": "d01d3f70d4535aa7fdb34d77ff4c07c381dae92dc089e85dead5c62c99602628",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2459936,
-    "bytes": 125056
+    "sourceBytes": 4470977,
+    "bytes": 146860
   },
   "RF-003-D": {
     "path": "themes/royal-bridge/eco/RF-003-D.webp",
@@ -129,19 +129,19 @@
   },
   "RF-003-UW": {
     "path": "themes/royal-bridge/eco/RF-003-UW.webp",
-    "source": "RF-003-UW_冬日暮光.png",
-    "sourceSha256": "7261c92f549605fad15c48fa12df5c6f112a3f38543a1f97d16822c686cdcefd",
-    "sha256": "c59f6c132645171ff51939d8b18c015c3a928054c0a218aaefbfa1fe8da73a68",
+    "source": "RF-003-UW_冬日暮光_3840x932.png",
+    "sourceSha256": "054cacd263127071382497ffa402bc9e75e345e468f77aa5dcfe0c59dc04286e",
+    "sha256": "d23386e65a49dd9eed316bf4af022ec5212e7b9486f64c67f4a05a39e13f7686",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2130427,
-    "bytes": 82188
+    "sourceBytes": 3838605,
+    "bytes": 91142
   },
   "RF-004-D": {
     "path": "themes/royal-bridge/eco/RF-004-D.webp",
@@ -177,19 +177,19 @@
   },
   "RF-004-UW": {
     "path": "themes/royal-bridge/eco/RF-004-UW.webp",
-    "source": "RF-004-UW_冬夜飄雪.png",
-    "sourceSha256": "563cee146a0c9315206528b108a456c4e1bc4127c75602ec2634c8e35ed764aa",
-    "sha256": "c040773f00a207702ab2283468e1816b263a0a77fbe3e951db65c584a60a41d4",
+    "source": "RF-004-UW_冬夜飄雪_3840x932.png",
+    "sourceSha256": "88e13944290051faa1ffa8b48543fbec78f74dcdd812692547068445234295d0",
+    "sha256": "ad7e3a89cb857a861ebf0f0ffa609749e921293d39f9045218a7dd67d3ae4dd8",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2165646,
-    "bytes": 65128
+    "sourceBytes": 3619341,
+    "bytes": 65732
   },
   "RF-005-D": {
     "path": "themes/royal-bridge/eco/RF-005-D.webp",
@@ -225,19 +225,19 @@
   },
   "RF-005-UW": {
     "path": "themes/royal-bridge/eco/RF-005-UW.webp",
-    "source": "RF-005-UW_冬日陰天.png",
-    "sourceSha256": "b49f695de37d1e98028c3552bc1b01585d3c42a84f47130ae3d542d049bb1c97",
-    "sha256": "33e7b5bdcbc77fc5b357584618071a19b40a373ccf0e5e47c8e9601dcac71291",
+    "source": "RF-005-UW_冬日陰天_3840x932.png",
+    "sourceSha256": "fb93d734952c5a563250d742f9236b342efca960ae6f6047f12663b1a9e66512",
+    "sha256": "06177bbcb962207fdf6d6071b2857f254aa8b2ebc4a5d4270ae84ef33ebfae54",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2459366,
-    "bytes": 101874
+    "sourceBytes": 4337047,
+    "bytes": 120300
   },
   "RF-006-D": {
     "path": "themes/royal-bridge/eco/RF-006-D.webp",
@@ -273,19 +273,19 @@
   },
   "RF-006-UW": {
     "path": "themes/royal-bridge/eco/RF-006-UW.webp",
-    "source": "RF-006-UW_冬日霧境.png",
-    "sourceSha256": "23703065e64ae57caca97384335222fcef87bba8e2a684ce93368daac0837eb8",
-    "sha256": "7cd36acc13b2fa51001930e81f55e447b861a2b62e91d1131906713d5b06aacd",
+    "source": "RF-006-UW_冬日霧境_3840x932.png",
+    "sourceSha256": "c886b26d42b72caa5f9b7b553a40a12093575ee603d6a0f237f225f65dc9bcf3",
+    "sha256": "ea98548d9a31c22205c8adfb99a37e61dd8437c0b664ed04ee70e6afcddac7ba",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2139396,
-    "bytes": 78644
+    "sourceBytes": 3888148,
+    "bytes": 95598
   },
   "RF-007-D": {
     "path": "themes/royal-bridge/eco/RF-007-D.webp",
@@ -321,19 +321,19 @@
   },
   "RF-007-UW": {
     "path": "themes/royal-bridge/eco/RF-007-UW.webp",
-    "source": "RF-007-UW_冬日暴雪.png",
-    "sourceSha256": "56ca8ad5193f7d91def6ce13094943460fe895925447fc670867fcf742bb3f5f",
-    "sha256": "cebcda52e0fc7dce2b09cd2e19fd3753e55ad1658ea320de3bd5db46c4f6bcb2",
+    "source": "RF-007-UW_冬日暴雪_3840x932.png",
+    "sourceSha256": "8a5ce6c81418eb4d44b7a344891e3ffbda3d1d0ff5aaf625577fce1704827687",
+    "sha256": "a2436ced24132e6020265e2afa557b3c66d615732144f0dee808dac2f619a469",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2411066,
-    "bytes": 95648
+    "sourceBytes": 4315932,
+    "bytes": 108768
   },
   "RF-008-D": {
     "path": "themes/royal-bridge/eco/RF-008-D.webp",
@@ -369,19 +369,19 @@
   },
   "RF-008-UW": {
     "path": "themes/royal-bridge/eco/RF-008-UW.webp",
-    "source": "RF-008-UW_極光之夜.png",
-    "sourceSha256": "2dc0beaedf80de96b1d5919e91668bf05d55254bda7c8809e68b612820d360f8",
-    "sha256": "ee3a72572d637037ef1e5eb056259c2508df4712b89f00a7045215677eb5dc33",
+    "source": "RF-008-UW_極光之夜_3840x932.png",
+    "sourceSha256": "d1adfe25f5923d819e26375a6d13d7d32297fb00ffeae8559ecc4844eb65ffdc",
+    "sha256": "abef9dae5466fd1b464709aee2e6503d176b0d4800f8e88cc08c8132ec757cbc",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2209164,
-    "bytes": 71058
+    "sourceBytes": 3760259,
+    "bytes": 72260
   },
   "RF-009-D": {
     "path": "themes/royal-bridge/eco/RF-009-D.webp",
@@ -417,19 +417,19 @@
   },
   "RF-009-UW": {
     "path": "themes/royal-bridge/eco/RF-009-UW.webp",
-    "source": "RF-009-UW_春日晨曦.png",
-    "sourceSha256": "2818dba7ef211e19a2729324afc2a9b85a92d200a05106c034fdeb776989060c",
-    "sha256": "2466e145e1d49c6a3a07206c2ce42717a219681f63bb989c0da3b896481a514d",
+    "source": "RF-009-UW_春日晨曦_3840x932.png",
+    "sourceSha256": "726b36c0592a93ee497cbc1ad8e0b3351246ae6204db8dd2a4c22629c9a28915",
+    "sha256": "f4a9259d88761ad0565b7bcdd7d77dea18f9e98778eb34293886931da804f5dc",
     "sourceSize": [
-      2173,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2407287,
-    "bytes": 102256
+    "sourceBytes": 4219912,
+    "bytes": 115760
   },
   "RF-010-D": {
     "path": "themes/royal-bridge/eco/RF-010-D.webp",
@@ -465,19 +465,19 @@
   },
   "RF-010-UW": {
     "path": "themes/royal-bridge/eco/RF-010-UW.webp",
-    "source": "RF-010-UW_春日晴空.png",
-    "sourceSha256": "e9b5c41b0e154bd7821d1bbb383c01e5b2314387825111d6112f5c1b3062983d",
-    "sha256": "1eced20b8749c7dfe7a91fa6b813d1aee52f62c0bf8cb3872000b6b9765328ec",
+    "source": "RF-010-UW_春日晴空_3840x932.png",
+    "sourceSha256": "f2e116aea7fe3e3c718c1dbe46745978a0d23344e006802b8ab27a3ad04588b0",
+    "sha256": "3fffbadddf4279935d13ad8197ada7784493def2b5ee2db294851274ee1cefee",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2231269,
-    "bytes": 90608
+    "sourceBytes": 3940317,
+    "bytes": 101722
   },
   "RF-011-D": {
     "path": "themes/royal-bridge/eco/RF-011-D.webp",
@@ -513,19 +513,19 @@
   },
   "RF-011-UW": {
     "path": "themes/royal-bridge/eco/RF-011-UW.webp",
-    "source": "RF-011-UW_春日暮光.png",
-    "sourceSha256": "ffcc1a3fb176a1759e5e1701d2fac236a872210bbdbec80e130f359d8b83149b",
-    "sha256": "d3c965021cff744c7d65dd5d2c7ab791b2aa377e09a7504b7c415df0007e3ea8",
+    "source": "RF-011-UW_春日暮光_3840x932.png",
+    "sourceSha256": "bff9731e417cad64da489ac6636bd33f450cb8736734bafdea21003d0b722640",
+    "sha256": "1d011d10181a25c243a4ac8d01985fdd8c5f6efd4a9ab900854d5fdf671702fc",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2183425,
-    "bytes": 86754
+    "sourceBytes": 3888439,
+    "bytes": 93914
   },
   "RF-012-D": {
     "path": "themes/royal-bridge/eco/RF-012-D.webp",
@@ -561,19 +561,19 @@
   },
   "RF-012-UW": {
     "path": "themes/royal-bridge/eco/RF-012-UW.webp",
-    "source": "RF-012-UW_春夜月華.png",
-    "sourceSha256": "5f13e71360bd41c04d96599a696d3811d621169405108c6ef4c9e28a7661580f",
-    "sha256": "9133395c3dd0f69132b9fc58fab59369f2c92b5a76af86ce01d3da87fc95dc02",
+    "source": "RF-012-UW_春夜月華_3840x932.png",
+    "sourceSha256": "ad42466918e12613cfa3fb64ce2c75282d90b0a4eb8cb9b1e85840ab1a87a8a4",
+    "sha256": "f5bae0d87eb47e30e74e4c53cc36072198b903f3753d64ce12f0e7bfd7501607",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 1923441,
-    "bytes": 55946
+    "sourceBytes": 3217874,
+    "bytes": 59198
   },
   "RF-013-D": {
     "path": "themes/royal-bridge/eco/RF-013-D.webp",
@@ -609,19 +609,19 @@
   },
   "RF-013-UW": {
     "path": "themes/royal-bridge/eco/RF-013-UW.webp",
-    "source": "RF-013-UW_春日陰天.png",
-    "sourceSha256": "ba00576f577bfeaf718a63efe4cedebb1130ce83468d677fb61a8ecb192daf96",
-    "sha256": "3f130ad9e60004bb94eb2cebb13e8b7077b3d48206a161ce7c17a5a800a56a1f",
+    "source": "RF-013-UW_春日陰天_3840x932.png",
+    "sourceSha256": "b2b1e52c7c77bea899dbc1fe3836af70746353a42f820ed051e4e964135fafb1",
+    "sha256": "2897476e97bb7d073dfa8f8a1ec972faa0798690b01c8dc9e1ca8294c78d0808",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2181357,
-    "bytes": 83204
+    "sourceBytes": 3960297,
+    "bytes": 96002
   },
   "RF-014-D": {
     "path": "themes/royal-bridge/eco/RF-014-D.webp",
@@ -657,19 +657,19 @@
   },
   "RF-014-UW": {
     "path": "themes/royal-bridge/eco/RF-014-UW.webp",
-    "source": "RF-014-UW_春日霧境.png",
-    "sourceSha256": "6949e7b526a8ff268773be9ec8345a5048bb5cd157ed8e3ab8c563cc5648ab8a",
-    "sha256": "250fa84bc0367b75464d86ef7aca7fde0aadaa7f6e2bd7fd1c6afea758d8982b",
+    "source": "RF-014-UW_春日霧境_3840x932.png",
+    "sourceSha256": "8b82f3b5fd07b3927eea075c4ca58fb56869143563290c6b9c2fb69acc49f97a",
+    "sha256": "2a11e245ba080219db9ce3c8c2b4bf78ad3a1031edc6e26b9bdc0b36e0ddf73a",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2099551,
-    "bytes": 77514
+    "sourceBytes": 3852624,
+    "bytes": 92832
   },
   "RF-015-D": {
     "path": "themes/royal-bridge/eco/RF-015-D.webp",
@@ -705,19 +705,19 @@
   },
   "RF-015-UW": {
     "path": "themes/royal-bridge/eco/RF-015-UW.webp",
-    "source": "RF-015-UW_春雨秘境.png",
-    "sourceSha256": "e7592473ccb29beab253ab1ed383531dea5761527a67ed53689a98918ee92a4a",
-    "sha256": "f1bb8a01b99f745a7080ee12b304670d29e28ac486f48d63dbefd5ac8cb20a53",
+    "source": "RF-015-UW_春雨秘境_3840x932.png",
+    "sourceSha256": "7f318fba75f1e653a163ca80bb174ba32fb2ab50c20ba2505cfb92a45d528918",
+    "sha256": "0b50aa449a141f8f8a0967c010928a94f8851ac7e1e521e8d6767f2bb07e10d2",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2275766,
-    "bytes": 84368
+    "sourceBytes": 4209606,
+    "bytes": 102352
   },
   "RF-016-D": {
     "path": "themes/royal-bridge/eco/RF-016-D.webp",
@@ -753,19 +753,19 @@
   },
   "RF-016-UW": {
     "path": "themes/royal-bridge/eco/RF-016-UW.webp",
-    "source": "RF-016-UW_春夜聽雨.png",
-    "sourceSha256": "7e30e1730eb304b0e0d173991124c8348550209da68edd73510ba95c9493cdfd",
-    "sha256": "206acb663a547915a6f6335e748b2ffe94eaa2e94ff319aa9ff621e2d1c5cc98",
+    "source": "RF-016-UW_春夜聽雨_3840x932.png",
+    "sourceSha256": "c04f8b437164eb5f5d8f4f5f10c64c8a7ad8eeb2977016b9ccb819074c3b40c5",
+    "sha256": "26abf4bfa52f86939c01a4b4090cc71d2ecc74acf1f870fb26ea704b257b1d9b",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 1999735,
-    "bytes": 61336
+    "sourceBytes": 3392464,
+    "bytes": 58806
   },
   "RF-017-D": {
     "path": "themes/royal-bridge/eco/RF-017-D.webp",
@@ -801,19 +801,19 @@
   },
   "RF-017-UW": {
     "path": "themes/royal-bridge/eco/RF-017-UW.webp",
-    "source": "RF-017-UW_夏日晨曦.png",
-    "sourceSha256": "9eb74b89587b3c4816a55af7c6645fa53d329db64c353609ce33635d4d7eab9a",
-    "sha256": "d7567c75f467e4fb58ef0ee25a2ecb6cda4c7375d0c57ac78603cb926c0d2f7e",
+    "source": "RF-017-UW_夏日晨曦_3840x932.png",
+    "sourceSha256": "be7469d21a547e5d8089fca9ff679ebdc29bfbdcb05941f96ac85fd42eff9b77",
+    "sha256": "9a2f86375e3bf82c33c74fd6d456f09fa66c2814173a567e6a1ee89ed27ab837",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2251341,
-    "bytes": 81488
+    "sourceBytes": 3874607,
+    "bytes": 87116
   },
   "RF-018-D": {
     "path": "themes/royal-bridge/eco/RF-018-D.webp",
@@ -849,19 +849,19 @@
   },
   "RF-018-UW": {
     "path": "themes/royal-bridge/eco/RF-018-UW.webp",
-    "source": "RF-018-UW_夏日晴空.png",
-    "sourceSha256": "c2062457ffefec555e1edc168fdb000814ac9c03937467a0267919fd1a9fcee6",
-    "sha256": "9f65c566b46f99252b929783b54a900d3cf819439efb18fee74b47507838e72e",
+    "source": "RF-018-UW_夏日晴空_3840x932.png",
+    "sourceSha256": "955970ef58b370f3842e3d1e2a02974eff883dd1af0d2430f7f49b00cb3ac9be",
+    "sha256": "b7ec5e4b45413e08284580a876d31c9021ed6e967f853085178726e33069e58a",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2610144,
-    "bytes": 111432
+    "sourceBytes": 4465459,
+    "bytes": 123538
   },
   "RF-019-D": {
     "path": "themes/royal-bridge/eco/RF-019-D.webp",
@@ -897,19 +897,19 @@
   },
   "RF-019-UW": {
     "path": "themes/royal-bridge/eco/RF-019-UW.webp",
-    "source": "RF-019-UW_夏日暮光.png",
-    "sourceSha256": "74ad502b3481669dd69bb817817b1bf9aa68b5d4ce3ccfa66e2938e80148e9e9",
-    "sha256": "02fb06d7f2d568275bfc563325ac995036ecf127e8d9d9c24281a2a78640af70",
+    "source": "RF-019-UW_夏日暮光_3840x932.png",
+    "sourceSha256": "8779765caf3104e3f75596c337563fdb8207ea442a3699d9ba0ff80132830127",
+    "sha256": "0a1c6ed3c80cb8c82e988b21f1e349f5e195bf2c7b24a3e4a9a950a35c08c7e2",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2400308,
-    "bytes": 103354
+    "sourceBytes": 4195471,
+    "bytes": 105906
   },
   "RF-020-D": {
     "path": "themes/royal-bridge/eco/RF-020-D.webp",
@@ -945,19 +945,19 @@
   },
   "RF-020-UW": {
     "path": "themes/royal-bridge/eco/RF-020-UW.webp",
-    "source": "RF-020-UW_夏夜星河.png",
-    "sourceSha256": "930b1f10809602bef224b056db81351173de184d666356c3a5097def8986a2eb",
-    "sha256": "60abb9949495eb044508c1b706d8a461bc2ebdff37530b323be509dc0084f58e",
+    "source": "RF-020-UW_夏夜星河_3840x932.png",
+    "sourceSha256": "6dca76665e2c016966438b3f8767219cc794a9fa204ab9a90048bc94e39832f0",
+    "sha256": "38bef34e7e3e83dc7f2dfea186def5c917663c12dc93c28822a22c2346e65664",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2357604,
-    "bytes": 84528
+    "sourceBytes": 3914808,
+    "bytes": 79952
   },
   "RF-021-D": {
     "path": "themes/royal-bridge/eco/RF-021-D.webp",
@@ -993,19 +993,19 @@
   },
   "RF-021-UW": {
     "path": "themes/royal-bridge/eco/RF-021-UW.webp",
-    "source": "RF-021-UW_夏日陰天.png",
-    "sourceSha256": "c6f39e1780fe35eac6bb410943f0d38dc6a141c1a896bd50bf519153efddac05",
-    "sha256": "71fd19260b725eb23213f1a5ecb21bb0ffce236fcbcceb8aa58c8da505188c03",
+    "source": "RF-021-UW_夏日陰天_3840x932.png",
+    "sourceSha256": "0f8eb87e41c0405f1d1d8d6514a420beebc12b0389304c2544e3dc05136934dd",
+    "sha256": "9c4e1da9e9826bdb825984f3c27b97b769a7e63ea797e683f31cf59a570679f5",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2425837,
-    "bytes": 97056
+    "sourceBytes": 4175264,
+    "bytes": 103804
   },
   "RF-022-D": {
     "path": "themes/royal-bridge/eco/RF-022-D.webp",
@@ -1041,19 +1041,19 @@
   },
   "RF-022-UW": {
     "path": "themes/royal-bridge/eco/RF-022-UW.webp",
-    "source": "RF-022-UW_夏日霧境.png",
-    "sourceSha256": "c263f8c1170b5bda7fe1187a483e980fb78fa3a43a6e9455a53e63b62737bb14",
-    "sha256": "873eb2ed0d977fb110da86b3e8a64520596617dd90f1b0a0107e4558016f106d",
+    "source": "RF-022-UW_夏日霧境_3840x932.png",
+    "sourceSha256": "5be7e6a44b9e33126e586d5975c9cee8a33551e8f02a583006c7ea09b27717f5",
+    "sha256": "eb71343315f7d6274d599bc75eb52e387c17f95639a5ddbad0416d5f46c2e1b8",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2413671,
-    "bytes": 94500
+    "sourceBytes": 4267943,
+    "bytes": 110894
   },
   "RF-023-D": {
     "path": "themes/royal-bridge/eco/RF-023-D.webp",
@@ -1089,19 +1089,19 @@
   },
   "RF-023-UW": {
     "path": "themes/royal-bridge/eco/RF-023-UW.webp",
-    "source": "RF-023-UW_夏日雷雨.png",
-    "sourceSha256": "6a6c8779472a30e59cd8965b5f92c139de32e9ae2773a81b430d14670baf457f",
-    "sha256": "d1bb8ea259cfa1ce4664f779ccfee3f19cae4bfcafed7ed484552c3103a0a085",
+    "source": "RF-023-UW_夏日雷雨_3840x932.png",
+    "sourceSha256": "5b67db775fc68fe8c4be2992f0c0b82b8ccf22e4991ffdfe2ece55f7b52c00be",
+    "sha256": "498ee04f839051346f806ffd2245cba95d41f56f1c3c4c5b7ca11951a967d7cf",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2230722,
-    "bytes": 78620
+    "sourceBytes": 3764730,
+    "bytes": 80460
   },
   "RF-024-D": {
     "path": "themes/royal-bridge/eco/RF-024-D.webp",
@@ -1137,19 +1137,19 @@
   },
   "RF-024-UW": {
     "path": "themes/royal-bridge/eco/RF-024-UW.webp",
-    "source": "RF-024-UW_夏夜聽雨.png",
-    "sourceSha256": "7ddf4c5cbda5f45c5fd8f5546900afecf947a1524211e016e93596f5c63d0926",
-    "sha256": "06b2ec06f46d85cc6090cd4e6969ffd71d04757f3ccac2710c13f40d54717046",
+    "source": "RF-024-UW_夏夜聽雨_3840x932.png",
+    "sourceSha256": "9bbd340b985fc0fa2fa4526a2192dc91d981222ea1bed6824c583f67f7daae2a",
+    "sha256": "c88da5a1bf6989c171195eaa0b3b5176062002b61d07d6a75e4f3a8278c2e9b7",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2321500,
-    "bytes": 84276
+    "sourceBytes": 4147423,
+    "bytes": 93354
   },
   "RF-025-D": {
     "path": "themes/royal-bridge/eco/RF-025-D.webp",
@@ -1185,19 +1185,19 @@
   },
   "RF-025-UW": {
     "path": "themes/royal-bridge/eco/RF-025-UW.webp",
-    "source": "RF-025-UW_秋日晨曦.png",
-    "sourceSha256": "131dcf29fc8d92bfd2eb9d90994bc25f62fd6bd07f1c997713b9755d8fe351e8",
-    "sha256": "3c91854124615cadfcb9a6174bf8bf2314d99830e4bf761f039bf0fdafa4c373",
+    "source": "RF-025-UW_秋日晨曦_3840x932.png",
+    "sourceSha256": "4d904f2d4e8d92bccf7f859aaa8295687b20e5896d7c5e1540af260f1fbfd639",
+    "sha256": "706393d4d5f3c812909b341aaa3340b48a630cacaf487f32a383a062fe5c768b",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2464278,
-    "bytes": 101934
+    "sourceBytes": 4284772,
+    "bytes": 109166
   },
   "RF-026-D": {
     "path": "themes/royal-bridge/eco/RF-026-D.webp",
@@ -1233,19 +1233,19 @@
   },
   "RF-026-UW": {
     "path": "themes/royal-bridge/eco/RF-026-UW.webp",
-    "source": "RF-026-UW_秋日晴空.png",
-    "sourceSha256": "4fef3c488f9fa9109fb925fcb4d0cad267dfc5a9e6988c3c38a692bc672cdec0",
-    "sha256": "233d9eaaefa3e635bb2e54e7e79c2cdd5ec49f64c9fb1cbc7bc0f9ab11dc2a37",
+    "source": "RF-026-UW_秋日晴空_3840x932.png",
+    "sourceSha256": "7549341c232fb26f5eb76d152edada080990c740d793fde4ceb1e8497b1b41f2",
+    "sha256": "2817959960b8981d53b1e8ed764b309a57372d916b7a27af87340465eaf7c4eb",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2475105,
-    "bytes": 104258
+    "sourceBytes": 4336311,
+    "bytes": 119440
   },
   "RF-027-D": {
     "path": "themes/royal-bridge/eco/RF-027-D.webp",
@@ -1281,19 +1281,19 @@
   },
   "RF-027-UW": {
     "path": "themes/royal-bridge/eco/RF-027-UW.webp",
-    "source": "RF-027-UW_秋日暮光.png",
-    "sourceSha256": "587ddaf946c0d67467884eeb39c9b79fe43256e5f825141a9b6dc2ae218b57d2",
-    "sha256": "aaee7fad1253d396e6c58e8ff5f67c8f77c9e884d681f52175054800e76cff92",
+    "source": "RF-027-UW_秋日暮光_3840x932.png",
+    "sourceSha256": "87ccbe4917dce3c7890c1823462362470fa02365617bef608b7f78342d0e61dd",
+    "sha256": "2e8c4e291fa4037129008ef5401924abadc2c12891b642b2ec8c58818886d35b",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2353044,
-    "bytes": 96428
+    "sourceBytes": 4108650,
+    "bytes": 99432
   },
   "RF-028-D": {
     "path": "themes/royal-bridge/eco/RF-028-D.webp",
@@ -1329,19 +1329,19 @@
   },
   "RF-028-UW": {
     "path": "themes/royal-bridge/eco/RF-028-UW.webp",
-    "source": "RF-028-UW_秋夜月華.png",
-    "sourceSha256": "49121957b384dd5835cf86c0e52367046b969ae21d35d0a819d55c70bc316900",
-    "sha256": "504ed3e48ad764d20b3e492e61e3f48baf338eacd8f9ff6d5dac63f1a7c25c1f",
+    "source": "RF-028-UW_秋夜月華_3840x932.png",
+    "sourceSha256": "9246ecd26827a40e64c4cf99eabbb6a320c1aeb51ed1248a2eb940b805a1477a",
+    "sha256": "b88dd30de3f922b902f190422e59ab5cc58f1e4922edd7ed02f615800d7bb23e",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 1700776,
-    "bytes": 55708
+    "sourceBytes": 2840322,
+    "bytes": 54898
   },
   "RF-029-D": {
     "path": "themes/royal-bridge/eco/RF-029-D.webp",
@@ -1377,19 +1377,19 @@
   },
   "RF-029-UW": {
     "path": "themes/royal-bridge/eco/RF-029-UW.webp",
-    "source": "RF-029-UW_秋日陰天.png",
-    "sourceSha256": "60b40a62b418f39d433b504fadd1783ed95074d12b48c6fc2408b1a4ea44fe0c",
-    "sha256": "bde4d018726f3317c53433ff24c4e4729c318c4c659d7ffe4fe70eacd9f5ab97",
+    "source": "RF-029-UW_秋日陰天_3840x932.png",
+    "sourceSha256": "2df600d70fed0541b6b5febccba133deb53b6855e91a58e1926157c09be3299a",
+    "sha256": "79ee88064109645939754637d324709ec7512f00c6a121fd4160caf974a951bd",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2541251,
-    "bytes": 93922
+    "sourceBytes": 4318974,
+    "bytes": 99804
   },
   "RF-030-D": {
     "path": "themes/royal-bridge/eco/RF-030-D.webp",
@@ -1425,19 +1425,19 @@
   },
   "RF-030-UW": {
     "path": "themes/royal-bridge/eco/RF-030-UW.webp",
-    "source": "RF-030-UW_秋日霧境.png",
-    "sourceSha256": "1ded06350f74bf29f3af4016a86756d5da9a64f5f1d4ab635d61e6637bebf0bf",
-    "sha256": "a2f1f1fd113c00f924f1423275e6fc146c89ea13bd59aa009108af79e18dff0c",
+    "source": "RF-030-UW_秋日霧境_3840x932.png",
+    "sourceSha256": "f3a29c4ada340c404135548f4d4ec3c88a3f873754370285869fa673822dc911",
+    "sha256": "e79cb464e67e470c5410573797ba0ec03ea21c0c5cf6118ce0dc648440b6c58b",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2305770,
-    "bytes": 91476
+    "sourceBytes": 4032949,
+    "bytes": 99072
   },
   "RF-031-D": {
     "path": "themes/royal-bridge/eco/RF-031-D.webp",
@@ -1473,19 +1473,19 @@
   },
   "RF-031-UW": {
     "path": "themes/royal-bridge/eco/RF-031-UW.webp",
-    "source": "RF-031-UW_秋雨秘境.png",
-    "sourceSha256": "1b72d8baa6876b09e7b7ae9f4501ad1793ba97c6360b1877ca579c315dc1259b",
-    "sha256": "0c6badb5aa6e38a9bd8b2d482f17a99fb89ba9788fdf391dc2a0f4202ae60f6b",
+    "source": "RF-031-UW_秋雨秘境_3840x932.png",
+    "sourceSha256": "8f4fb60abc4836bac5e1c78906d32709473e2df1e8198efbfa84002f01d839ec",
+    "sha256": "9411bdc55fdf0ab5ce2a1eb14c21074984ef6aeabf0f8b61660802280fe2e6cb",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2639556,
-    "bytes": 88322
+    "sourceBytes": 4602627,
+    "bytes": 100322
   },
   "RF-032-D": {
     "path": "themes/royal-bridge/eco/RF-032-D.webp",
@@ -1521,19 +1521,19 @@
   },
   "RF-032-UW": {
     "path": "themes/royal-bridge/eco/RF-032-UW.webp",
-    "source": "RF-032-UW_秋夜聽雨.png",
-    "sourceSha256": "e00bf9f26d566ad4afb7fdb08da3c3ce0d4b3d5169b577090c882c7b710f18c9",
-    "sha256": "75db1fa28fc93335ffc4ff2562f04124971e9b2fc7847a1e143f4f755f1abe08",
+    "source": "RF-032-UW_秋夜聽雨_3840x932.png",
+    "sourceSha256": "28cefd51ec7cbe2927a605ef1bf0118c2fc024fa45b0e7116bf9ba0185d181f0",
+    "sha256": "f5980c4cc2104992a10afcd2a239fcd5205edc990e63d3d4742823685846fa01",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2271681,
-    "bytes": 64202
+    "sourceBytes": 3889817,
+    "bytes": 68380
   },
   "RF-033-D": {
     "path": "themes/royal-bridge/eco/RF-033-D.webp",
@@ -1569,19 +1569,19 @@
   },
   "RF-033-UW": {
     "path": "themes/royal-bridge/eco/RF-033-UW.webp",
-    "source": "RF-033-UW_夢幻星河.png",
-    "sourceSha256": "46ede003b38102d981a4fb09624317458c60572ccd40e5e10eb2113ad2a38709",
-    "sha256": "ee1317730be68440c117d6cc86a9c413bb4617c718d1a493f3f9d7bff7c61990",
+    "source": "RF-033-UW_夢幻星河_3840x932.png",
+    "sourceSha256": "3791caa39fc082a43b8b19d425bf21dc3db349bb46f052de1b10769c63519f57",
+    "sha256": "16797f906faf5cf208cfe7510c21565290a5f391f27cdee44a6b9f2ede06638b",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 1894251,
-    "bytes": 52788
+    "sourceBytes": 3490360,
+    "bytes": 67946
   },
   "RF-034-D": {
     "path": "themes/royal-bridge/eco/RF-034-D.webp",
@@ -1617,18 +1617,18 @@
   },
   "RF-034-UW": {
     "path": "themes/royal-bridge/eco/RF-034-UW.webp",
-    "source": "RF-034-UW_雨後彩虹.png",
-    "sourceSha256": "7ee5b34f3b425b74012778bf2a89824354518954d396c2ffe0ad80b873916309",
-    "sha256": "cba44642a5d826367a6073b55f83145b75bd5f85ae8471e0e0d7e893af76b305",
+    "source": "RF-034-UW_雨後彩虹_3840x932.png",
+    "sourceSha256": "a72a81c544f9afdf8d18c0340fa9a520653abb7a6551540b98581575f08664ba",
+    "sha256": "a1f3c0d3cfd222a60b4c2869faace7f442af8841b413b5382a414921a6758722",
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
     "size": [
-      1440,
-      480
+      1920,
+      466
     ],
-    "sourceBytes": 2478109,
-    "bytes": 97766
+    "sourceBytes": 4419739,
+    "bytes": 113426
   }
 }

@@ -30,16 +30,16 @@
   "RF-001-UW": {
     "path": "themes/royal-climate/assets/RF-001-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "c1530970e8775f3fc252390c072ae44d4fd97d7f91f5480f8f276164445cf157",
-    "sha256": "39012a49baacd3e8e8c03bd1044177bc3b2879d95a7619a5cf769c9a5b2d4c7c",
-    "bytes": 319206
+    "sourceSha256": "5b8b62472431cb1b597eb5946b6ba5ef414544a2d8bea78c2017b7f66d1a96c7",
+    "sha256": "644f4afeefc623092cc6a2694a393e6d0e8ffe1f33b063e3c1cd972c13050fff",
+    "bytes": 557256
   },
   "RF-002-D": {
     "path": "themes/royal-climate/assets/RF-002-D.webp",
@@ -72,16 +72,16 @@
   "RF-002-UW": {
     "path": "themes/royal-climate/assets/RF-002-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "b299c252838f60bd6b344ac9a9a83c4512db10d583ed0d968383153ae4b7b0d6",
-    "sha256": "591dc7f54ff669a77c3e869a5c6282520a08918011e9294cc5aab0a1028a2bee",
-    "bytes": 381416
+    "sourceSha256": "b9bed0c57bab77b1c4fa9f7f4a406021a634c56416a92d62865c0cc2423f2b27",
+    "sha256": "a848020ed7fdd71cf846ef790a1d859207e9061d22a15d87da80679771d0670c",
+    "bytes": 702630
   },
   "RF-003-D": {
     "path": "themes/royal-climate/assets/RF-003-D.webp",
@@ -114,16 +114,16 @@
   "RF-003-UW": {
     "path": "themes/royal-climate/assets/RF-003-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "7261c92f549605fad15c48fa12df5c6f112a3f38543a1f97d16822c686cdcefd",
-    "sha256": "5afb06f31b708eb2c777e00376cd23e62d454082a2aa6f17c9f66369d9456693",
-    "bytes": 259910
+    "sourceSha256": "054cacd263127071382497ffa402bc9e75e345e468f77aa5dcfe0c59dc04286e",
+    "sha256": "1051f14bcae33fe20ddf74198d7a7f40bc0489dc3f2ee3a7e53f18f539687493",
+    "bytes": 489644
   },
   "RF-004-D": {
     "path": "themes/royal-climate/assets/RF-004-D.webp",
@@ -156,16 +156,16 @@
   "RF-004-UW": {
     "path": "themes/royal-climate/assets/RF-004-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "563cee146a0c9315206528b108a456c4e1bc4127c75602ec2634c8e35ed764aa",
-    "sha256": "f6397fa41ba34f3b871e1f086a93fee6e4efc30728e37bfe5441b73d924af739",
-    "bytes": 228670
+    "sourceSha256": "88e13944290051faa1ffa8b48543fbec78f74dcdd812692547068445234295d0",
+    "sha256": "6b9cbbbaa9df6bb1d79a507639f8425e17368032b1ec8f2dd4e7901ab59d7506",
+    "bytes": 379816
   },
   "RF-005-D": {
     "path": "themes/royal-climate/assets/RF-005-D.webp",
@@ -198,16 +198,16 @@
   "RF-005-UW": {
     "path": "themes/royal-climate/assets/RF-005-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "b49f695de37d1e98028c3552bc1b01585d3c42a84f47130ae3d542d049bb1c97",
-    "sha256": "889000855560614fa7ee3c773e23a5165f4e48b58cc80d0e00b103b5c7ae5d52",
-    "bytes": 338628
+    "sourceSha256": "fb93d734952c5a563250d742f9236b342efca960ae6f6047f12663b1a9e66512",
+    "sha256": "a893d055d25838bf90e28d9c810b823ff8d4358ea252e29c857640f6c086ddf9",
+    "bytes": 599410
   },
   "RF-006-D": {
     "path": "themes/royal-climate/assets/RF-006-D.webp",
@@ -240,16 +240,16 @@
   "RF-006-UW": {
     "path": "themes/royal-climate/assets/RF-006-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "23703065e64ae57caca97384335222fcef87bba8e2a684ce93368daac0837eb8",
-    "sha256": "7df96740460cc462feac0267c7c5d23267c9d199670d0fa281d4c1986ce66922",
-    "bytes": 254744
+    "sourceSha256": "c886b26d42b72caa5f9b7b553a40a12093575ee603d6a0f237f225f65dc9bcf3",
+    "sha256": "3ca4b2ac36611f71548b90b029140cbd4bfa8afc6c2ccbac7965f00219752ab7",
+    "bytes": 470850
   },
   "RF-007-D": {
     "path": "themes/royal-climate/assets/RF-007-D.webp",
@@ -282,16 +282,16 @@
   "RF-007-UW": {
     "path": "themes/royal-climate/assets/RF-007-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "56ca8ad5193f7d91def6ce13094943460fe895925447fc670867fcf742bb3f5f",
-    "sha256": "40001239c4653e497487d2028a87857b8e8a4b358de4db1f2048e475dd84f052",
-    "bytes": 321204
+    "sourceSha256": "8a5ce6c81418eb4d44b7a344891e3ffbda3d1d0ff5aaf625577fce1704827687",
+    "sha256": "5b59fb968bd69fbd59a160a3223906c3e60ac478d0cc64e63e357616ca0fb2d9",
+    "bytes": 563634
   },
   "RF-008-D": {
     "path": "themes/royal-climate/assets/RF-008-D.webp",
@@ -324,16 +324,16 @@
   "RF-008-UW": {
     "path": "themes/royal-climate/assets/RF-008-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "2dc0beaedf80de96b1d5919e91668bf05d55254bda7c8809e68b612820d360f8",
-    "sha256": "cefeea12bfcbd2b4baa3744b3f4923320925523ea6577e3181aab9d8f6fd13de",
-    "bytes": 251524
+    "sourceSha256": "d1adfe25f5923d819e26375a6d13d7d32297fb00ffeae8559ecc4844eb65ffdc",
+    "sha256": "d46f047a0820388c5a8d765a0d111ff4df9e769f0603bcceac091969e3f69a63",
+    "bytes": 407936
   },
   "RF-009-D": {
     "path": "themes/royal-climate/assets/RF-009-D.webp",
@@ -366,16 +366,16 @@
   "RF-009-UW": {
     "path": "themes/royal-climate/assets/RF-009-UW.webp",
     "size": [
-      2173,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2173,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "2818dba7ef211e19a2729324afc2a9b85a92d200a05106c034fdeb776989060c",
-    "sha256": "8aec9c54000c069a7ccbc9ff7fcd2236aaadc499b575501e627da38b27bae600",
-    "bytes": 341194
+    "sourceSha256": "726b36c0592a93ee497cbc1ad8e0b3351246ae6204db8dd2a4c22629c9a28915",
+    "sha256": "0a65dc1e61f8c84ff64747da12b65950daa16355d3f819a312f216b4519a4588",
+    "bytes": 610448
   },
   "RF-010-D": {
     "path": "themes/royal-climate/assets/RF-010-D.webp",
@@ -408,16 +408,16 @@
   "RF-010-UW": {
     "path": "themes/royal-climate/assets/RF-010-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "e9b5c41b0e154bd7821d1bbb383c01e5b2314387825111d6112f5c1b3062983d",
-    "sha256": "92a7c372e4e74aab53971d4f9ac132720f1caf13754d79e0e531a62aa1d074d2",
-    "bytes": 306094
+    "sourceSha256": "f2e116aea7fe3e3c718c1dbe46745978a0d23344e006802b8ab27a3ad04588b0",
+    "sha256": "80b4df8b6d1d819649520c9d78928aceb3d6200ec1ecf287590d868380da9206",
+    "bytes": 551854
   },
   "RF-011-D": {
     "path": "themes/royal-climate/assets/RF-011-D.webp",
@@ -450,16 +450,16 @@
   "RF-011-UW": {
     "path": "themes/royal-climate/assets/RF-011-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "ffcc1a3fb176a1759e5e1701d2fac236a872210bbdbec80e130f359d8b83149b",
-    "sha256": "48b09e3f9c0a9589781e32e44d736770e0800c1aa3674f29693008685b14480c",
-    "bytes": 296960
+    "sourceSha256": "bff9731e417cad64da489ac6636bd33f450cb8736734bafdea21003d0b722640",
+    "sha256": "6c61b0f72dc20c2ffe1b2f6cc4f1d5230dd6022e3cb8b910ad100f71e62c3ec4",
+    "bytes": 517902
   },
   "RF-012-D": {
     "path": "themes/royal-climate/assets/RF-012-D.webp",
@@ -492,16 +492,16 @@
   "RF-012-UW": {
     "path": "themes/royal-climate/assets/RF-012-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "5f13e71360bd41c04d96599a696d3811d621169405108c6ef4c9e28a7661580f",
-    "sha256": "1b5511f37a9fa99dff6e4240f838e4d7a4547493243e8c254b3d90b2d996f68d",
-    "bytes": 194136
+    "sourceSha256": "ad42466918e12613cfa3fb64ce2c75282d90b0a4eb8cb9b1e85840ab1a87a8a4",
+    "sha256": "cf5e0a9539a10a87ae8057a201bab847c133de94610419a962216379d15281ab",
+    "bytes": 349004
   },
   "RF-013-D": {
     "path": "themes/royal-climate/assets/RF-013-D.webp",
@@ -534,16 +534,16 @@
   "RF-013-UW": {
     "path": "themes/royal-climate/assets/RF-013-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "ba00576f577bfeaf718a63efe4cedebb1130ce83468d677fb61a8ecb192daf96",
-    "sha256": "3dca80b1f5e48ea2d08fa4396f02514ee4898f19c769e1c1b68b6eee5993f213",
-    "bytes": 278112
+    "sourceSha256": "b2b1e52c7c77bea899dbc1fe3836af70746353a42f820ed051e4e964135fafb1",
+    "sha256": "a1d05540e971fbe1fbb35f9b374ae7eaaa016b8d381fbf1a627a378b181927ec",
+    "bytes": 512486
   },
   "RF-014-D": {
     "path": "themes/royal-climate/assets/RF-014-D.webp",
@@ -576,16 +576,16 @@
   "RF-014-UW": {
     "path": "themes/royal-climate/assets/RF-014-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "6949e7b526a8ff268773be9ec8345a5048bb5cd157ed8e3ab8c563cc5648ab8a",
-    "sha256": "eeb0f971040919e67e2a5d821acb5633cd548a78895899c78962aec91bbc7e30",
-    "bytes": 251638
+    "sourceSha256": "8b82f3b5fd07b3927eea075c4ca58fb56869143563290c6b9c2fb69acc49f97a",
+    "sha256": "493cefd4b4ab4a44d41fe0548bdf09b86bbe05ae196f7fb60dc7955cf53dff3b",
+    "bytes": 486440
   },
   "RF-015-D": {
     "path": "themes/royal-climate/assets/RF-015-D.webp",
@@ -618,16 +618,16 @@
   "RF-015-UW": {
     "path": "themes/royal-climate/assets/RF-015-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "e7592473ccb29beab253ab1ed383531dea5761527a67ed53689a98918ee92a4a",
-    "sha256": "cab6f21a9dac6c50c5d510e3cd0b3f362c2c67f04d41b6571d4319040824b8eb",
-    "bytes": 296332
+    "sourceSha256": "7f318fba75f1e653a163ca80bb174ba32fb2ab50c20ba2505cfb92a45d528918",
+    "sha256": "85688a5def63bf1c12af06f30ccd5f1c197a97e96f6f9b69b44df0e147c2de51",
+    "bytes": 555492
   },
   "RF-016-D": {
     "path": "themes/royal-climate/assets/RF-016-D.webp",
@@ -660,16 +660,16 @@
   "RF-016-UW": {
     "path": "themes/royal-climate/assets/RF-016-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "7e30e1730eb304b0e0d173991124c8348550209da68edd73510ba95c9493cdfd",
-    "sha256": "e0bf61344da7d1432695a3199dd8ddfac551e2daeac82c8648b10c1bc75c5b85",
-    "bytes": 227550
+    "sourceSha256": "c04f8b437164eb5f5d8f4f5f10c64c8a7ad8eeb2977016b9ccb819074c3b40c5",
+    "sha256": "cfbe50f95bbb73b53c930db5020ac97f23b2dcd1dfe99748d3cb7f6979d6e07d",
+    "bytes": 376976
   },
   "RF-017-D": {
     "path": "themes/royal-climate/assets/RF-017-D.webp",
@@ -702,16 +702,16 @@
   "RF-017-UW": {
     "path": "themes/royal-climate/assets/RF-017-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "9eb74b89587b3c4816a55af7c6645fa53d329db64c353609ce33635d4d7eab9a",
-    "sha256": "8e7c4c37d8b8aa5138f861593103c42f3b8d4c9fb05a20aae201a593d4d17b8d",
-    "bytes": 287958
+    "sourceSha256": "be7469d21a547e5d8089fca9ff679ebdc29bfbdcb05941f96ac85fd42eff9b77",
+    "sha256": "4a58fc0980be6afc9198cd319a233fa95f5a5129f5791fecdd410ff8accb33f4",
+    "bytes": 466468
   },
   "RF-018-D": {
     "path": "themes/royal-climate/assets/RF-018-D.webp",
@@ -744,16 +744,16 @@
   "RF-018-UW": {
     "path": "themes/royal-climate/assets/RF-018-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "c2062457ffefec555e1edc168fdb000814ac9c03937467a0267919fd1a9fcee6",
-    "sha256": "22dc509d76546621e28d2237cae5f243eeeeb0100930b9495c36990af9ff1427",
-    "bytes": 380368
+    "sourceSha256": "955970ef58b370f3842e3d1e2a02974eff883dd1af0d2430f7f49b00cb3ac9be",
+    "sha256": "06f13bc9d0b32473005670cc6fa6f0c45435b09a7d190e62fd227b783d7062aa",
+    "bytes": 692816
   },
   "RF-019-D": {
     "path": "themes/royal-climate/assets/RF-019-D.webp",
@@ -786,16 +786,16 @@
   "RF-019-UW": {
     "path": "themes/royal-climate/assets/RF-019-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "74ad502b3481669dd69bb817817b1bf9aa68b5d4ce3ccfa66e2938e80148e9e9",
-    "sha256": "2ec717cdb0cc8527abf3d60922b0990383fdbb5cc9562e863b7e10e4a99e7753",
-    "bytes": 354128
+    "sourceSha256": "8779765caf3104e3f75596c337563fdb8207ea442a3699d9ba0ff80132830127",
+    "sha256": "4f108eee7f1bfdfd1f3085cab6034d959e010927a643a12bf24aa20dc4015155",
+    "bytes": 616042
   },
   "RF-020-D": {
     "path": "themes/royal-climate/assets/RF-020-D.webp",
@@ -828,16 +828,16 @@
   "RF-020-UW": {
     "path": "themes/royal-climate/assets/RF-020-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "930b1f10809602bef224b056db81351173de184d666356c3a5097def8986a2eb",
-    "sha256": "2b0e94ee18924a50b992b2f54f2b7374d7ac17d6ff0294157b6fb405f57dbc4e",
-    "bytes": 329100
+    "sourceSha256": "6dca76665e2c016966438b3f8767219cc794a9fa204ab9a90048bc94e39832f0",
+    "sha256": "7b1df1ce8e9ec7aa440917b63a2d5ec2edb1df4543268cbd55aafe1c0c7bbd25",
+    "bytes": 470792
   },
   "RF-021-D": {
     "path": "themes/royal-climate/assets/RF-021-D.webp",
@@ -870,16 +870,16 @@
   "RF-021-UW": {
     "path": "themes/royal-climate/assets/RF-021-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "c6f39e1780fe35eac6bb410943f0d38dc6a141c1a896bd50bf519153efddac05",
-    "sha256": "a81dcc3eb8bcd18cc5615cf35cfb12ad80c998cded68cf5cedc9bbebe2a2c580",
-    "bytes": 334310
+    "sourceSha256": "0f8eb87e41c0405f1d1d8d6514a420beebc12b0389304c2544e3dc05136934dd",
+    "sha256": "28316dc77cf5cde58c97c54c91b18a88a8aee4290c18b110cc57b96b2cc8e277",
+    "bytes": 583168
   },
   "RF-022-D": {
     "path": "themes/royal-climate/assets/RF-022-D.webp",
@@ -912,16 +912,16 @@
   "RF-022-UW": {
     "path": "themes/royal-climate/assets/RF-022-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "c263f8c1170b5bda7fe1187a483e980fb78fa3a43a6e9455a53e63b62737bb14",
-    "sha256": "6205844bf14cccc564b6018c566235bfd331c70830a419061244a68643f48755",
-    "bytes": 329330
+    "sourceSha256": "5be7e6a44b9e33126e586d5975c9cee8a33551e8f02a583006c7ea09b27717f5",
+    "sha256": "807558887e0ee298f658511112c791607485fb916dda7cce538bfa9d59f8fcd5",
+    "bytes": 600024
   },
   "RF-023-D": {
     "path": "themes/royal-climate/assets/RF-023-D.webp",
@@ -954,16 +954,16 @@
   "RF-023-UW": {
     "path": "themes/royal-climate/assets/RF-023-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "6a6c8779472a30e59cd8965b5f92c139de32e9ae2773a81b430d14670baf457f",
-    "sha256": "38e9ee65cc69382d63ca5e5a2a3ff38a9a85970f6b2272dc41a9954bdad11ab8",
-    "bytes": 275858
+    "sourceSha256": "5b67db775fc68fe8c4be2992f0c0b82b8ccf22e4991ffdfe2ece55f7b52c00be",
+    "sha256": "a38f61ea796e04fb4645766b3b088b271ae5d9f211a2f4de42546b4018685484",
+    "bytes": 432588
   },
   "RF-024-D": {
     "path": "themes/royal-climate/assets/RF-024-D.webp",
@@ -996,16 +996,16 @@
   "RF-024-UW": {
     "path": "themes/royal-climate/assets/RF-024-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "7ddf4c5cbda5f45c5fd8f5546900afecf947a1524211e016e93596f5c63d0926",
-    "sha256": "19967e16e9803b4afcb93d8dba2ce7d38dd46ed4a224ce93ed5e634fdba3c95c",
-    "bytes": 311122
+    "sourceSha256": "9bbd340b985fc0fa2fa4526a2192dc91d981222ea1bed6824c583f67f7daae2a",
+    "sha256": "98c41cab3c801c4be8ad39e10e71f88afa22dd3f135db33296a8af7beabf6507",
+    "bytes": 546836
   },
   "RF-025-D": {
     "path": "themes/royal-climate/assets/RF-025-D.webp",
@@ -1038,16 +1038,16 @@
   "RF-025-UW": {
     "path": "themes/royal-climate/assets/RF-025-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "131dcf29fc8d92bfd2eb9d90994bc25f62fd6bd07f1c997713b9755d8fe351e8",
-    "sha256": "1d31502cbb711280a4f65fb3c97d6fb23333a6dab0619eff8ce35b370ef4ee4b",
-    "bytes": 355768
+    "sourceSha256": "4d904f2d4e8d92bccf7f859aaa8295687b20e5896d7c5e1540af260f1fbfd639",
+    "sha256": "87c8d2703e5b4539e947c0c3effe15f238e44a19d97372bf9715c36d307e8170",
+    "bytes": 630420
   },
   "RF-026-D": {
     "path": "themes/royal-climate/assets/RF-026-D.webp",
@@ -1080,16 +1080,16 @@
   "RF-026-UW": {
     "path": "themes/royal-climate/assets/RF-026-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "4fef3c488f9fa9109fb925fcb4d0cad267dfc5a9e6988c3c38a692bc672cdec0",
-    "sha256": "570ee49ada9c1c0865dbfe4438ea5ce6202ef9c5ec8630c2284b703fc00b5cdd",
-    "bytes": 359320
+    "sourceSha256": "7549341c232fb26f5eb76d152edada080990c740d793fde4ceb1e8497b1b41f2",
+    "sha256": "21f56ed75a854fb991b38d91910ee5e061815745bddedaaa2a2b5a166c47f95f",
+    "bytes": 664782
   },
   "RF-027-D": {
     "path": "themes/royal-climate/assets/RF-027-D.webp",
@@ -1122,16 +1122,16 @@
   "RF-027-UW": {
     "path": "themes/royal-climate/assets/RF-027-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "587ddaf946c0d67467884eeb39c9b79fe43256e5f825141a9b6dc2ae218b57d2",
-    "sha256": "bb47949fee4c41e4e01127d71b94edadcf54d2495b1c76fad5636982ebf9af88",
-    "bytes": 329604
+    "sourceSha256": "87ccbe4917dce3c7890c1823462362470fa02365617bef608b7f78342d0e61dd",
+    "sha256": "89b646569297f555ab1fe5e2df934ec77208395e566a9df1f76e319f310c3a3e",
+    "bytes": 572326
   },
   "RF-028-D": {
     "path": "themes/royal-climate/assets/RF-028-D.webp",
@@ -1164,16 +1164,16 @@
   "RF-028-UW": {
     "path": "themes/royal-climate/assets/RF-028-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "49121957b384dd5835cf86c0e52367046b969ae21d35d0a819d55c70bc316900",
-    "sha256": "62c3ddd36b27023e39a069871fd58a83da6a2057b61e9c20b67c60a2a234ac5c",
-    "bytes": 182632
+    "sourceSha256": "9246ecd26827a40e64c4cf99eabbb6a320c1aeb51ed1248a2eb940b805a1477a",
+    "sha256": "cb5686b1cd610b527c91e4b94fed644af7659a9a81cee7b1c5847410530e2205",
+    "bytes": 301132
   },
   "RF-029-D": {
     "path": "themes/royal-climate/assets/RF-029-D.webp",
@@ -1206,16 +1206,16 @@
   "RF-029-UW": {
     "path": "themes/royal-climate/assets/RF-029-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "60b40a62b418f39d433b504fadd1783ed95074d12b48c6fc2408b1a4ea44fe0c",
-    "sha256": "a3882a924b7ef57765e37c0cb4964f497b5a62cdad17549984c2f45538b31f2e",
-    "bytes": 343478
+    "sourceSha256": "2df600d70fed0541b6b5febccba133deb53b6855e91a58e1926157c09be3299a",
+    "sha256": "f219f5df4dc651e315ea2b4afec23df53268d29e179793c471f8a9538d4aa1bc",
+    "bytes": 579134
   },
   "RF-030-D": {
     "path": "themes/royal-climate/assets/RF-030-D.webp",
@@ -1248,16 +1248,16 @@
   "RF-030-UW": {
     "path": "themes/royal-climate/assets/RF-030-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "1ded06350f74bf29f3af4016a86756d5da9a64f5f1d4ab635d61e6637bebf0bf",
-    "sha256": "63df38642e7afd1a282f001f4b1217c4925832dafdd4e63331e178fb013edecc",
-    "bytes": 309332
+    "sourceSha256": "f3a29c4ada340c404135548f4d4ec3c88a3f873754370285869fa673822dc911",
+    "sha256": "c9728d74637de0ae8e0502e6abc3dedbeb7171bd56079bdeacb520dd450f3e2e",
+    "bytes": 526734
   },
   "RF-031-D": {
     "path": "themes/royal-climate/assets/RF-031-D.webp",
@@ -1290,16 +1290,16 @@
   "RF-031-UW": {
     "path": "themes/royal-climate/assets/RF-031-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "1b72d8baa6876b09e7b7ae9f4501ad1793ba97c6360b1877ca579c315dc1259b",
-    "sha256": "2a75fc96ef522a81e5edd60fafd3aca9cd04c408e9523c39f16abdc70fa283a0",
-    "bytes": 350422
+    "sourceSha256": "8f4fb60abc4836bac5e1c78906d32709473e2df1e8198efbfa84002f01d839ec",
+    "sha256": "3d19f4eb186a17dd858736ea2d583b6ac028fc9bae3a9fa79b86fd3a34991853",
+    "bytes": 614872
   },
   "RF-032-D": {
     "path": "themes/royal-climate/assets/RF-032-D.webp",
@@ -1332,16 +1332,16 @@
   "RF-032-UW": {
     "path": "themes/royal-climate/assets/RF-032-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "e00bf9f26d566ad4afb7fdb08da3c3ce0d4b3d5169b577090c882c7b710f18c9",
-    "sha256": "2d091d4ad3f9973fc30a365facabbce63a4fdecf620151b615a46ba069fe1ead",
-    "bytes": 250124
+    "sourceSha256": "28cefd51ec7cbe2927a605ef1bf0118c2fc024fa45b0e7116bf9ba0185d181f0",
+    "sha256": "e3637885dd361f07df2d83e62d7c6c5b146746fed6141d61aa106f3a2db1fdc1",
+    "bytes": 437296
   },
   "RF-033-D": {
     "path": "themes/royal-climate/assets/RF-033-D.webp",
@@ -1374,16 +1374,16 @@
   "RF-033-UW": {
     "path": "themes/royal-climate/assets/RF-033-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "46ede003b38102d981a4fb09624317458c60572ccd40e5e10eb2113ad2a38709",
-    "sha256": "0be8c82b5214f79de36d8fc5b19e2c750db72ffbda83b354e5a9afe7c07c259d",
-    "bytes": 206638
+    "sourceSha256": "3791caa39fc082a43b8b19d425bf21dc3db349bb46f052de1b10769c63519f57",
+    "sha256": "d48c7f0469fcb874e816b56681bc11f24a8386f4c4d3f418c6e54c2ef0c7f593",
+    "bytes": 379914
   },
   "RF-034-D": {
     "path": "themes/royal-climate/assets/RF-034-D.webp",
@@ -1416,15 +1416,15 @@
   "RF-034-UW": {
     "path": "themes/royal-climate/assets/RF-034-UW.webp",
     "size": [
-      2172,
-      724
+      3840,
+      932
     ],
     "sourceSize": [
-      2172,
-      724
+      3840,
+      932
     ],
-    "sourceSha256": "7ee5b34f3b425b74012778bf2a89824354518954d396c2ffe0ad80b873916309",
-    "sha256": "a84d1bba6c12a4fc4e5a3f93f8e945a9f4a609ba7719496331afbb2a39c3c5f7",
-    "bytes": 337726
+    "sourceSha256": "a72a81c544f9afdf8d18c0340fa9a520653abb7a6551540b98581575f08664ba",
+    "sha256": "e9e9093b7f02af7d07353db21eb6f822366cccc3e3d9870437cf7cfaf59c184a",
+    "bytes": 629066
   }
 }

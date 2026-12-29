@@ -8,7 +8,7 @@ const noop=()=>{},store=new Map([['pinetree-royal-climate-v1',JSON.stringify({sc
 let imageLoads=0;
 function boot(){
  const surfaces=[],media=new Map(),ids=new Map();
- function el(){const classes=new Set();return {dataset:{},style:{},children:[],setAttribute:noop,classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)},append(n){this.children.push(n)},prepend(n){surfaces.push(n)},addEventListener(n,f){this[n]=f}};}
+ function el(){const classes=new Set();return {querySelector:()=>({}),dataset:{},style:{},children:[],setAttribute:noop,classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)},append(n){this.children.push(n)},prepend(n){surfaces.push(n)},addEventListener(n,f){this[n]=f}};}
  for(const id of ['rc-status','rc-weather-info','rc-weather','rc-time','rc-scene','rc-transition','rc-fit','rc-reset','rc-refresh'])ids.set(id,el());
  const body=el();body.dataset.uiTheme='royal-forest';
  const window={addEventListener:noop,RoyalParityPro:parity};
@@ -24,16 +24,16 @@ function boot(){
 let b=boot(),c=b.climate;
 assert.equal(c.inspect().config.fit,'soft','existing settings migrate to full image');
 assert.equal(b.ids.get('rc-fit').value,'soft');
-function assertMode(f){assert.equal(c.inspect().config.fit,f);assert.equal(b.ids.get('rc-fit').value,f);for(const root of b.surfaces)assert.equal(root.dataset.rcFit,f);}
+function assertMode(f,selected=f){assert.equal(c.inspect().config.fit,f);assert.equal(b.ids.get('rc-fit').value,selected);for(const root of b.surfaces)assert.equal(root.dataset.rcFit,f);}
 assertMode('soft');
 const count=imageLoads;
 for(const f of ['cover','contain','soft']){b.ids.get('rc-fit').change({target:{value:f}});assertMode(f);assert.equal(imageLoads,count,'fit change does not reload image');}
 c.configure({fit:'invalid'});assertMode('soft');
 c.configure({fit:'contain'});b=boot();c=b.climate;assertMode('contain');
 c.configure({fit:'soft'});
-for(const [w,h,variant] of [[390,844,'M'],[1866,908,'D'],[3840,1080,'UW'],[2048,495,'UW']]){
+for(const [w,h,variant] of [[390,844,'M'],[1866,908,'D'],[3840,932,'UW'],[3840,1080,'UW'],[2048,495,'UW']]){
  for(const [q,m] of b.media){const next=q.includes('portrait')?w<=h:q.includes('23/10')?w/h>=2.3:false;if(next!==m.matches){m.matches=next;m.change();}}
- for(const quality of ['original','eco']){c.configure({quality});assert.equal(c.inspect().active,'RF-004-'+variant);assert.equal(c.inspect().activeQuality,quality);assertMode('soft');assert.equal(c.inspect().retainedLayers,2);}
+ for(const quality of ['original','eco']){c.configure({quality});assert.equal(c.inspect().active,'RF-004-'+variant);assert.equal(c.inspect().activeQuality,quality);assertMode(variant==='UW'?'cover':'soft','soft');assert.equal(c.inspect().retainedLayers,2);}
 }
 const bounds={left:0,top:0,width:3840,height:1080},full={...bounds};
 for(const mode of ['soft','contain']){
@@ -43,7 +43,8 @@ for(const mode of ['soft','contain']){
  assert.equal(parity.sample(new Uint8Array(4),2,parity.crop(bounds,{left:0,top:0,width:200,height:200},2172,724,mode)),null);
  const a=b.anchors.geometry(3840,1080,2172,724,mode);assert.equal(a.dx,300);assert.deepEqual(Array.from(a.point(0,0)),[300,0]);assert.deepEqual(Array.from(a.point(1,1)),[3540,1080]);
 }
-const cover=parity.geometry(3840,1080,2172,724,'cover');assert.equal(cover.w,3840);assert.equal(cover.h,1280);assert.equal(cover.y,-100);
+const cover=parity.geometry(3840,1080,2172,724,'cover');assert.equal(cover.w,3840);assert.equal(cover.h,1280);assert.equal(cover.y,-150);
+for(const [iw,ih] of [[3840,932],[1920,466]]){const g=parity.geometry(3840,932,iw,ih,'cover');assert.deepEqual([g.x,g.y,g.w,g.h],[0,0,3840,932]);}
 for(const [w,h,iw,ih] of [[2048,495,2172,724],[1866,908,1672,941],[390,844,941,1672],[3840,2160,1672,941]]){
  const g=parity.geometry(w,h,iw,ih,'soft');assert(g.w<=w+1e-9&&g.h<=h+1e-9);assert(Math.abs(g.w/g.h-iw/ih)<1e-9);
 }
